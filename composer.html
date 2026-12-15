@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composer mon coffret — Maison Nakûr</title>
+  <meta name="description" content="Composez vous-même votre coffret Maison Nakûr, à offrir ou à savourer : choisissez la taille, les pièces et le message.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { creme:'#FAF6EE', sable:'#F1EADB', sauge:'#A7B59A', olive:'#4A5A3A', oliveDeep:'#344128', or:'#B8945A', terracotta:'#C98B6B', charbon:'#2B2A27' },
+      fontFamily: { serif:['"Cormorant Garamond"','Georgia','serif'], sans:['"Plus Jakarta Sans"','system-ui','sans-serif'] },
+      letterSpacing: { luxe:'0.22em' } } } }
+  </script>
+  <style>
+    body { -webkit-font-smoothing: antialiased; }
+    .slot { aspect-ratio: 1; }
+    .opt[aria-pressed="true"] { border-color: #4A5A3A; background: rgba(74,90,58,.06); box-shadow: inset 0 0 0 1px #4A5A3A; }
+  </style>
+</head>
+<body class="bg-creme text-charbon font-sans">
+
+  <div class="bg-oliveDeep text-creme text-center text-xs sm:text-sm py-2 px-4">
+    Précommandes ouvertes en liste d'attente — aucune vente ni paiement avant l'obtention des autorisations ANRAC et ONSSA.
+  </div>
+
+  <header class="border-b border-or/20 bg-creme/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3" aria-label="Maison Nakûr, accueil">
+        <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" class="text-olive"><path d="M20 2 L25 10 L34 7 L31 16 L39 20 L31 24 L34 33 L25 30 L20 38 L15 30 L6 33 L9 24 L1 20 L9 16 L6 7 L15 10 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 12 C24.5 16 24.5 24 20 28 C15.5 24 15.5 16 20 12 Z" fill="#B8945A"/></svg>
+        <span class="font-serif text-2xl text-oliveDeep">Maison Nakûr</span>
+      </a>
+      <a href="index.html#creations" class="text-sm hover:text-olive">← Retour à la collection</a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-5 lg:px-8 py-12 lg:py-20">
+    <div class="max-w-3xl">
+      <p class="text-xs uppercase tracking-luxe text-or mb-4">L'atelier des coffrets</p>
+      <h1 class="font-serif text-5xl lg:text-6xl text-oliveDeep leading-tight">Composez votre coffret.</h1>
+      <p class="mt-5 text-lg text-charbon/80">À offrir ou à savourer : choisissez votre écrin, garnissez-le pièce par pièce, puis envoyez votre demande. Nous vous recontacterons dès l'ouverture pour confirmer le tarif et la date.</p>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-7 space-y-14">
+
+        <section aria-labelledby="t1">
+          <h2 id="t1" class="font-serif text-3xl text-oliveDeep"><span class="text-or">1.</span> Pour qui ?</h2>
+          <div class="mt-5 grid sm:grid-cols-2 gap-4" role="group" aria-label="Usage du coffret">
+            <button type="button" class="opt usage text-left border border-charbon/15 p-5 transition" data-usage="cadeau" aria-pressed="true">
+              <span class="block font-serif text-2xl text-oliveDeep">Un cadeau</span>
+              <span class="block text-sm text-charbon/70 mt-1">Ruban, carte manuscrite et emballage cadeau, sans prix dans le coffret.</span>
+            </button>
+            <button type="button" class="opt usage text-left border border-charbon/15 p-5 transition" data-usage="soi" aria-pressed="false">
+              <span class="block font-serif text-2xl text-oliveDeep">Pour moi</span>
+              <span class="block text-sm text-charbon/70 mt-1">Le coffret de la Maison, sans emballage cadeau.</span>
+            </button>
+          </div>
+        </section>
+
+        <section aria-labelledby="t2">
+          <h2 id="t2" class="font-serif text-3xl text-oliveDeep"><span class="text-or">2.</span> Choisissez votre écrin</h2>
+          <div id="sizes" class="mt-5 grid sm:grid-cols-3 gap-4" role="group" aria-label="Taille du coffret"></div>
+        </section>
+
+        <section aria-labelledby="t3">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <h2 id="t3" class="font-serif text-3xl text-oliveDeep"><span class="text-or">3.</span> Garnissez-le</h2>
+            <div class="flex gap-4 text-xs uppercase tracking-luxe">
+              <button type="button" id="fillRandom" class="text-olive hover:underline">Compléter au hasard</button>
+              <button type="button" id="clearBox" class="text-terracotta hover:underline">Vider</button>
+            </div>
+          </div>
+          <p class="mt-2 text-sm text-charbon/65">Ajoutez les pièces de votre choix. Touchez une pièce dans l'aperçu pour la retirer.</p>
+          <div id="pieces" class="mt-5 grid sm:grid-cols-2 gap-4"></div>
+        </section>
+
+        <section aria-labelledby="t4">
+          <h2 id="t4" class="font-serif text-3xl text-oliveDeep"><span class="text-or">4.</span> Les finitions</h2>
+          <div class="mt-5 space-y-5">
+            <label class="flex items-start gap-3 border border-charbon/15 p-5 cursor-pointer">
+              <input type="checkbox" id="sellou" class="accent-olive mt-1">
+              <span><span class="block font-serif text-xl text-oliveDeep">Ajouter un pot de Sellou de la Baie</span><span class="block text-sm text-charbon/70">Farine grillée, amandes, sésame et graines de chanvre (pot de 250 g). Allergènes : gluten, amande, sésame, lait.</span></span>
+            </label>
+            <div id="giftFields" class="space-y-5">
+              <label class="block text-sm">Message pour la carte (facultatif, 200 caractères)
+                <textarea id="cardMsg" maxlength="200" rows="3" class="mt-2 w-full bg-transparent border border-charbon/20 focus:border-olive outline-none p-3 resize-none" placeholder="Avec toute mon affection…"></textarea>
+                <span id="cardCount" class="block text-right text-xs text-charbon/50 mt-1">0 / 200</span>
+              </label>
+              <fieldset>
+                <legend class="text-sm mb-3">Couleur du ruban</legend>
+                <div class="flex flex-wrap gap-3">
+                  <button type="button" class="opt ribbon border border-charbon/15 px-4 py-2 text-sm flex items-center gap-2" data-ribbon="Or brossé" aria-pressed="true"><span class="w-4 h-4 rounded-full" style="background:#B8945A"></span>Or brossé</button>
+                  <button type="button" class="opt ribbon border border-charbon/15 px-4 py-2 text-sm flex items-center gap-2" data-ribbon="Terracotta" aria-pressed="false"><span class="w-4 h-4 rounded-full" style="background:#C98B6B"></span>Terracotta</button>
+                  <button type="button" class="opt ribbon border border-charbon/15 px-4 py-2 text-sm flex items-center gap-2" data-ribbon="Olive" aria-pressed="false"><span class="w-4 h-4 rounded-full" style="background:#4A5A3A"></span>Olive</button>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+        <div class="bg-sable/70 p-6 lg:p-8">
+          <div class="flex items-baseline justify-between gap-3">
+            <p id="boxName" class="font-serif text-3xl text-oliveDeep"></p>
+            <p id="counter" class="text-sm text-charbon/70" aria-live="polite"></p>
+          </div>
+          <div class="mt-5 relative p-4" style="background:#A7B59A">
+            <div id="ribbonV" class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-3 opacity-80 pointer-events-none" style="background:#B8945A"></div>
+            <div id="slots" class="relative grid gap-2 p-3" style="background:#C98B6B"></div>
+          </div>
+          <div class="mt-4 h-1.5 bg-charbon/10"><div id="bar" class="h-full bg-olive transition-all duration-300" style="width:0%"></div></div>
+          <dl class="mt-6 space-y-2 text-sm" id="summary"></dl>
+          <p class="mt-4 text-xs text-charbon/60" id="allergens"></p>
+          <p class="mt-4 text-sm text-charbon/80 border-t border-or/30 pt-4"><span class="font-semibold">Tarif :</span> <span id="price">communiqué à l'ouverture</span></p>
+        </div>
+
+        <form id="orderForm" class="bg-creme border border-or/30 p-6 lg:p-8" novalidate>
+          <h2 class="font-serif text-2xl text-oliveDeep">Envoyer ma demande</h2>
+          <p class="text-xs text-charbon/60 mt-1">Demande sans engagement ni paiement : nous vous recontactons à l'ouverture.</p>
+          <div class="mt-5 grid sm:grid-cols-2 gap-4">
+            <label class="block text-sm">Nom et prénom<span class="text-terracotta"> *</span><input name="nom" required autocomplete="name" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
+            <label class="block text-sm">E-mail<span class="text-terracotta"> *</span><input name="email" type="email" required autocomplete="email" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
+            <label class="block text-sm">Téléphone<input name="telephone" type="tel" autocomplete="tel" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
+            <label class="block text-sm">Ville<span class="text-terracotta"> *</span><input name="ville" required autocomplete="address-level2" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
+            <label class="block text-sm">Date souhaitée<input name="date" type="date" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
+            <label class="block text-sm">Nombre de coffrets<input name="quantite" type="number" min="1" max="500" value="1" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
+          </div>
+          <label class="flex items-start gap-3 mt-5 text-xs text-charbon/70"><input type="checkbox" name="consentement" required class="accent-olive mt-0.5"><span>J'accepte que mes données soient utilisées pour traiter ma demande (loi n°09-08).<span class="text-terracotta"> *</span></span></label>
+          <button type="submit" class="mt-6 w-full bg-oliveDeep text-creme px-6 py-4 text-xs uppercase tracking-luxe hover:bg-olive transition">Envoyer ma demande de précommande</button>
+          <p id="orderMsg" class="mt-3 text-sm" role="status" aria-live="polite"></p>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="bg-charbon text-creme/60 text-xs">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-8 flex flex-col sm:flex-row gap-2 justify-between">
+      <p>© <span id="year"></span> Maison Nakûr · Province d'Al Hoceïma, Maroc</p>
+      <a href="mentions-legales.html" class="hover:text-creme">Mentions légales</a>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Réglages à compléter =====
+    window.CONTACT_EMAIL = '';            // adresse qui reçoit les demandes
+    // Prix en dirhams (MAD) : laisser null tant que les tarifs ne sont pas fixés.
+    const PRIX = { coffret: { ecrin: null, baie: null, emir: null }, sellou: null, emballageCadeau: null };
+
+    const TAILLES = [
+      { id: 'ecrin', nom: 'Écrin Méditerranée', pieces: 6,  cols: 3, desc: 'Une attention, un accueil en chambre.' },
+      { id: 'baie',  nom: 'Coffret de la Baie', pieces: 12, cols: 4, desc: 'Pour partager à la maison ou offrir.' },
+      { id: 'emir',  nom: 'Coffret Émir',       pieces: 24, cols: 6, desc: 'La grande table, les fêtes, les cadeaux d’affaires.' }
+    ];
+    const PIECES = [
+      { id: 'hilal',    nom: 'Hilal',            type: 'Corne de gazelle', desc: 'Amande, fleur d’oranger, chanvre torréfié.', allerg: ['gluten','amande','lait'], couleur: '#D7AE6E', forme: 'croissant' },
+      { id: 'ghriba',   nom: 'Ghriba des Cimes', type: 'Ghriba fondante',  desc: 'Craquelée, au miel de montagne.',          allerg: ['gluten','lait','œuf'],   couleur: '#EAD2A4', forme: 'rond' },
+      { id: 'briouate', nom: 'Briouate Badis',   type: 'Briouate',         desc: 'Feuille croustillante, amande et miel.',    allerg: ['gluten','amande','lait'], couleur: '#C99A55', forme: 'triangle' },
+      { id: 'makrout',  nom: 'Makrout du Rif',   type: 'Makrout',          desc: 'Semoule, pâte de dattes, miel.',           allerg: ['gluten','lait'],         couleur: '#A8743F', forme: 'losange' },
+      { id: 'fekkas',   nom: 'Fekkas Nakûr',     type: 'Fekkas',           desc: 'Croquant aux amandes et graines.',         allerg: ['gluten','amande','œuf'], couleur: '#E2C08A', forme: 'barre' }
+    ];
+
+    const shape = (p, size = 40) => {
+      const c = p.couleur, s = '#7C8A5E';
+      const paths = {
+        croissant: `<path d="M6 28 C12 8 32 8 38 26 C30 18 16 18 6 28Z" fill="${c}"/><circle cx="16" cy="17" r="1.6" fill="${s}"/><circle cx="24" cy="14" r="1.6" fill="${s}"/><circle cx="31" cy="18" r="1.6" fill="${s}"/>`,
+        rond: `<circle cx="22" cy="22" r="14" fill="${c}"/><path d="M14 20 l6-5 M21 28 l8-8 M17 30 l4-4" stroke="#B88E57" stroke-width="1.5"/>`,
+        triangle: `<path d="M8 32 L22 8 L36 32 Z" fill="${c}"/><circle cx="22" cy="24" r="1.6" fill="${s}"/>`,
+        losange: `<path d="M22 8 L36 22 L22 36 L8 22 Z" fill="${c}"/><path d="M15 22 L29 22" stroke="#5E3B1C" stroke-width="2"/>`,
+        barre: `<rect x="8" y="16" width="28" height="12" rx="2" fill="${c}"/><circle cx="15" cy="22" r="1.6" fill="${s}"/><circle cx="22" cy="21" r="1.6" fill="${s}"/><circle cx="29" cy="22" r="1.6" fill="${s}"/>`
+      };
+      return `<svg viewBox="0 0 44 44" width="${size}" height="${size}" aria-hidden="true">${paths[p.forme]}</svg>`;
+    };
+
+    // ===== État, gardé dans le navigateur =====
+    const KEY = 'nakur-coffret';
+    let state = { taille: 'baie', ordre: [], usage: 'cadeau', ruban: 'Or brossé', sellou: false, message: '' };
+    try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.taille) state = { ...state, ...saved }; } catch (e) {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+    const taille = () => TAILLES.find(t => t.id === state.taille);
+    const count = id => state.ordre.filter(x => x === id).length;
+    const fmt = n => n.toLocaleString('fr-MA') + ' MAD';
+
+    document.getElementById('sizes').innerHTML = TAILLES.map(t => `
+      <button type="button" class="opt size text-left border border-charbon/15 p-5 transition" data-size="${t.id}" aria-pressed="false">
+        <span class="block text-xs uppercase tracking-luxe text-or">${t.pieces} pièces</span>
+        <span class="block font-serif text-2xl text-oliveDeep mt-1">${t.nom}</span>
+        <span class="block text-sm text-charbon/70 mt-1">${t.desc}</span>
+      </button>`).join('');
+
+    document.getElementById('pieces').innerHTML = PIECES.map(p => `
+      <div class="border border-charbon/15 p-4 flex gap-4 items-center bg-creme">
+        <div class="shrink-0 w-16 h-16 bg-sable flex items-center justify-center">${shape(p, 48)}</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-[10px] uppercase tracking-luxe text-or">${p.type}</p>
+          <p class="font-serif text-xl text-oliveDeep leading-tight">${p.nom}</p>
+          <p class="text-xs text-charbon/65 mt-0.5">${p.desc}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="minus w-8 h-8 border border-charbon/25 hover:border-olive" data-id="${p.id}" aria-label="Retirer un ${p.nom}">−</button>
+          <span class="qty w-6 text-center tabular-nums" data-id="${p.id}">0</span>
+          <button type="button" class="plus w-8 h-8 bg-olive text-creme hover:bg-oliveDeep disabled:opacity-30" data-id="${p.id}" aria-label="Ajouter un ${p.nom}">+</button>
+        </div>
+      </div>`).join('');
+
+    const slotsEl = document.getElementById('slots');
+
+    function render() {
+      const t = taille();
+      if (state.ordre.length > t.pieces) state.ordre = state.ordre.slice(0, t.pieces);
+      const n = state.ordre.length, full = n >= t.pieces, cadeau = state.usage === 'cadeau';
+
+      document.querySelectorAll('.size').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === t.id));
+      document.querySelectorAll('.usage').forEach(b => b.setAttribute('aria-pressed', b.dataset.usage === state.usage));
+      document.querySelectorAll('.ribbon').forEach(b => b.setAttribute('aria-pressed', b.dataset.ribbon === state.ruban));
+      document.getElementById('giftFields').style.display = cadeau ? '' : 'none';
+      const rib = document.getElementById('ribbonV');
+      rib.style.display = cadeau ? '' : 'none';
+      rib.style.background = { 'Or brossé': '#B8945A', 'Terracotta': '#E3B49A', 'Olive': '#4A5A3A' }[state.ruban];
+      document.getElementById('sellou').checked = state.sellou;
+      document.getElementById('cardMsg').value = state.message;
+      document.getElementById('cardCount').textContent = state.message.length + ' / 200';
+
+      document.querySelectorAll('.qty').forEach(q => q.textContent = count(q.dataset.id));
+      document.querySelectorAll('.plus').forEach(b => b.disabled = full);
+
+      document.getElementById('boxName').textContent = t.nom;
+      document.getElementById('counter').textContent = `${n} / ${t.pieces} pièces`;
+      document.getElementById('bar').style.width = (n / t.pieces * 100) + '%';
+
+      slotsEl.style.gridTemplateColumns = `repeat(${t.cols}, minmax(0,1fr))`;
+      slotsEl.innerHTML = Array.from({ length: t.pieces }, (_, i) => {
+        const p = PIECES.find(x => x.id === state.ordre[i]);
+        return p
+          ? `<button type="button" class="slot bg-creme/95 flex items-center justify-center" data-i="${i}" aria-label="Retirer ${p.nom}" title="${p.nom} — toucher pour retirer">${shape(p, 34)}</button>`
+          : `<div class="slot border border-dashed border-creme/70 bg-creme/30" data-i="${i}" aria-hidden="true"></div>`;
+      }).join('');
+
+      const lignes = PIECES.filter(p => count(p.id)).map(p => `<div class="flex justify-between"><dt>${p.nom}</dt><dd class="tabular-nums">× ${count(p.id)}</dd></div>`);
+      if (state.sellou) lignes.push(`<div class="flex justify-between"><dt>Pot de Sellou de la Baie</dt><dd>× 1</dd></div>`);
+      lignes.push(`<div class="flex justify-between text-charbon/60"><dt>Usage</dt><dd>${cadeau ? 'Cadeau, ruban ' + state.ruban.toLowerCase() : 'Pour moi'}</dd></div>`);
+      document.getElementById('summary').innerHTML = lignes.join('');
+
+      const allerg = new Set(state.ordre.flatMap(id => PIECES.find(p => p.id === id).allerg));
+      if (state.sellou) ['gluten','amande','sésame','lait'].forEach(a => allerg.add(a));
+      document.getElementById('allergens').textContent = allerg.size ? 'Allergènes présents : ' + [...allerg].join(', ') + '.' : '';
+
+      const pc = PRIX.coffret[t.id];
+      document.getElementById('price').textContent = pc == null ? 'communiqué à l\'ouverture'
+        : fmt(pc + (state.sellou && PRIX.sellou ? PRIX.sellou : 0) + (cadeau && PRIX.emballageCadeau ? PRIX.emballageCadeau : 0)) + ' par coffret';
+      save();
+    }
+
+    function pop(i) {
+      const el = slotsEl.querySelector(`[data-i="${i}"]`);
+      if (el && window.motionAnimate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.motionAnimate(el, { scale: [0.4, 1.08, 1], opacity: [0, 1] }, { duration: 0.45, ease: [0.22, 1, 0.36, 1] });
+      }
+    }
+
+    document.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('size')) { state.taille = b.dataset.size; render(); }
+      else if (b.classList.contains('usage')) { state.usage = b.dataset.usage; render(); }
+      else if (b.classList.contains('ribbon')) { state.ruban = b.dataset.ribbon; render(); }
+      else if (b.classList.contains('plus')) {
+        if (state.ordre.length < taille().pieces) { state.ordre.push(b.dataset.id); render(); pop(state.ordre.length - 1); }
+      }
+      else if (b.classList.contains('minus')) {
+        const i = state.ordre.lastIndexOf(b.dataset.id); if (i > -1) { state.ordre.splice(i, 1); render(); }
+      }
+      else if (b.classList.contains('slot')) { state.ordre.splice(+b.dataset.i, 1); render(); }
+      else if (b.id === 'clearBox') { state.ordre = []; render(); }
+      else if (b.id === 'fillRandom') {
+        const start = state.ordre.length;
+        while (state.ordre.length < taille().pieces) state.ordre.push(PIECES[Math.floor(Math.random() * PIECES.length)].id);
+        render();
+        for (let i = start; i < state.ordre.length; i++) setTimeout(() => pop(i), (i - start) * 40);
+      }
+    });
+    document.getElementById('sellou').addEventListener('change', e => { state.sellou = e.target.checked; render(); });
+    document.getElementById('cardMsg').addEventListener('input', e => { state.message = e.target.value.slice(0, 200); document.getElementById('cardCount').textContent = state.message.length + ' / 200'; save(); });
+
+    document.getElementById('orderForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, msg = document.getElementById('orderMsg'), t = taille();
+      const err = text => { msg.className = 'mt-3 text-sm text-terracotta'; msg.textContent = text; };
+      if (state.ordre.length < t.pieces) return err(`Votre coffret n'est pas encore complet (${state.ordre.length} / ${t.pieces} pièces).`);
+      if (!f.checkValidity()) { f.reportValidity(); return err('Merci de compléter les champs obligatoires (*).'); }
+      if (!window.CONTACT_EMAIL) return err('Les demandes seront ouvertes très prochainement. Votre composition est gardée sur cet appareil.');
+      const d = new FormData(f);
+      const corps = [
+        `Coffret : ${t.nom} (${t.pieces} pièces) × ${d.get('quantite') || 1}`,
+        ...PIECES.filter(p => count(p.id)).map(p => `- ${p.nom} × ${count(p.id)}`),
+        state.sellou ? '- Pot de Sellou de la Baie × 1' : '',
+        `Usage : ${state.usage === 'cadeau' ? 'cadeau, ruban ' + state.ruban : 'pour moi'}`,
+        state.usage === 'cadeau' && state.message ? `Message de la carte : « ${state.message} »` : '',
+        '', `Nom : ${d.get('nom')}`, `E-mail : ${d.get('email')}`, `Téléphone : ${d.get('telephone') || ''}`,
+        `Ville : ${d.get('ville')}`, `Date souhaitée : ${d.get('date') || 'non précisée'}`
+      ].filter(Boolean).join('\n');
+      location.href = 'mailto:' + window.CONTACT_EMAIL + '?subject=' + encodeURIComponent('Précommande coffret – ' + d.get('nom')) + '&body=' + encodeURIComponent(corps);
+      msg.className = 'mt-3 text-sm text-olive'; msg.textContent = 'Votre messagerie s\'ouvre pour envoyer la demande.';
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    render();
+  </script>
+  <script type="module">
+    import { animate } from 'https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm';
+    window.motionAnimate = animate;
+  </script>
+</body>
+</html>
