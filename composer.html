@@ -303,6 +303,8 @@
     const KEY = 'nakur-coffret-v2';
     let state = { taille: 'baie', ordre: [], usage: 'cadeau', ruban: 'Or brossé', sellou: false, message: '' };
     try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.taille) state = { ...state, ...saved }; } catch (e) {}
+    // Taille demandée par un lien (ex. composer.html?taille=emir depuis l'accueil)
+    try { const t = new URLSearchParams(location.search).get('taille'); if (['ecrin','baie','emir'].includes(t)) state.taille = t; } catch (e) {}
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
     const taille = () => TAILLES.find(t => t.id === state.taille);
