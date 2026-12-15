@@ -46,7 +46,7 @@
   <!-- 1. EN-TÊTE -->
   <header id="top" class="sticky top-0 z-40 bg-creme/90 backdrop-blur border-b border-or/20">
     <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between" aria-label="Navigation principale">
-      <a href="#top" class="flex items-center gap-3" aria-label="Maison Nakûr, retour en haut de page">
+      <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="Maison Nakûr, retour en haut de page">
         <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" class="text-olive">
           <path d="M20 2 L25 10 L34 7 L31 16 L39 20 L31 24 L34 33 L25 30 L20 38 L15 30 L6 33 L9 24 L1 20 L9 16 L6 7 L15 10 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
           <path d="M20 12 C24.5 16 24.5 24 20 28 C15.5 24 15.5 16 20 12 Z" fill="#B8945A"/>
@@ -62,8 +62,6 @@
         <li><a href="#chanvre" class="hover:text-olive transition">Le Chanvre du Rif</a></li>
         <li><a href="#engagements" class="hover:text-olive transition">Engagements &amp; Qualité</a></li>
         <li><a href="#pro" class="hover:text-olive transition">Espace Pro / Hôtellerie</a></li>
-        <li><a href="bon-cadeau.html" class="hover:text-olive transition">Bon cadeau</a></li>
-        <li><a href="bons-de-reduction.html" class="hover:text-olive transition">Réductions</a></li>
       </ul>
       <a href="composer.html" class="hidden sm:inline-flex whitespace-nowrap items-center border border-olive text-olive px-5 py-2.5 text-xs uppercase tracking-luxe hover:bg-olive hover:text-creme transition">Composer un coffret</a>
       <button id="menuBtn" class="xl:hidden p-2 -mr-2" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -137,6 +135,23 @@
             <h3 class="font-serif text-2xl text-oliveDeep mt-4">Une fabrication intégrée</h3>
             <p class="mt-4 text-charbon/75 leading-relaxed">Toutes nos créations sont fabriquées dans notre atelier, sans sous-traitance. Pétrissage, façonnage, cuisson et mise en coffret : nous maîtrisons chaque étape.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 bis. VIDÉO : DE LA MER À LA GRAINE (images d'illustration générées) -->
+    <section class="relative h-[75vh] min-h-[480px] overflow-hidden bg-oliveDeep" aria-labelledby="rifTitle">
+      <video id="rifVideo" class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" poster="images/rif-aerien.jpg" aria-hidden="true">
+        <source src="videos/rif-aerien.mp4" type="video/mp4">
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-r from-charbon/80 via-charbon/45 to-charbon/10"></div>
+      <div class="relative h-full max-w-7xl mx-auto px-5 lg:px-8 flex flex-col justify-end pb-14 text-creme" data-reveal>
+        <p class="text-xs uppercase tracking-luxe text-or">D'où viennent nos graines</p>
+        <h2 id="rifTitle" class="font-serif text-4xl sm:text-6xl leading-tight mt-3 max-w-3xl">De la mer à la graine : les terrasses du Rif.</h2>
+        <p class="mt-4 max-w-xl text-creme/85">Entre la baie d'Al Hoceïma et les crêtes du Rif central, des coopératives autorisées cultivent sur leurs terrasses les graines qui composent notre farine.</p>
+        <div class="mt-6 flex items-center gap-4 text-xs">
+          <button id="rifToggle" type="button" class="border border-creme/50 px-4 py-2 uppercase tracking-luxe hover:border-or hover:text-or transition" aria-pressed="false">Mettre en pause</button>
+          <span class="text-creme/60">Images d'illustration</span>
         </div>
       </div>
     </section>
@@ -419,6 +434,13 @@
     mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
       mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false');
     }));
+
+    const rifV = document.getElementById('rifVideo'), rifB = document.getElementById('rifToggle');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { rifV.removeAttribute('autoplay'); rifV.pause(); rifB.textContent = 'Lire la vidéo'; rifB.setAttribute('aria-pressed', 'true'); }
+    rifB.addEventListener('click', () => {
+      if (rifV.paused) { rifV.play(); rifB.textContent = 'Mettre en pause'; rifB.setAttribute('aria-pressed', 'false'); }
+      else { rifV.pause(); rifB.textContent = 'Lire la vidéo'; rifB.setAttribute('aria-pressed', 'true'); }
+    });
 
     const notReady = (el, text) => { el.className = 'mt-4 text-sm text-terracotta'; el.textContent = text; };
 
