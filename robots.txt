@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nouarideba-bit.github.io/maison-nakur-site/sitemap.xml
