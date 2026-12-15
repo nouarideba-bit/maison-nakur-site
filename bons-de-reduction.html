@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bons de réduction — Maison Nakûr</title>
+  <meta name="description" content="Téléchargez vos bons de réduction Maison Nakûr, à présenter dans les boutiques partenaires.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { creme:'#FAF6EE', sable:'#F1EADB', sauge:'#A7B59A', olive:'#4A5A3A', oliveDeep:'#344128', or:'#B8945A', terracotta:'#C98B6B', charbon:'#2B2A27' },
+      fontFamily: { serif:['"Cormorant Garamond"','Georgia','serif'], sans:['"Plus Jakarta Sans"','system-ui','sans-serif'] },
+      letterSpacing: { luxe:'0.22em' } } } }
+  </script>
+  <style>
+    body { -webkit-font-smoothing: antialiased; }
+    .opt[aria-pressed="true"] { border-color:#4A5A3A; background:rgba(74,90,58,.06); box-shadow: inset 0 0 0 1px #4A5A3A; }
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 2cm; background: none; }
+      #printArea img { width: 16cm; box-shadow: none; }
+    }
+  </style>
+</head>
+<body class="bg-creme text-charbon font-sans">
+
+  <div id="banner" class="bg-oliveDeep text-creme text-center text-xs sm:text-sm py-2 px-4"></div>
+
+  <header class="border-b border-or/20 bg-creme/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3" aria-label="Maison Nakûr, accueil">
+        <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" class="text-olive"><path d="M20 2 L25 10 L34 7 L31 16 L39 20 L31 24 L34 33 L25 30 L20 38 L15 30 L6 33 L9 24 L1 20 L9 16 L6 7 L15 10 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 12 C24.5 16 24.5 24 20 28 C15.5 24 15.5 16 20 12 Z" fill="#B8945A"/></svg>
+        <span class="font-serif text-2xl text-oliveDeep">Maison Nakûr</span>
+      </a>
+      <nav class="flex gap-6 text-sm"><a href="composer.html" class="hover:text-olive hidden sm:inline">Composer un coffret</a><a href="index.html" class="hover:text-olive">← Accueil</a></nav>
+    </div>
+  </header>
+
+  <main id="clientView" class="max-w-7xl mx-auto px-5 lg:px-8 py-12 lg:py-20">
+    <div class="max-w-3xl">
+      <p class="text-xs uppercase tracking-luxe text-or mb-4">Bons de réduction</p>
+      <h1 class="font-serif text-5xl lg:text-6xl text-oliveDeep leading-tight">Votre avantage, à emporter en boutique.</h1>
+      <p class="mt-5 text-lg text-charbon/80">Choisissez une offre, téléchargez votre bon ou imprimez-le, puis présentez-le dans l'une de nos boutiques partenaires. Le commerçant scanne le QR code pour le valider.</p>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-6 space-y-8">
+        <section>
+          <h2 class="font-serif text-3xl text-oliveDeep"><span class="text-or">1.</span> Choisissez votre offre</h2>
+          <div id="offers" class="mt-5 grid gap-4"></div>
+        </section>
+        <section>
+          <h2 class="font-serif text-3xl text-oliveDeep"><span class="text-or">2.</span> Personnalisez</h2>
+          <label class="block text-sm mt-5">Votre prénom (facultatif, imprimé sur le bon)
+            <input id="prenom" maxlength="30" autocomplete="given-name" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+          </label>
+        </section>
+        <section class="bg-sable/60 p-6">
+          <h2 class="font-serif text-2xl text-oliveDeep">Conditions</h2>
+          <ul id="conditions" class="mt-3 space-y-2 text-sm text-charbon/75 list-disc pl-5"></ul>
+        </section>
+      </div>
+
+      <div class="lg:col-span-6 lg:sticky lg:top-28">
+        <div id="printArea" class="bg-sable/50 p-4 sm:p-6">
+          <img id="couponImg" alt="Aperçu du bon de réduction" class="w-full shadow-xl bg-creme">
+        </div>
+        <div class="mt-5 grid sm:grid-cols-2 gap-3">
+          <button type="button" id="dl" class="bg-oliveDeep text-creme px-6 py-4 text-xs uppercase tracking-luxe hover:bg-olive transition">Télécharger le bon</button>
+          <button type="button" id="print" class="border border-oliveDeep text-oliveDeep px-6 py-4 text-xs uppercase tracking-luxe hover:bg-oliveDeep hover:text-creme transition">Imprimer</button>
+        </div>
+        <button type="button" id="newCode" class="mt-3 text-xs uppercase tracking-luxe text-olive hover:underline">Générer un nouveau code</button>
+        <p class="mt-4 text-xs text-charbon/60">Sur téléphone : téléchargez l'image ou faites une capture d'écran, puis présentez-la en caisse.</p>
+      </div>
+    </div>
+
+    <section class="mt-20 border-t border-or/30 pt-12 grid md:grid-cols-2 gap-10">
+      <div>
+        <h2 class="font-serif text-3xl text-oliveDeep">Où utiliser vos bons ?</h2>
+        <p id="shops" class="mt-4 text-charbon/80"></p>
+      </div>
+      <div>
+        <h2 class="font-serif text-3xl text-oliveDeep">Vous êtes une boutique partenaire ?</h2>
+        <p class="mt-4 text-charbon/80">Scannez le QR code du bon avec l'appareil photo de votre téléphone : la page de vérification indique si le code est authentique et quelle offre appliquer. Vous pouvez aussi saisir le code à la main.</p>
+        <form id="manual" class="mt-5 flex border-b border-charbon/30">
+          <label for="manualCode" class="sr-only">Code du bon</label>
+          <input id="manualCode" placeholder="NKR-…" class="flex-1 bg-transparent py-3 outline-none uppercase tracking-wider">
+          <button class="text-xs uppercase tracking-luxe text-olive px-2">Vérifier</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <main id="verifyView" class="hidden max-w-xl mx-auto px-5 py-16 text-center">
+    <p class="text-xs uppercase tracking-luxe text-or">Vérification d'un bon Maison Nakûr</p>
+    <div id="verdict" class="mt-8 p-8 border-2"></div>
+    <p class="mt-6 text-sm text-charbon/65">Appliquez l'offre une seule fois et conservez le bon (ou notez son code) avec le ticket de caisse.</p>
+    <a href="bons-de-reduction.html" class="inline-block mt-8 text-sm text-olive hover:underline">Retour aux bons de réduction</a>
+  </main>
+
+  <footer class="bg-charbon text-creme/60 text-xs">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-8 flex flex-col sm:flex-row gap-2 justify-between">
+      <p>© <span id="year"></span> Maison Nakûr · Province d'Al Hoceïma, Maroc</p>
+      <a href="mentions-legales.html" class="hover:text-creme">Mentions légales</a>
+    </div>
+  </footer>
+
+  <script>
+    // ================= RÉGLAGES À VALIDER =================
+    // Tant que BONS_ACTIFS vaut false, les bons portent la mention « SPÉCIMEN » et ne sont pas valables.
+    const BONS_ACTIFS = false;
+    // Fin de validité au format AAAA-MM-JJ, ou null pour « 3 mois après l'ouverture ».
+    const FIN_VALIDITE = null;
+    // Boutiques partenaires (texte affiché). Laisser vide tant qu'aucune n'est signée.
+    const BOUTIQUES = '';
+    // Offres proposées : à valider avant activation.
+    const OFFRES = [
+      { id: 'B10', titre: '−10 %', detail: 'sur votre premier coffret', note: 'Valable sur tous les coffrets de la collection.' },
+      { id: 'E15', titre: '−15 %', detail: 'sur le Coffret Émir', note: 'Coffret de 24 pièces uniquement.' },
+      { id: 'SEL', titre: 'Sellou offert', detail: 'pour un Coffret de la Baie', note: 'Un pot de 250 g de Sellou de la Baie offert.' }
+    ];
+    const CONDITIONS = [
+      'Un seul bon par achat, non cumulable avec une autre offre.',
+      'Valable dans les boutiques partenaires de Maison Nakûr, dans la limite des stocks.',
+      'Ni remboursable, ni échangeable contre des espèces.',
+      'Le commerçant peut vérifier le bon en scannant son QR code.'
+    ];
+    // ======================================================
+
+    const $ = id => document.getElementById(id);
+    const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const PAGE = location.href.split('?')[0].split('#')[0];
+
+    function checksum(s) {
+      let h = 7;
+      for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 1021;
+      return ALPH[h % 32] + ALPH[Math.floor(h / 32) % 32];
+    }
+    function newCode(offre) {
+      const r = new Uint8Array(6); crypto.getRandomValues(r);
+      const body = 'NKR-' + offre + '-' + [...r].map(b => ALPH[b % 32]).join('');
+      return body + '-' + checksum(body);
+    }
+    function parse(code) {
+      const m = /^NKR-([A-Z0-9]{3})-([A-Z0-9]{6})-([A-Z0-9]{2})$/.exec((code || '').trim().toUpperCase());
+      if (!m) return null;
+      if (checksum(`NKR-${m[1]}-${m[2]}`) !== m[3]) return null;
+      return OFFRES.find(o => o.id === m[1]) || null;
+    }
+    const validite = () => FIN_VALIDITE
+      ? 'Valable jusqu\'au ' + new Date(FIN_VALIDITE + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+      : 'Valable 3 mois à compter de l\'ouverture';
+
+    const params = new URLSearchParams(location.search);
+    const toVerify = params.get('verifier');
+    $('year').textContent = new Date().getFullYear();
+    $('banner').textContent = BONS_ACTIFS
+      ? 'Bons valables dans les boutiques partenaires, selon les conditions indiquées.'
+      : 'Aperçu — les bons de réduction seront valables à l\'ouverture. Les bons téléchargés aujourd\'hui portent la mention « spécimen ».';
+
+    if (toVerify !== null) {
+      $('clientView').classList.add('hidden'); $('verifyView').classList.remove('hidden');
+      const o = parse(toVerify), v = $('verdict'), shown = document.createElement('p');
+      shown.className = 'mt-4 text-xs tracking-wider text-charbon/60'; shown.textContent = toVerify.toUpperCase().slice(0, 40);
+      if (o && BONS_ACTIFS) {
+        v.className = 'mt-8 p-8 border-2 border-olive bg-olive/5';
+        v.innerHTML = `<p class="font-serif text-4xl text-olive">Bon authentique ✓</p><p class="mt-4 font-serif text-3xl text-oliveDeep">${o.titre} ${o.detail}</p><p class="mt-2 text-sm text-charbon/70">${o.note}</p><p class="mt-4 text-sm">${validite()}</p>`;
+      } else if (o) {
+        v.className = 'mt-8 p-8 border-2 border-or bg-or/10';
+        v.innerHTML = `<p class="font-serif text-4xl text-or">Spécimen</p><p class="mt-4">Ce code est bien formé, mais les bons ne sont pas encore valables : la Maison n'a pas encore ouvert. Ne pas appliquer de réduction.</p>`;
+      } else {
+        v.className = 'mt-8 p-8 border-2 border-terracotta bg-terracotta/10';
+        v.innerHTML = `<p class="font-serif text-4xl text-terracotta">Code non reconnu</p><p class="mt-4">Ce code n'est pas un bon Maison Nakûr valide. Ne pas appliquer de réduction.</p>`;
+      }
+      v.appendChild(shown);
+    }
+
+    let offre = OFFRES[0], code = newCode(offre.id);
+
+    $('offers').innerHTML = OFFRES.map((o, i) => `
+      <button type="button" class="opt offer text-left border border-charbon/15 p-5 flex items-baseline gap-4 transition" data-i="${i}" aria-pressed="${i === 0}">
+        <span class="font-serif text-4xl text-terracotta shrink-0">${o.titre}</span>
+        <span><span class="block text-charbon">${o.detail}</span><span class="block text-xs text-charbon/60 mt-1">${o.note}</span></span>
+      </button>`).join('');
+    $('conditions').innerHTML = [validite() + '.', ...CONDITIONS].map(c => `<li>${c}</li>`).join('');
+    $('shops').textContent = BOUTIQUES || 'La liste de nos boutiques partenaires (épiceries fines, hôtels, concept-stores) sera publiée ici à l\'ouverture.';
+
+    function qrImage(text) {
+      const qr = qrcode(0, 'M'); qr.addData(text); qr.make();
+      const n = qr.getModuleCount(), c = document.createElement('canvas'), s = 6;
+      c.width = c.height = (n + 4) * s; const g = c.getContext('2d');
+      g.fillStyle = '#FAF6EE'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#2B2A27';
+      for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) g.fillRect((k + 2) * s, (r + 2) * s, s, s);
+      return c;
+    }
+    function star(g, cx, cy, R, r) {
+      g.beginPath();
+      for (let i = 0; i < 16; i++) { const a = Math.PI / 8 * i - Math.PI / 2, rad = i % 2 ? r : R; g.lineTo(cx + rad * Math.cos(a), cy + rad * Math.sin(a)); }
+      g.closePath();
+    }
+
+    async function draw() {
+      try { await document.fonts.load('500 170px "Cormorant Garamond"'); await document.fonts.load('600 26px "Plus Jakarta Sans"'); } catch (e) {}
+      const W = 1600, H = 900, c = document.createElement('canvas'); c.width = W; c.height = H;
+      const g = c.getContext('2d');
+      g.fillStyle = '#FAF6EE'; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#4A5A3A'; g.fillRect(0, 0, 1060, H);
+      g.strokeStyle = 'rgba(184,148,90,.35)'; g.lineWidth = 3; star(g, 900, 760, 300, 200); g.stroke();
+      g.setLineDash([14, 14]); g.strokeStyle = '#B8945A'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(1060, 40); g.lineTo(1060, H - 40); g.stroke(); g.setLineDash([]);
+      g.fillStyle = '#B8945A'; g.font = '600 26px "Plus Jakarta Sans"'; g.fillText('MAISON NAKÛR  ·  BON DE RÉDUCTION', 80, 110);
+      g.fillStyle = '#FAF6EE'; g.font = '500 170px "Cormorant Garamond"'; g.fillText(offre.titre, 72, 330);
+      g.font = '400 52px "Cormorant Garamond"'; g.fillText(offre.detail, 80, 410);
+      g.fillStyle = 'rgba(250,246,238,.8)'; g.font = '400 28px "Plus Jakarta Sans"'; g.fillText(offre.note, 80, 470);
+      const prenom = $('prenom').value.trim();
+      if (prenom) { g.fillStyle = '#FAF6EE'; g.font = 'italic 500 44px "Cormorant Garamond"'; g.fillText('Pour ' + prenom, 80, 570); }
+      g.fillStyle = 'rgba(250,246,238,.75)'; g.font = '400 24px "Plus Jakarta Sans"';
+      g.fillText(validite() + ' · un bon par achat, non cumulable.', 80, 790);
+      g.fillText('Boutiques partenaires Maison Nakûr · Al Hoceïma, Maroc', 80, 830);
+      const qr = qrImage(PAGE + '?verifier=' + code);
+      g.imageSmoothingEnabled = false; g.drawImage(qr, 1130, 150, 400, 400);
+      g.fillStyle = '#2B2A27'; g.font = '600 34px "Plus Jakarta Sans"'; g.textAlign = 'center';
+      g.fillText(code, 1330, 620);
+      g.fillStyle = '#4A5A3A'; g.font = '400 22px "Plus Jakarta Sans"'; g.fillText('À présenter en caisse', 1330, 670);
+      g.fillText('Scanner pour vérifier', 1330, 702);
+      g.textAlign = 'left';
+      if (!BONS_ACTIFS) {
+        g.save(); g.translate(530, 470); g.rotate(-0.28);
+        g.fillStyle = 'rgba(201,139,107,.55)'; g.font = '600 130px "Plus Jakarta Sans"'; g.textAlign = 'center';
+        g.fillText('SPÉCIMEN', 0, 50); g.restore();
+      }
+      $('couponImg').src = c.toDataURL('image/png');
+    }
+
+    document.addEventListener('click', e => {
+      const b = e.target.closest('.offer'); if (!b) return;
+      offre = OFFRES[+b.dataset.i]; code = newCode(offre.id);
+      document.querySelectorAll('.offer').forEach(x => x.setAttribute('aria-pressed', x === b));
+      draw();
+    });
+    let t; $('prenom').addEventListener('input', () => { clearTimeout(t); t = setTimeout(draw, 250); });
+    $('newCode').addEventListener('click', () => { code = newCode(offre.id); draw(); });
+    $('dl').addEventListener('click', () => {
+      const a = document.createElement('a'); a.href = $('couponImg').src;
+      a.download = 'Bon Maison Nakur ' + code + '.png'; document.body.appendChild(a); a.click(); a.remove();
+    });
+    $('print').addEventListener('click', () => window.print());
+    $('manual').addEventListener('submit', e => {
+      e.preventDefault(); const v = $('manualCode').value.trim(); if (v) location.href = PAGE + '?verifier=' + encodeURIComponent(v.toUpperCase());
+    });
+
+    if (toVerify === null) draw();
+  </script>
+</body>
+</html>
