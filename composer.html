@@ -75,7 +75,7 @@
     .slot::before { content:''; position:absolute; top:8%; bottom:8%; left:50%; transform:translateX(-50%); aspect-ratio:1; max-width:84%; border-radius:50%;
       background: radial-gradient(circle, #f9f2e4 0 56%, rgba(0,0,0,0) 58%), repeating-conic-gradient(#dcc69c 0 5deg, #f3e7cd 5deg 10deg);
       box-shadow: inset 0 2px 5px rgba(80,55,20,.35), 0 0 0 1px rgba(184,148,90,.65); }
-    .slot img { position:absolute; z-index:1; top:15%; left:50%; transform:translateX(-50%); height:70% !important; width:auto !important; aspect-ratio:1; max-width:76%; border-radius:50%; object-fit:cover; mix-blend-mode:multiply; }
+    .slot img { position:absolute; z-index:1; top:15%; left:50%; transform:translateX(-50%); height:70% !important; width:auto !important; aspect-ratio:1; max-width:76%; object-fit:contain; filter:drop-shadow(0 3px 3px rgba(60,40,10,.35)); }
     .slot .medaillon { position:absolute; z-index:1; top:15%; left:50%; transform:translateX(-50%); height:70% !important; width:auto !important; aspect-ratio:1; max-width:76%; border-radius:50%; }
     .slot-plein { cursor:pointer; transition: transform .15s; }
     .slot-plein:hover { transform: scale(.96); }
@@ -305,7 +305,7 @@
     // Photo réaliste de chaque pièce (images/pieces/<id>.jpg)
     const shape = (p, size = 40, alt = '') => p.photo === false
       ? `<span role="img" class="medaillon" aria-label="${alt || p.nom}" style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#46552F,#2A3520);color:#C9A464"><svg width="72%" height="72%" aria-hidden="true"><use href="#chanvre"/></svg></span>`
-      : `<img src="images/pieces/${p.id}.jpg" alt="${alt}" width="${size}" height="${size}" loading="lazy" class="w-full h-full object-cover">`;
+      : `<img src="images/pieces/${p.id}.png" alt="${alt}" width="${size}" height="${size}" loading="lazy" class="w-full h-full" style="object-fit:contain;padding:4px">`;
 
     // ===== État, gardé dans le navigateur =====
     const KEY = 'nakur-coffret-v3';
