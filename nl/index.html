@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <title>Maison Nakûr — Fijne patisserie uit de Rif met meel van hennepzaad</title>
+  <link rel="alternate" hreflang="fr" href="https://nouarideba-bit.github.io/maison-nakur-site/">
+  <link rel="alternate" hreflang="es" href="https://nouarideba-bit.github.io/maison-nakur-site/es/">
+  <link rel="alternate" hreflang="nl" href="https://nouarideba-bit.github.io/maison-nakur-site/nl/">
+  <link rel="alternate" hreflang="x-default" href="https://nouarideba-bit.github.io/maison-nakur-site/">
+  <meta name="description" content="Maison Nakûr, ambachtelijke Marokkaanse fijne patisserie uit Al Hoceïma: gazellenhoorntjes, ghriba, makrout en sellou met meel van hennepzaad uit de Rif. Zelf samen te stellen cassettes, cadeaubonnen en een zakelijke ruimte.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    body { -webkit-font-smoothing: antialiased; }
+    .zellige {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23B8945A' stroke-opacity='0.18' stroke-width='1'%3E%3Cpath d='M40 4 L52 28 L76 40 L52 52 L40 76 L28 52 L4 40 L28 28 Z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* ===== Vitrine : écrin 3D (styles repris de composer.html) ===== */
+    .ecrin-scene { --rib:#C9A464; --d:34px; perspective:1300px; perspective-origin:50% 0%; padding:70px 6px 36px; position:relative; }
+    .ecrin-scene::after { content:''; position:absolute; left:8%; right:8%; bottom:10px; height:46px; border-radius:50%;
+      background: radial-gradient(closest-side, rgba(30,30,18,.45), rgba(30,30,18,0)); filter: blur(6px); z-index:0; }
+    .ecrin { position:relative; z-index:1; transform-style:preserve-3d; transform: rotateX(var(--rx,26deg)) rotateY(var(--ry,0deg));
+      transition: transform .5s cubic-bezier(.22,1,.36,1); padding:16px 16px 18px; border-radius:4px;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 62%, rgba(255,255,255,.06) 80%, rgba(255,255,255,0) 100%),
+        radial-gradient(120% 90% at 30% 10%, #4a5a3a 0%, #34412a 45%, #222c1a 100%);
+      box-shadow: inset 0 0 0 1px rgba(214,178,112,.9), inset 0 0 0 5px #2a3521, inset 0 0 0 6px rgba(214,178,112,.45); }
+    .ecrin-face { position:absolute; pointer-events:none; backface-visibility:hidden; }
+    .ecrin-face-avant { left:0; right:0; top:100%; height:var(--d); transform-origin:top; transform: rotateX(-90deg);
+      background: linear-gradient(180deg,#2c3822,#1b2313); box-shadow: inset 0 1px 0 rgba(214,178,112,.9), inset 0 -1px 0 rgba(214,178,112,.5); }
+    .ecrin-face-g { top:0; bottom:0; right:100%; width:var(--d); transform-origin:right; transform: rotateY(90deg);
+      background: linear-gradient(90deg,#161d10,#26311d); box-shadow: inset -1px 0 0 rgba(214,178,112,.8); }
+    .ecrin-face-d { top:0; bottom:0; left:100%; width:var(--d); transform-origin:left; transform: rotateY(-90deg);
+      background: linear-gradient(270deg,#161d10,#2b3621); box-shadow: inset 1px 0 0 rgba(214,178,112,.8); }
+    .ecrin-couvercle { position:absolute; left:0; right:0; bottom:100%; height:100%; transform-origin:bottom; transform: rotateX(48deg);
+      border-radius:4px; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+      background: linear-gradient(180deg,#efe3c8 0%,#f8f0de 55%,#e5d4b0 100%);
+      box-shadow: inset 0 0 0 7px #2c3822, inset 0 0 0 8px rgba(214,178,112,.8), inset 0 0 0 9px #2c3822, inset 0 -10px 22px rgba(60,40,10,.25); }
+    .ecrin-embleme { width:34px; height:34px; }
+    .ecrin-marque { margin:0; font-family:'Cormorant Garamond',serif; font-size:clamp(14px,1.4vw,19px); letter-spacing:.34em; text-transform:uppercase; white-space:nowrap;
+      background: linear-gradient(180deg,#c9a05a 0%,#8f6a2c 55%,#6b4c1c 100%); -webkit-background-clip:text; font-weight:600; background-clip:text; color:transparent; }
+    .ecrin-lieu { margin:0; font-size:10px; font-weight:500; letter-spacing:.4em; text-transform:uppercase; color:#a9843f; }
+    .ecrin-ruban { position:absolute; top:0; bottom:0; left:20%; width:20px; z-index:1; pointer-events:none; transform: translateZ(.5px);
+      background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,0) 22%, rgba(255,255,255,.38) 48%, rgba(255,255,255,0) 60%, rgba(0,0,0,.25)), var(--rib); }
+    .ecrin-ruban-avant { position:absolute; top:0; bottom:0; left:20%; width:20px;
+      background: linear-gradient(90deg, rgba(0,0,0,.4), rgba(0,0,0,.1) 30%, rgba(255,255,255,.2) 50%, rgba(0,0,0,.35)), var(--rib); }
+    .ecrin-noeud { position:absolute; z-index:3; width:88px; left:calc(20% + 10px); bottom:-14px; transform:translateX(-50%) translateZ(4px); pointer-events:none; filter: drop-shadow(0 4px 4px rgba(0,0,0,.35)); }
+    .sans-ruban .ecrin-ruban-avant, .sans-ruban .ecrin-noeud { display:none; }
+    .ecrin-plateau { position:relative; z-index:2; padding:9px; border-radius:3px; transform: translateZ(1px);
+      background: linear-gradient(160deg, #f7efdd 0%, #eadcbf 55%, #f3e8d2 100%);
+      box-shadow: inset 0 3px 8px rgba(70,48,15,.35), inset 0 0 0 1px rgba(184,148,90,.7); }
+    .slot { position:relative; min-height:0; border-radius:3px; padding:0; overflow:hidden;
+      background: linear-gradient(150deg,#f5ecd9,#e3d3b2);
+      box-shadow: inset 0 2px 4px rgba(70,48,15,.28), inset 0 -1px 0 rgba(255,255,255,.7); }
+    .slot::before { content:''; position:absolute; top:8%; bottom:8%; left:50%; transform:translateX(-50%); aspect-ratio:1; max-width:84%; border-radius:50%;
+      background: radial-gradient(circle, #f9f2e4 0 56%, rgba(0,0,0,0) 58%), repeating-conic-gradient(#dcc69c 0 5deg, #f3e7cd 5deg 10deg);
+      box-shadow: inset 0 2px 5px rgba(80,55,20,.35), 0 0 0 1px rgba(184,148,90,.65); }
+    .slot img { position:absolute; z-index:1; top:15%; left:50%; transform:translateX(-50%); height:70% !important; width:auto !important; aspect-ratio:1; max-width:76%; border-radius:50%; object-fit:cover; mix-blend-mode:multiply; }
+    .slot-plein { cursor:pointer; transition: transform .15s; }
+    .slot-plein:hover { transform: scale(.96); }
+    .vitrine .ecrin { animation: balancement 9s ease-in-out infinite; }
+    .vitrine .ecrin.suit-souris { animation:none; }
+    @keyframes balancement { 0%,100% { transform: rotateX(26deg) rotateY(-7deg); } 50% { transform: rotateX(24deg) rotateY(7deg); } }
+    @media (prefers-reduced-motion: reduce) { .vitrine .ecrin { animation:none; } }
+    .vitrine .slot img { animation: apparition .8s both; }
+    @keyframes apparition { from { opacity:0; transform:translateX(-50%) scale(.6); } to { opacity:1; transform:translateX(-50%) scale(1); } }
+  </style>
+  <link rel="stylesheet" href="../assets/finitions.css">
+  <link rel="canonical" href="https://nouarideba-bit.github.io/maison-nakur-site/nl/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maison Nakûr">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:title" content="Maison Nakûr — Fijne patisserie uit de Rif met meel van hennepzaad">
+  <meta property="og:description" content="Maison Nakûr, ambachtelijke Marokkaanse fijne patisserie uit Al Hoceïma: gazellenhoorntjes, ghriba, makrout en sellou met meel van hennepzaad uit de Rif. Zelf samen te stellen cassettes, cadeaubonnen en een zakelijke ruimte.">
+  <meta property="og:url" content="https://nouarideba-bit.github.io/maison-nakur-site/nl/">
+  <meta property="og:image" content="https://nouarideba-bit.github.io/maison-nakur-site/images/artisanes.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Maison Nakûr — Fijne patisserie uit de Rif met meel van hennepzaad">
+  <meta name="twitter:description" content="Maison Nakûr, ambachtelijke Marokkaanse fijne patisserie uit Al Hoceïma: gazellenhoorntjes, ghriba, makrout en sellou met meel van hennepzaad uit de Rif. Zelf samen te stellen cassettes, cadeaubonnen en een zakelijke ruimte.">
+  <meta name="twitter:image" content="https://nouarideba-bit.github.io/maison-nakur-site/images/artisanes.jpg">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://nouarideba-bit.github.io/maison-nakur-site/#org",
+   "name": "Maison Nakûr",
+   "url": "https://nouarideba-bit.github.io/maison-nakur-site/",
+   "logo": "https://nouarideba-bit.github.io/maison-nakur-site/favicon.svg",
+   "email": "mnedjah@gmail.com",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+31687267720",
+    "email": "mnedjah@gmail.com",
+    "availableLanguage": [
+     "fr",
+     "ar"
+    ]
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://nouarideba-bit.github.io/maison-nakur-site/#page",
+   "url": "https://nouarideba-bit.github.io/maison-nakur-site/",
+   "name": "Maison Nakûr — Fijne patisserie uit de Rif met meel van hennepzaad",
+   "description": "Maison Nakûr, ambachtelijke Marokkaanse fijne patisserie uit Al Hoceïma: gazellenhoorntjes, ghriba, makrout en sellou met meel van hennepzaad uit de Rif. Zelf samen te stellen cassettes, cadeaubonnen en een zakelijke ruimte.",
+   "inLanguage": "fr",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Maison Nakûr",
+    "url": "https://nouarideba-bit.github.io/maison-nakur-site/"
+   },
+   "publisher": {
+    "@id": "https://nouarideba-bit.github.io/maison-nakur-site/#org"
+   }
+  }
+ ]
+}
+  </script>
+</head>
+<body class="bg-creme text-charbon font-sans">
+
+
+  <!-- 1. EN-TÊTE -->
+  <header id="top" class="sticky top-0 z-40 bg-creme/90 backdrop-blur border-b border-or/20">
+    <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between" aria-label="Hoofdnavigatie">
+      <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="Maison Nakûr, terug naar boven">
+        <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" class="text-olive">
+          <path d="M20 2 L25 10 L34 7 L31 16 L39 20 L31 24 L34 33 L25 30 L20 38 L15 30 L6 33 L9 24 L1 20 L9 16 L6 7 L15 10 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M20 12 C24.5 16 24.5 24 20 28 C15.5 24 15.5 16 20 12 Z" fill="#B8945A"/>
+        </svg>
+        <span class="leading-none">
+          <span class="block font-serif text-2xl tracking-wide text-oliveDeep">Maison Nakûr</span>
+          <span class="block text-[10px] uppercase tracking-luxe text-or mt-1">Fijne patisserie uit de Rif</span>
+        </span>
+      </a>
+      <ul class="hidden xl:flex items-center gap-7 text-sm whitespace-nowrap">
+        <li><a href="#maison" class="hover:text-olive transition">La Maison</a></li>
+        <li><a href="#creations" class="hover:text-olive transition">Onze creaties</a></li>
+        <li><a href="#chanvre" class="hover:text-olive transition">Hennep uit de Rif</a></li>
+        <li><a href="#engagements" class="hover:text-olive transition">Beloften &amp; kwaliteit</a></li>
+        <li><a href="#pro" class="hover:text-olive transition">Zakelijk / Horeca</a></li>
+      </ul>
+      <a href="composer.html" class="hidden sm:inline-flex whitespace-nowrap items-center border border-olive text-olive px-5 py-2.5 text-xs uppercase tracking-luxe hover:bg-olive hover:text-creme transition">Stel een cassette samen</a>
+      <button id="menuBtn" class="xl:hidden p-2 -mr-2" aria-label="Menu openen" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="hidden xl:hidden border-t border-or/20 bg-creme">
+      <ul class="px-5 py-4 space-y-3 text-base">
+        <li><a href="#maison" class="block py-1">La Maison</a></li>
+        <li><a href="#creations" class="block py-1">Onze creaties</a></li>
+        <li><a href="#chanvre" class="block py-1">Hennep uit de Rif</a></li>
+        <li><a href="#engagements" class="block py-1">Beloften &amp; kwaliteit</a></li>
+        <li><a href="#pro" class="block py-1">Zakelijk / Horeca</a></li>
+        <li><a href="composer.html" class="block py-1 text-terracotta">Stel een cassette samen</a></li>
+        <li><a href="bon-cadeau.html" class="block py-1">Een cadeaubon geven</a></li>
+        <li><a href="bons-de-reduction.html" class="block py-1">Kortingsbonnen</a></li>
+        <li><a href="devenir-distributeur.html" class="block py-1">Distributeur worden</a></li>
+        <li><a href="devenir-franchise.html" class="block py-1">Franchisenemer worden</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="avec-filets">
+    <!-- 2. HÉROS : vidéo de fond des artisanes (images d'illustration générées) -->
+    <section class="relative overflow-hidden min-h-[88vh] flex items-center bg-oliveDeep">
+      <div id="heroArt" class="absolute inset-0" aria-hidden="true">
+        <video id="heroVideo" class="absolute inset-0 w-full h-full object-cover scale-110" autoplay muted loop playsinline preload="auto" poster="../images/artisanes.jpg">
+          <source src="../videos/artisanes.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-r from-charbon/85 via-charbon/55 to-charbon/10"></div>
+      <div class="relative w-full max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+        <div class="max-w-2xl">
+          <p class="text-xs uppercase tracking-luxe text-or mb-6" data-hero>Marokkaanse patisserie met meel van hennepzaad · Al Hoceïma</p>
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-creme" data-hero>
+            De Marokkaanse patisserie, opnieuw uitgevonden <em class="text-or not-italic font-medium">met hennepmeel uit de Rif</em>.
+          </h1>
+          <p class="mt-8 text-lg text-creme/85 max-w-xl leading-relaxed" data-hero>
+            Gazellenhoorntjes, ghriba en sellou, met de hand gemaakt door de ambachtsvrouwen van Al Hoceïma. Elk recept bevat 25 % meel van hennepzaad, met een subtiele hazelnootsmaak. Een uitzonderlijke lekkernij, traceerbaar van de coöperatie tot in de cassette.
+          </p>
+          <div class="mt-10 flex flex-wrap gap-4" data-hero>
+            <a href="#creations" class="bg-or text-charbon px-7 py-4 text-xs uppercase tracking-luxe hover:bg-creme transition">Ontdek de collectie</a>
+            <a href="composer.html" class="border border-creme/50 text-creme px-7 py-4 text-xs uppercase tracking-luxe hover:border-or hover:text-or transition">Stel een cassette samen</a>
+          </div>
+          <p class="mt-6 inline-flex items-center gap-2 border border-or/50 text-or px-4 py-2 text-xs uppercase tracking-luxe" data-hero>25 % meel van hennepzaad · zonder THC</p>
+        </div>
+      </div>
+      <div class="absolute bottom-5 right-5 lg:right-8 flex items-center gap-4 text-xs text-creme/70">
+        <span>Sfeerbeelden</span>
+        <button id="heroToggle" type="button" class="border border-creme/40 px-3 py-1.5 uppercase tracking-luxe hover:border-or hover:text-or transition" aria-pressed="false">Pauze</button>
+      </div>
+    </section>
+
+    <!-- 3. SAVOIR-FAIRE & TERROIR -->
+    <section id="maison" class="bg-sable/60 border-y border-or/15">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+        <div class="max-w-3xl" data-reveal>
+          <p class="text-xs uppercase tracking-luxe text-or mb-4">La Maison · Ons vakmanschap &amp; onze streek</p>
+          <h2 class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Een naam uit de geschiedenis van de Rif.</h2>
+          <p class="mt-6 text-lg text-charbon/80 leading-relaxed">Nakûr — Nekor in het Berbers — was in de 8e eeuw de hoofdstad van een emiraat nabij het huidige Al Hoceïma, een centrum van cultuur en uitwisseling tussen het Rifgebergte en de Middellandse Zee. Maison Nakûr draagt die naam om te zeggen wat het is: een patisseriehuis geworteld in deze streek, dat de gebaren van de Marokkaanse familiepatisserie doorgeeft en ze verbindt met een zaadje uit eigen bodem.</p>
+        </div>
+        <div class="mt-14 grid md:grid-cols-3 gap-px bg-or/20" data-stagger>
+          <article class="bg-creme p-8 lg:p-10">
+            <span class="font-serif text-5xl text-or">01</span>
+            <h3 class="font-serif text-2xl text-oliveDeep mt-4">De ambachtsvrouwen van Al Hoceïma</h3>
+            <p class="mt-4 text-charbon/75 leading-relaxed">Elk stuk wordt met de hand gemaakt door vrouwen uit de regio, aangenomen en opgeleid in ons eigen atelier. Doorgegeven vakmanschap, lokale werkgelegenheid en gedeelde trots.</p>
+          </article>
+          <article class="bg-creme p-8 lg:p-10">
+            <span class="font-serif text-5xl text-or">02</span>
+            <h3 class="font-serif text-2xl text-oliveDeep mt-4">De coöperaties van de Rif</h3>
+            <p class="mt-4 text-charbon/75 leading-relaxed">Onze zaden zullen uitsluitend afkomstig zijn van erkende coöperaties en bedrijven uit de Rif. Elke partij wordt geïdentificeerd, gedocumenteerd en gecontroleerd voordat ze het atelier binnenkomt.</p>
+          </article>
+          <article class="bg-creme p-8 lg:p-10">
+            <span class="font-serif text-5xl text-or">03</span>
+            <h3 class="font-serif text-2xl text-oliveDeep mt-4">Alles in eigen huis</h3>
+            <p class="mt-4 text-charbon/75 leading-relaxed">Al onze creaties worden in ons eigen atelier gemaakt, zonder uitbesteding. Kneden, vormen, bakken en verpakken: wij beheersen elke stap.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 bis. VIDÉO : DE LA MER À LA GRAINE (images d'illustration générées) -->
+    <section class="relative h-[75vh] min-h-[480px] overflow-hidden bg-oliveDeep" aria-labelledby="rifTitle">
+      <video id="rifVideo" class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" poster="../images/rif-aerien.jpg" aria-hidden="true">
+        <source src="../videos/rif-aerien.mp4" type="video/mp4">
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-r from-charbon/80 via-charbon/45 to-charbon/10"></div>
+      <div class="relative h-full max-w-7xl mx-auto px-5 lg:px-8 flex flex-col justify-end pb-14 text-creme" data-reveal>
+        <p class="text-xs uppercase tracking-luxe text-or">Waar onze zaden vandaan komen</p>
+        <h2 id="rifTitle" class="font-serif text-4xl sm:text-6xl leading-tight mt-3 max-w-3xl">Van de zee tot het zaad: de terrassen van de Rif.</h2>
+        <p class="mt-4 max-w-xl text-creme/85">Tussen de baai van Al Hoceïma en de toppen van de centrale Rif telen erkende coöperaties op hun terrassen de zaden waaruit ons meel bestaat.</p>
+        <div class="mt-6 flex items-center gap-4 text-xs">
+          <button id="rifToggle" type="button" class="border border-creme/50 px-4 py-2 uppercase tracking-luxe hover:border-or hover:text-or transition" aria-pressed="false">Pauzeren</button>
+          <span class="text-creme/60">Sfeerbeelden</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LA GRAINE DE CHANVRE -->
+    <section id="chanvre" class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-5 lg:sticky lg:top-32" data-reveal>
+          <p class="text-xs uppercase tracking-luxe text-or mb-4">Hennep uit de Rif</p>
+          <h2 class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Een voedzaam zaad met een hazelnootsmaak.</h2>
+          <p class="mt-6 text-lg text-charbon/80 leading-relaxed">Ons meel wordt gemaakt van gepelde hennepzaden. Niet de bloem en niet het blad van de plant, maar het zaad: al eeuwenlang gegeten en gewaardeerd om zowel de smaak als de voedingswaarde. Het vormt een afgemeten deel van het recept, naast traditionele griesmeel en bloem.</p>
+          <p class="mt-4 text-sm text-charbon/60 leading-relaxed">De informatie hiernaast beschrijft het ingrediënt. Het zijn geen gezondheidsclaims over onze patisserie, die in de eerste plaats een lekkernij blijft.</p>
+        </div>
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6" data-stagger>
+          <div class="border border-or/30 p-8">
+            <h3 class="font-serif text-2xl text-oliveDeep">Een subtiele smaak</h3>
+            <p class="mt-3 text-charbon/75 leading-relaxed">Een zachte toets van hazelnoot en geroosterd graan, die vanzelf samengaat met amandel, honing en oranjebloesem.</p>
+          </div>
+          <div class="border border-or/30 p-8">
+            <h3 class="font-serif text-2xl text-oliveDeep">Plantaardige eiwitten</h3>
+            <p class="mt-3 text-charbon/75 leading-relaxed">Gepeld hennepzaad is van nature rijk aan plantaardige eiwitten.</p>
+          </div>
+          <div class="border border-or/30 p-8">
+            <h3 class="font-serif text-2xl text-oliveDeep">Omega-3 en vezels</h3>
+            <p class="mt-3 text-charbon/75 leading-relaxed">Het levert vetzuren uit de omega-3-familie (alfa-linoleenzuur) en vezels.</p>
+          </div>
+          <div class="border border-olive/40 bg-olive/5 p-8">
+            <h3 class="font-serif text-2xl text-oliveDeep">Geen psychoactief effect</h3>
+            <p class="mt-3 text-charbon/75 leading-relaxed">Hennepzaad heeft geen enkel psychoactief effect. Om dat te garanderen wordt het THC-gehalte van elke partij in een laboratorium gecontroleerd, binnen de wettelijke grenswaarden.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COLLECTION SIGNATURE -->
+    <section id="creations" class="bg-oliveDeep text-creme">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6" data-reveal>
+          <div class="max-w-2xl">
+            <p class="text-xs uppercase tracking-luxe text-or mb-4">Onze creaties · Collectie Signature</p>
+            <h2 class="font-serif text-4xl lg:text-5xl leading-tight">Onze creaties, één streek.</h2>
+          </div>
+          <p class="text-creme/70 max-w-md">Recepten worden nog verfijnd. Samenstelling en allergenen zijn indicatief en worden bij de verkoop op elk etiket bevestigd. Sfeerbeelden.</p>
+        </div>
+
+        <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6" data-stagger>
+          <article class="bg-creme text-charbon flex flex-col group">
+            <div class="aspect-square bg-sable overflow-hidden">
+              <img src="../images/hilal.jpg" width="1200" height="1200" loading="lazy" alt="Hilal-gazellenhoorntjes bestrooid met hennepzaad op een keramisch bord" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-[10px] uppercase tracking-luxe text-or">Gazellenhoorntje</p>
+              <h3 class="font-serif text-3xl text-oliveDeep mt-1">Hilal</h3>
+              <p class="mt-3 text-sm text-charbon/75 leading-relaxed flex-1">Een halve maan van dun, krokant deeg, met een hart van amandel en oranjebloesem en een vleugje geroosterde hennep.</p>
+              <p class="mt-5 text-xs text-charbon/60 border-t border-or/30 pt-4"><span class="font-semibold text-charbon/80">Allergenen:</span> gluten, noten (amandel), melk.</p>
+            </div>
+          </article>
+          <article class="bg-creme text-charbon flex flex-col group">
+            <div class="aspect-square bg-sable overflow-hidden">
+              <img src="../images/ghriba-des-cimes.jpg" width="1200" height="1200" loading="lazy" alt="Ghriba van de Toppen met goudkleurige barstjes, geserveerd met een potje honing" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-[10px] uppercase tracking-luxe text-or">Smeltende ghriba</p>
+              <h3 class="font-serif text-3xl text-oliveDeep mt-1">Ghriba van de Toppen</h3>
+              <p class="mt-3 text-sm text-charbon/75 leading-relaxed flex-1">De goudkleurige barstjes van de traditionele ghriba, een textuur die smelt in de mond en de zoetheid van berghoning uit de Rif.</p>
+              <p class="mt-5 text-xs text-charbon/60 border-t border-or/30 pt-4"><span class="font-semibold text-charbon/80">Allergenen:</span> gluten, melk, ei.</p>
+            </div>
+          </article>
+          <article class="bg-creme text-charbon flex flex-col group">
+            <div class="aspect-square bg-sable overflow-hidden">
+              <img src="../images/sellou-de-la-baie.jpg" width="1200" height="1200" loading="lazy" alt="Sellou van de Baai als koepel, versierd met amandelen, sesam en hennepzaad" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-[10px] uppercase tracking-luxe text-or">Sellou</p>
+              <h3 class="font-serif text-3xl text-oliveDeep mt-1">Sellou van de Baai</h3>
+              <p class="mt-3 text-sm text-charbon/75 leading-relaxed flex-1">Geroosterd meel, amandelen, sesam en hennepzaad: hét recept om te delen, intens en geurig, als eerbetoon aan de baai van Al Hoceïma.</p>
+              <p class="mt-5 text-xs text-charbon/60 border-t border-or/30 pt-4"><span class="font-semibold text-charbon/80">Allergenen:</span> gluten, noten (amandel), sesam, melk.</p>
+            </div>
+          </article>
+          <article class="bg-creme text-charbon flex flex-col group">
+            <div class="aspect-square bg-sable overflow-hidden">
+              <img src="../images/coffret-emir.jpg" width="1200" height="905" loading="lazy" alt="Saliegroene Emir-cassette met gouden ster, gevuld met gazellenhoorntjes" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-[10px] uppercase tracking-luxe text-or">Prestige-proefcassette</p>
+              <h3 class="font-serif text-3xl text-oliveDeep mt-1">Cassette Emir</h3>
+              <p class="mt-3 text-sm text-charbon/75 leading-relaxed flex-1">De hele collectie samen in onze saliegroene etui met gouden ster: het ideale geschenk voor feestdagen, bijzondere gasten en relatiegeschenken.</p>
+              <p class="mt-5 text-xs text-charbon/60 border-t border-or/30 pt-4"><span class="font-semibold text-charbon/80">Allergenen:</span> gluten, noten (amandel), sesam, melk, ei.</p>
+            </div>
+          </article>
+        </div>
+
+
+        <div class="mt-14" data-reveal>
+          <p class="text-xs uppercase tracking-luxe text-or mb-5">En ook in onze zelf samen te stellen etuis</p>
+          <div class="grid md:grid-cols-3 gap-6">
+            <a href="composer.html" class="group flex items-center gap-5 border border-or/30 bg-creme/5 p-5 hover:bg-creme/10 transition">
+              <img src="../images/pieces/briouate.jpg" width="96" height="96" loading="lazy" alt="Briouate Badis" class="w-24 h-24 rounded-full object-cover ring-1 ring-or/60 shrink-0 transition duration-500 group-hover:scale-105">
+              <div>
+                <p class="text-[10px] uppercase tracking-luxe text-or">Briouate</p>
+                <h3 class="font-serif text-2xl leading-tight">Briouate Badis</h3>
+                <p class="text-sm text-creme/70 mt-1">Krokant deeg, amandel en honing.</p>
+                <p class="text-[11px] text-creme/50 mt-2">Allergenen: gluten, noten (amandel), melk.</p>
+              </div>
+            </a>
+            <a href="composer.html" class="group flex items-center gap-5 border border-or/30 bg-creme/5 p-5 hover:bg-creme/10 transition">
+              <img src="../images/pieces/makrout.jpg" width="96" height="96" loading="lazy" alt="Makrout uit de Rif" class="w-24 h-24 rounded-full object-cover ring-1 ring-or/60 shrink-0 transition duration-500 group-hover:scale-105">
+              <div>
+                <p class="text-[10px] uppercase tracking-luxe text-or">Makrout</p>
+                <h3 class="font-serif text-2xl leading-tight">Makrout uit de Rif</h3>
+                <p class="text-sm text-creme/70 mt-1">Griesmeel, dadelpasta, honing.</p>
+                <p class="text-[11px] text-creme/50 mt-2">Allergenen: gluten, melk.</p>
+              </div>
+            </a>
+            <a href="composer.html" class="group flex items-center gap-5 border border-or/30 bg-creme/5 p-5 hover:bg-creme/10 transition">
+              <img src="../images/pieces/fekkas.jpg" width="96" height="96" loading="lazy" alt="Fekkas Nakûr" class="w-24 h-24 rounded-full object-cover ring-1 ring-or/60 shrink-0 transition duration-500 group-hover:scale-105">
+              <div>
+                <p class="text-[10px] uppercase tracking-luxe text-or">Fekkas</p>
+                <h3 class="font-serif text-2xl leading-tight">Fekkas Nakûr</h3>
+                <p class="text-sm text-creme/70 mt-1">Krokant met amandelen en zaden.</p>
+                <p class="text-[11px] text-creme/50 mt-2">Allergenen: gluten, noten (amandel), ei.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-16 grid md:grid-cols-2 gap-10 items-center bg-creme/5 border border-or/30 p-8 lg:p-12" data-reveal>
+          <div>
+            <p class="text-xs uppercase tracking-luxe text-or">Exclusief bij de Maison</p>
+            <h3 class="font-serif text-4xl mt-3">Het Etui dat vertelt</h3>
+            <p class="mt-4 text-creme/75">Stop een geheime boodschap in uw cassette. Door de kaart te scannen opent de ontvanger een envelop op de telefoon, ontdekt uw woorden en daarna het verhaal van de cassette: de ambachtsvrouw die haar maakte, de coöperatie van herkomst en de analyse van de partij.</p>
+            <a href="ecrin.html" class="inline-block mt-6 bg-or text-charbon px-7 py-4 text-xs uppercase tracking-luxe hover:bg-creme transition">Mijn geheime boodschap maken</a>
+          </div>
+          <a href="ecrin.html?lot=DEMO" class="block text-center border border-dashed border-or/50 p-10 hover:border-or transition">
+            <span class="font-serif text-6xl text-or">✉</span>
+            <span class="block mt-4 text-sm text-creme/70">Bekijk de demo: open de envelop</span>
+          </a>
+        </div>
+        <div class="mt-16 grid md:grid-cols-3 gap-8 border-t border-creme/15 pt-12" data-stagger>
+          <div>
+            <p class="font-serif text-2xl text-creme">Etui Mediterraan</p>
+            <p class="mt-2 text-sm text-creme/70">Zes stuks, voor een attentie of een welkomstgebaar op de kamer.</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl text-creme">Cassette Emir</p>
+            <p class="mt-2 text-sm text-creme/70">Vierentwintig stuks, de complete collectie, om te ontvangen en te schenken.</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl text-creme">Eén partij, één verhaal</p>
+            <p class="mt-2 text-sm text-creme/70">Elke cassette krijgt een partijnummer en een QR-code die naar de traceerbaarheidsfiche leidt.</p>
+          </div>
+        </div>
+        <div class="mt-12 text-center" data-reveal>
+          <a href="composer.html" class="inline-block bg-or text-charbon px-8 py-4 text-xs uppercase tracking-luxe hover:bg-creme transition">Mijn cassette samenstellen, om te geven of voor mezelf</a>
+          <a href="bon-cadeau.html" class="inline-block mt-4 sm:mt-0 sm:ml-4 border border-creme/40 text-creme px-8 py-4 text-xs uppercase tracking-luxe hover:border-or hover:text-or transition">Een cadeaubon geven</a>
+          <a href="bons-de-reduction.html" class="inline-block mt-4 sm:mt-0 sm:ml-4 border border-creme/40 text-creme px-8 py-4 text-xs uppercase tracking-luxe hover:border-or hover:text-or transition">Een kortingsbon downloaden</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- VITRINE : ÉCRIN 3D -->
+    <section id="vitrine" class="vitrine bg-creme overflow-hidden" aria-labelledby="vitrineTitre">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5" data-reveal>
+          <p class="text-xs uppercase tracking-luxe text-or mb-4">Signatuur van de Maison</p>
+          <h2 id="vitrineTitre" class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Uw etui, stuk voor stuk samengesteld.</h2>
+          <p class="mt-6 text-charbon/75 leading-relaxed">Olijfgroene lak, gouden biezen, geplooide vakjes en satijnen lint: kies elk gebakje en zie uw cassette zich voor uw ogen vullen, voordat u haar weggeeft of uzelf trakteert.</p>
+          <ul class="mt-8 grid grid-cols-3 gap-3 text-center" aria-label="Formaat van de cassette">
+            <li><a href="composer.html?taille=ecrin" data-taille="ecrin" data-pieces="6" aria-pressed="false" class="vitrine-taille block border border-or/40 py-4 hover:border-olive hover:bg-olive/10 transition" aria-label="Bekijk de cassette van 6 stuks"><span class="block font-serif text-3xl text-oliveDeep">6</span><span class="text-[11px] uppercase tracking-luxe text-charbon/60">stuks</span><span class="block mt-1 text-xs text-or">18 €</span></a></li>
+            <li><a href="composer.html?taille=baie" data-taille="baie" data-pieces="12" aria-pressed="true" class="vitrine-taille block border border-olive bg-olive/5 py-4 hover:border-olive hover:bg-olive/10 transition" aria-label="Bekijk de cassette van 12 stuks"><span class="block font-serif text-3xl text-oliveDeep">12</span><span class="text-[11px] uppercase tracking-luxe text-charbon/60">stuks</span><span class="block mt-1 text-xs text-or">36 €</span></a></li>
+            <li><a href="composer.html?taille=emir" data-taille="emir" data-pieces="24" aria-pressed="false" class="vitrine-taille block border border-or/40 py-4 hover:border-olive hover:bg-olive/10 transition" aria-label="Bekijk de cassette van 24 stuks"><span class="block font-serif text-3xl text-oliveDeep">24</span><span class="text-[11px] uppercase tracking-luxe text-charbon/60">stuks</span><span class="block mt-1 text-xs text-or">72 €</span></a></li>
+          </ul>
+          <p class="mt-3 text-xs text-charbon/60">€ 3 per stuk.</p>
+          <a href="composer.html?taille=baie" id="vitrineComposer" class="mt-10 inline-block bg-olive text-creme px-8 py-4 text-xs uppercase tracking-luxe hover:bg-oliveDeep transition">Stel de uwe samen</a>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="ecrin-scene" id="vitrineScene" aria-label="Etui van Maison Nakûr gevuld met 12 gebakjes" role="img">
+            <div class="ecrin" id="vitrineEcrin">
+              <div class="ecrin-couvercle" aria-hidden="true">
+                <svg class="ecrin-embleme" viewBox="0 0 40 40"><path d="M20 2 L25 10 L34 7 L31 16 L39 20 L31 24 L34 33 L25 30 L20 38 L15 30 L6 33 L9 24 L1 20 L9 16 L6 7 L15 10 Z" fill="none" stroke="#C9A464" stroke-width="1.2"/><path d="M20 12 C24.5 16 24.5 24 20 28 C15.5 24 15.5 16 20 12 Z" fill="#C9A464"/></svg>
+                <p class="ecrin-marque">Maison Nakûr</p>
+                <p class="ecrin-lieu">Al Hoceïma</p>
+              </div>
+              <div class="ecrin-face ecrin-face-g" aria-hidden="true"></div>
+              <div class="ecrin-face ecrin-face-d" aria-hidden="true"></div>
+              <div class="ecrin-face ecrin-face-avant" aria-hidden="true"><div class="ecrin-ruban-avant"></div></div>
+              <div class="ecrin-ruban" aria-hidden="true"></div>
+              <svg class="ecrin-noeud" viewBox="0 0 120 70" aria-hidden="true">
+                <path d="M60 30 C40 4 8 6 10 24 C12 40 40 40 60 32Z" fill="var(--rib)"/>
+                <path d="M60 30 C80 4 112 6 110 24 C108 40 80 40 60 32Z" fill="var(--rib)"/>
+                <path d="M60 30 C44 12 20 12 18 22 C30 18 46 22 60 30Z" fill="#fff" opacity=".28"/>
+                <path d="M60 30 C76 12 100 12 102 22 C90 18 74 22 60 30Z" fill="#fff" opacity=".28"/>
+                <path d="M54 34 L40 68 L48 62 L54 69 L60 36Z M66 34 L80 68 L72 62 L66 69 L60 36Z" fill="var(--rib)"/>
+                <path d="M54 34 L40 68 L48 62 L54 69 L60 36Z M66 34 L80 68 L72 62 L66 69 L60 36Z" fill="#000" opacity=".12"/>
+                <rect x="52" y="24" width="16" height="14" rx="4" fill="var(--rib)"/>
+                <rect x="52" y="24" width="16" height="14" rx="4" fill="url(#noeudRefletV)"/>
+                <defs><linearGradient id="noeudRefletV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
+              </svg>
+              <div class="ecrin-plateau"><div id="vitrineSlots" class="grid gap-1.5" style="aspect-ratio:4/3;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))"><div class="slot"><img src="../images/pieces/hilal.jpg" alt="Hilal, gazellenhoorntje — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.00s"></div><div class="slot"><img src="../images/pieces/ghriba.jpg" alt="Ghriba van de Toppen — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.15s"></div><div class="slot"><img src="../images/pieces/briouate.jpg" alt="Briouate Badis — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.30s"></div><div class="slot"><img src="../images/pieces/makrout.jpg" alt="Makrout uit de Rif — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.45s"></div><div class="slot"><img src="../images/pieces/fekkas.jpg" alt="Fekkas Nakûr — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.60s"></div><div class="slot"><img src="../images/pieces/hilal.jpg" alt="Hilal, gazellenhoorntje — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.75s"></div><div class="slot"><img src="../images/pieces/ghriba.jpg" alt="Ghriba van de Toppen — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.90s"></div><div class="slot"><img src="../images/pieces/makrout.jpg" alt="Makrout uit de Rif — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.05s"></div><div class="slot"><img src="../images/pieces/briouate.jpg" alt="Briouate Badis — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.20s"></div><div class="slot"><img src="../images/pieces/fekkas.jpg" alt="Fekkas Nakûr — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.35s"></div><div class="slot"><img src="../images/pieces/ghriba.jpg" alt="Ghriba van de Toppen — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.50s"></div><div class="slot"><img src="../images/pieces/hilal.jpg" alt="Hilal, gazellenhoorntje — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.65s"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TRANSPARENCE, TRAÇABILITÉ & CONFORMITÉ -->
+    <section id="engagements" class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+      <div class="max-w-3xl" data-reveal>
+        <p class="text-xs uppercase tracking-luxe text-or mb-4">Beloften &amp; kwaliteit</p>
+        <h2 class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Transparantie, traceerbaarheid, naleving.</h2>
+        <p class="mt-6 text-lg text-charbon/80 leading-relaxed">Hennep is een gereguleerd ingrediënt. Wij maken er een erezaak van: elke stap wordt gedocumenteerd, gecontroleerd en in overeenstemming met de Marokkaanse regelgeving.</p>
+      </div>
+      <div class="mt-14 grid md:grid-cols-2 lg:grid-cols-4 gap-6" data-stagger>
+        <div class="p-8 bg-sable/60">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4A5A3A" stroke-width="1.3" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3 class="font-serif text-2xl text-oliveDeep mt-5">Wettelijk kader</h3>
+          <p class="mt-3 text-sm text-charbon/75 leading-relaxed">Onze activiteit valt onder wet nr. 13-21 over het legale gebruik van cannabis. Ze start pas nadat de vergunningen van het ANRAC zijn verkregen.</p>
+        </div>
+        <div class="p-8 bg-sable/60">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4A5A3A" stroke-width="1.3" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 14h9"/></svg>
+          <h3 class="font-serif text-2xl text-oliveDeep mt-5">THC-controle</h3>
+          <p class="mt-3 text-sm text-charbon/75 leading-relaxed">Elke partij grondstof en eindproduct wordt geanalyseerd door een onafhankelijk laboratorium; elke niet-conforme partij wordt geblokkeerd.</p>
+        </div>
+        <div class="p-8 bg-sable/60">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4A5A3A" stroke-width="1.3" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+          <h3 class="font-serif text-2xl text-oliveDeep mt-5">Volledige traceerbaarheid</h3>
+          <p class="mt-3 text-sm text-charbon/75 leading-relaxed">Elke cassette wordt gekoppeld aan haar partij: coöperatie van herkomst, productiedatum, uitgevoerde controles en bestemming. Er is een terugroepprocedure voorzien.</p>
+        </div>
+        <div class="p-8 bg-sable/60">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4A5A3A" stroke-width="1.3" aria-hidden="true"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+          <h3 class="font-serif text-2xl text-oliveDeep mt-5">HACCP-hygiëne</h3>
+          <p class="mt-3 text-sm text-charbon/75 leading-relaxed">Een atelier ontworpen volgens de HACCP-methode, dat vóór elke verkoop de sanitaire erkenning van het ONSSA moet krijgen.</p>
+        </div>
+      </div>
+      <p class="mt-8 text-xs text-charbon/55">De vergunningsnummers van het ANRAC en het ONSSA worden op deze pagina gepubliceerd zodra ze zijn afgegeven.</p>
+    </section>
+
+    <!-- 7. ESPACE PRO -->
+    <section id="pro" class="bg-sable/60 border-y border-or/15">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16">
+        <div class="lg:col-span-5" data-reveal>
+          <p class="text-xs uppercase tracking-luxe text-or mb-4">Zakelijk · Horeca &amp; delicatessenzaken</p>
+          <h2 class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Haal de Rif naar uw tafel.</h2>
+          <p class="mt-6 text-lg text-charbon/80 leading-relaxed">Luxehotels, riads, gastronomische restaurants en delicatessenzaken: sluit u aan bij onze eerste partners en ontvang bij de opening met voorrang onze professionele proefcassette.</p>
+          <ul class="mt-8 space-y-4 text-charbon/80">
+            <li class="flex gap-3"><span class="text-or" aria-hidden="true">—</span>Welkomstetuis en mignardises voor de horeca</li>
+            <li class="flex gap-3"><span class="text-or" aria-hidden="true">—</span>Wederverkoopassortiment voor delicatessenzaken</li>
+            <li class="flex gap-3"><span class="text-or" aria-hidden="true">—</span>Gepersonaliseerde cassettes als relatiegeschenk</li>
+            <li class="flex gap-3"><span class="text-or" aria-hidden="true">—</span>Technische fiches, allergenen en traceerbaarheidsdocumenten inbegrepen</li>
+          </ul>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="devenir-distributeur.html" class="border border-olive text-olive px-5 py-3 text-xs uppercase tracking-luxe hover:bg-olive hover:text-creme transition">Distributeur worden</a>
+            <a href="devenir-franchise.html" class="border border-olive text-olive px-5 py-3 text-xs uppercase tracking-luxe hover:bg-olive hover:text-creme transition">Franchisenemer worden</a>
+          </div>
+        </div>
+        <form id="proForm" class="lg:col-span-7 bg-creme p-8 lg:p-10" data-reveal novalidate>
+          <h3 class="font-serif text-2xl text-oliveDeep">Partneraanvraag</h3>
+          <div class="mt-6 grid sm:grid-cols-2 gap-5">
+            <label class="block text-sm">Voor- en achternaam<span class="text-terracotta"> *</span>
+              <input name="nom" required autocomplete="name" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+            </label>
+            <label class="block text-sm">Zaak<span class="text-terracotta"> *</span>
+              <input name="etablissement" required autocomplete="organization" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+            </label>
+            <label class="block text-sm">Zakelijk e-mailadres<span class="text-terracotta"> *</span>
+              <input type="email" name="email" required autocomplete="email" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+            </label>
+            <label class="block text-sm">Telefoon
+              <input type="tel" name="telephone" autocomplete="tel" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+            </label>
+            <label class="block text-sm">Soort zaak
+              <select name="type" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+                <option>Hotel / Riad</option><option>Gastronomisch restaurant</option><option>Delicatessenzaak</option><option>Relatiegeschenken</option><option>Anders</option>
+              </select>
+            </label>
+            <label class="block text-sm">Plaats
+              <input name="ville" autocomplete="address-level2" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+            </label>
+          </div>
+          <fieldset class="mt-6 text-sm">
+            <legend class="mb-3">Uw aanvraag</legend>
+            <label class="flex items-center gap-3 mb-2"><input type="checkbox" name="demande" value="Coffret de dégustation professionnel" class="accent-olive"> Bij de opening een proefcassette ontvangen</label>
+            <label class="flex items-center gap-3 mb-2"><input type="checkbox" name="demande" value="Devenir revendeur" class="accent-olive"> Wederverkoper worden</label>
+            <label class="flex items-center gap-3"><input type="checkbox" name="demande" value="Plaquette professionnelle" class="accent-olive"> De zakelijke brochure ontvangen</label>
+          </fieldset>
+          <label class="block text-sm mt-6">Bericht
+            <textarea name="message" rows="3" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2 resize-none"></textarea>
+          </label>
+          <label class="flex items-start gap-3 mt-6 text-xs text-charbon/70"><input type="checkbox" name="consentement" required class="accent-olive mt-0.5"> <span>Ik ga ermee akkoord dat mijn gegevens worden gebruikt om mijn aanvraag te beantwoorden, overeenkomstig de AVG (Europese verordening 2016/679) en de Marokkaanse wet nr. 09-08 over de bescherming van persoonsgegevens.<span class="text-terracotta"> *</span></span></label>
+          <button type="submit" class="mt-8 bg-oliveDeep text-creme px-8 py-4 text-xs uppercase tracking-luxe hover:bg-olive transition">Mijn aanvraag versturen</button>
+          <p class="mt-3 text-center text-sm text-charbon/70">Sneller: <a href="https://wa.me/31687267720?text=Bonjour%20Maison%20Nak%C3%BBr%2C%20je%20vous%20contacte%20pour%20une%20demande%20professionnelle." target="_blank" rel="noopener" class="text-olive underline underline-offset-4 hover:text-oliveDeep">stuur ons een bericht via WhatsApp</a></p>
+          <p id="formMsg" class="mt-4 text-sm" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. PIED DE PAGE -->
+  <footer class="bg-charbon text-creme/80">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-4">
+        <p class="font-serif text-3xl text-creme">Maison Nakûr</p>
+        <p class="mt-3 text-sm leading-relaxed">Ambachtelijke Marokkaanse fijne patisserie met meel van hennepzaad uit de Rif.</p>
+        <p class="mt-5 text-sm">Provincie Al Hoceïma, Marokko</p>
+      </div>
+      <div class="md:col-span-3">
+        <p class="text-xs uppercase tracking-luxe text-or mb-4">La Maison</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#maison" class="hover:text-creme">Ons vakmanschap</a></li>
+          <li><a href="#creations" class="hover:text-creme">Onze creaties</a></li>
+          <li><a href="#engagements" class="hover:text-creme">Beloften &amp; kwaliteit</a></li>
+          <li><a href="composer.html" class="hover:text-creme">Stel een cassette samen</a></li>
+          <li><a href="bon-cadeau.html" class="hover:text-creme">Cadeaubon</a></li>
+          <li><a href="ecrin.html" class="hover:text-creme">Het Etui dat vertelt</a></li>
+          <li><a href="bons-de-reduction.html" class="hover:text-creme">Kortingsbonnen</a></li>
+          <li><a href="devenir-distributeur.html" class="hover:text-creme">Distributeur worden</a></li>
+          <li><a href="devenir-franchise.html" class="hover:text-creme">Franchisenemer worden</a></li>
+          <li><a href="https://wa.me/31687267720" target="_blank" rel="noopener" class="hover:text-creme">WhatsApp +31 6 87 26 77 20</a></li>
+          <li><a href="mentions-legales.html" class="hover:text-creme">Juridische informatie</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-5">
+        <p class="text-xs uppercase tracking-luxe text-or mb-4">De Nieuwsbrief van de Maison</p>
+        <p class="text-sm mb-4">Blijf op de hoogte van de opening en de seizoenscollecties.</p>
+        <form id="newsForm" class="flex border-b border-creme/30" novalidate>
+          <label for="newsEmail" class="sr-only">E-mailadres</label>
+          <input id="newsEmail" type="email" required placeholder="Uw e-mailadres" class="flex-1 bg-transparent py-3 outline-none placeholder:text-creme/40 text-sm">
+          <button class="text-xs uppercase tracking-luxe text-or px-2">Inschrijven</button>
+        </form>
+        <p id="newsMsg" class="mt-3 text-xs" role="status" aria-live="polite"></p>
+        <!-- Liens des réseaux sociaux à renseigner après création des comptes -->
+        <div class="mt-6 flex gap-5 text-sm">
+          <span class="text-creme/40 cursor-default" title="Account binnenkort beschikbaar">Instagram <span class="text-[10px] italic">· binnenkort</span></span>
+          <span class="text-creme/40 cursor-default" title="Account binnenkort beschikbaar">LinkedIn <span class="text-[10px] italic">· binnenkort</span></span>
+          <span class="text-creme/40 cursor-default" title="Account binnenkort beschikbaar">Facebook <span class="text-[10px] italic">· binnenkort</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-creme/10">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-6 text-xs text-creme/50 flex flex-col sm:flex-row gap-2 justify-between">
+        <p>© <span id="year"></span> Maison Nakûr. Alle rechten voorbehouden.</p>
+        <p>ANRAC-vergunning en ONSSA-erkenning: in aanvraag.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Comportements de base (sans dépendance) -->
+  <script>
+    // Adresse de réception des demandes : à renseigner avant la mise en ligne.
+    window.CONTACT_EMAIL = 'mnedjah@gmail.com';
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const open = !mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    const heroV = document.getElementById('heroVideo'), heroB = document.getElementById('heroToggle');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { heroV.removeAttribute('autoplay'); heroV.pause(); heroB.textContent = 'Afspelen'; heroB.setAttribute('aria-pressed', 'true'); }
+    heroB.addEventListener('click', () => {
+      if (heroV.paused) { heroV.play(); heroB.textContent = 'Pauze'; heroB.setAttribute('aria-pressed', 'false'); }
+      else { heroV.pause(); heroB.textContent = 'Afspelen'; heroB.setAttribute('aria-pressed', 'true'); }
+    });
+    const rifV = document.getElementById('rifVideo'), rifB = document.getElementById('rifToggle');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { rifV.removeAttribute('autoplay'); rifV.pause(); rifB.textContent = 'Video afspelen'; rifB.setAttribute('aria-pressed', 'true'); }
+    rifB.addEventListener('click', () => {
+      if (rifV.paused) { rifV.play(); rifB.textContent = 'Pauzeren'; rifB.setAttribute('aria-pressed', 'false'); }
+      else { rifV.pause(); rifB.textContent = 'Video afspelen'; rifB.setAttribute('aria-pressed', 'true'); }
+    });
+
+    const notReady = (el, text) => { el.className = 'mt-4 text-sm text-terracotta'; el.textContent = text; };
+
+    document.getElementById('proForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, msg = document.getElementById('formMsg');
+      if (!f.checkValidity()) { notReady(msg, 'Vul de verplichte velden (*) in.'); f.reportValidity(); return; }
+      if (!window.CONTACT_EMAIL) { notReady(msg, 'Het formulier wordt actief bij de opening. Bedankt voor uw interesse.'); return; }
+      const d = new FormData(f);
+      const body = [
+        'Naam: ' + d.get('nom'), 'Zaak: ' + d.get('etablissement'), 'Soort: ' + d.get('type'),
+        'Plaats: ' + (d.get('ville') || ''), 'E-mail: ' + d.get('email'), 'Telefoon: ' + (d.get('telephone') || ''),
+        'Aanvraag: ' + (d.getAll('demande').join(', ') || 'Niet opgegeven'), '', d.get('message') || ''
+      ].join('\n');
+      window.envoyer('Partneraanvraag – ' + d.get('etablissement'), body, msg, 'Bedankt! Uw aanvraag is verstuurd: we nemen snel contact met u op.', d.get('email'));
+    });
+
+    document.getElementById('newsForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('newsEmail'), msg = document.getElementById('newsMsg');
+      if (!input.checkValidity()) { msg.textContent = 'Ongeldig e-mailadres.'; return; }
+      if (!window.CONTACT_EMAIL) { msg.textContent = 'De inschrijving gaat binnenkort open.'; return; }
+      window.envoyer('Inschrijving voor de Nieuwsbrief van de Maison', input.value, msg, 'Bedankt! U bent ingeschreven voor de Nieuwsbrief van de Maison.', input.value);
+    });
+    // Vitrine : 6, 12 ou 24 pièces dans le même écrin garni (3 € la pièce)
+    (() => {
+      const grille = document.getElementById('vitrineSlots'), scene = document.getElementById('vitrineScene'), cta = document.getElementById('vitrineComposer');
+      if (!grille) return;
+      const PIECES = [['hilal','Hilal, gazellenhoorntje'],['ghriba','Ghriba van de Toppen'],['briouate','Briouate Badis'],['makrout','Makrout uit de Rif'],['fekkas','Fekkas Nakûr']];
+      const COLS = { 6: 3, 12: 4, 24: 6 };
+      const boutons = document.querySelectorAll('.vitrine-taille');
+      const garnir = n => {
+        const cols = COLS[n], rows = n / cols;
+        grille.style.gridTemplateColumns = 'repeat(' + cols + ',minmax(0,1fr))';
+        grille.style.gridTemplateRows = 'repeat(' + rows + ',minmax(0,1fr))';
+        grille.innerHTML = Array.from({ length: n }, (_, i) => {
+          const [img, nom] = PIECES[(i + Math.floor(i / cols)) % PIECES.length];
+          return '<div class="slot"><img src="../images/pieces/' + img + '.jpg" alt="' + nom + ' — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:' + (i * 0.06).toFixed(2) + 's"></div>';
+        }).join('');
+        scene.setAttribute('aria-label', 'Etui van Maison Nakûr gevuld met ' + n + ' gebakjes, ' + (n * 3) + ' €');
+      };
+      boutons.forEach(b => b.addEventListener('click', e => {
+        e.preventDefault();
+        boutons.forEach(x => { const on = x === b; x.setAttribute('aria-pressed', String(on)); x.classList.toggle('border-olive', on); x.classList.toggle('bg-olive/5', on); x.classList.toggle('border-or/40', !on); });
+        garnir(+b.dataset.pieces);
+        cta.href = 'composer.html?taille=' + b.dataset.taille;
+      }));
+    })();
+  </script>
+
+  <!-- Animations Motion (bibliothèque vanilla de Framer Motion). Si elle ne charge pas, le contenu reste visible. -->
+  <script type="module">
+    import { animate, inView, scroll, stagger } from 'https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm';
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const ease = [0.22, 1, 0.36, 1];
+
+      const heroItems = document.querySelectorAll('[data-hero]');
+      heroItems.forEach(el => { el.style.opacity = 0; });
+      animate(heroItems, { opacity: [0, 1], y: [24, 0] }, { duration: 1, delay: stagger(0.12), ease });
+
+      animate('#heroArt', { opacity: [0, 1], scale: [0.97, 1] }, { duration: 1.2, ease });
+
+      scroll(animate('#heroVideo', { y: [0, 60] }, { ease: 'linear' }), { target: document.getElementById('heroArt').parentElement, offset: ['start start', 'end start'] });
+
+      document.querySelectorAll('[data-reveal]').forEach(el => {
+        el.style.opacity = 0;
+        inView(el, () => { animate(el, { opacity: [0, 1], y: [28, 0] }, { duration: 0.9, ease }); }, { amount: 0.2 });
+      });
+
+      document.querySelectorAll('[data-stagger]').forEach(group => {
+        const items = Array.from(group.children);
+        items.forEach(c => { c.style.opacity = 0; });
+        inView(group, () => { animate(items, { opacity: [0, 1], y: [30, 0] }, { duration: 0.8, delay: stagger(0.1), ease }); }, { amount: 0.15 });
+      });
+    }
+  </script>
+  <script src="envoi.js"></script>
+  <script src="../langues.js" defer></script>
+  <script src="search.js" defer></script>
+
+  <script>
+    // Vitrine : l'écrin suit la souris
+    (() => {
+      const scene = document.getElementById('vitrineScene'), box = document.getElementById('vitrineEcrin');
+      if (!scene || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+      scene.addEventListener('pointermove', e => {
+        const r = scene.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        box.classList.add('suit-souris');
+        box.style.setProperty('--ry', (x * 16).toFixed(1) + 'deg'); box.style.setProperty('--rx', (26 + y * 10).toFixed(1) + 'deg');
+      });
+      scene.addEventListener('pointerleave', () => { box.classList.remove('suit-souris'); box.style.removeProperty('--ry'); box.style.removeProperty('--rx'); });
+    })();
+  </script>
+</body>
+</html>

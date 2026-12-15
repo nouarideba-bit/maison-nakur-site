@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <title>Maison Nakûr — Alta pastelería del Rif con harina de semillas de cáñamo</title>
+  <link rel="alternate" hreflang="fr" href="https://nouarideba-bit.github.io/maison-nakur-site/">
+  <link rel="alternate" hreflang="es" href="https://nouarideba-bit.github.io/maison-nakur-site/es/">
+  <link rel="alternate" hreflang="nl" href="https://nouarideba-bit.github.io/maison-nakur-site/nl/">
+  <link rel="alternate" hreflang="x-default" href="https://nouarideba-bit.github.io/maison-nakur-site/">
+  <meta name="description" content="Maison Nakûr, alta pastelería marroquí artesanal de Alhucemas: cuernos de gacela, ghriba, makrout y sellou con harina de semillas de cáñamo del Rif. Cajas para componer, tarjetas regalo y espacio profesional.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    body { -webkit-font-smoothing: antialiased; }
+    .zellige {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23B8945A' stroke-opacity='0.18' stroke-width='1'%3E%3Cpath d='M40 4 L52 28 L76 40 L52 52 L40 76 L28 52 L4 40 L28 28 Z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* ===== Vitrine : écrin 3D (styles repris de composer.html) ===== */
+    .ecrin-scene { --rib:#C9A464; --d:34px; perspective:1300px; perspective-origin:50% 0%; padding:70px 6px 36px; position:relative; }
+    .ecrin-scene::after { content:''; position:absolute; left:8%; right:8%; bottom:10px; height:46px; border-radius:50%;
+      background: radial-gradient(closest-side, rgba(30,30,18,.45), rgba(30,30,18,0)); filter: blur(6px); z-index:0; }
+    .ecrin { position:relative; z-index:1; transform-style:preserve-3d; transform: rotateX(var(--rx,26deg)) rotateY(var(--ry,0deg));
+      transition: transform .5s cubic-bezier(.22,1,.36,1); padding:16px 16px 18px; border-radius:4px;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 62%, rgba(255,255,255,.06) 80%, rgba(255,255,255,0) 100%),
+        radial-gradient(120% 90% at 30% 10%, #4a5a3a 0%, #34412a 45%, #222c1a 100%);
+      box-shadow: inset 0 0 0 1px rgba(214,178,112,.9), inset 0 0 0 5px #2a3521, inset 0 0 0 6px rgba(214,178,112,.45); }
+    .ecrin-face { position:absolute; pointer-events:none; backface-visibility:hidden; }
+    .ecrin-face-avant { left:0; right:0; top:100%; height:var(--d); transform-origin:top; transform: rotateX(-90deg);
+      background: linear-gradient(180deg,#2c3822,#1b2313); box-shadow: inset 0 1px 0 rgba(214,178,112,.9), inset 0 -1px 0 rgba(214,178,112,.5); }
+    .ecrin-face-g { top:0; bottom:0; right:100%; width:var(--d); transform-origin:right; transform: rotateY(90deg);
+      background: linear-gradient(90deg,#161d10,#26311d); box-shadow: inset -1px 0 0 rgba(214,178,112,.8); }
+    .ecrin-face-d { top:0; bottom:0; left:100%; width:var(--d); transform-origin:left; transform: rotateY(-90deg);
+      background: linear-gradient(270deg,#161d10,#2b3621); box-shadow: inset 1px 0 0 rgba(214,178,112,.8); }
+    .ecrin-couvercle { position:absolute; left:0; right:0; bottom:100%; height:100%; transform-origin:bottom; transform: rotateX(48deg);
+      border-radius:4px; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+      background: linear-gradient(180deg,#efe3c8 0%,#f8f0de 55%,#e5d4b0 100%);
+      box-shadow: inset 0 0 0 7px #2c3822, inset 0 0 0 8px rgba(214,178,112,.8), inset 0 0 0 9px #2c3822, inset 0 -10px 22px rgba(60,40,10,.25); }
+    .ecrin-embleme { width:34px; height:34px; }
+    .ecrin-marque { margin:0; font-family:'Cormorant Garamond',serif; font-size:clamp(14px,1.4vw,19px); letter-spacing:.34em; text-transform:uppercase; white-space:nowrap;
+      background: linear-gradient(180deg,#c9a05a 0%,#8f6a2c 55%,#6b4c1c 100%); -webkit-background-clip:text; font-weight:600; background-clip:text; color:transparent; }
+    .ecrin-lieu { margin:0; font-size:10px; font-weight:500; letter-spacing:.4em; text-transform:uppercase; color:#a9843f; }
+    .ecrin-ruban { position:absolute; top:0; bottom:0; left:20%; width:20px; z-index:1; pointer-events:none; transform: translateZ(.5px);
+      background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,0) 22%, rgba(255,255,255,.38) 48%, rgba(255,255,255,0) 60%, rgba(0,0,0,.25)), var(--rib); }
+    .ecrin-ruban-avant { position:absolute; top:0; bottom:0; left:20%; width:20px;
+      background: linear-gradient(90deg, rgba(0,0,0,.4), rgba(0,0,0,.1) 30%, rgba(255,255,255,.2) 50%, rgba(0,0,0,.35)), var(--rib); }
+    .ecrin-noeud { position:absolute; z-index:3; width:88px; left:calc(20% + 10px); bottom:-14px; transform:translateX(-50%) translateZ(4px); pointer-events:none; filter: drop-shadow(0 4px 4px rgba(0,0,0,.35)); }
+    .sans-ruban .ecrin-ruban-avant, .sans-ruban .ecrin-noeud { display:none; }
+    .ecrin-plateau { position:relative; z-index:2; padding:9px; border-radius:3px; transform: translateZ(1px);
+      background: linear-gradient(160deg, #f7efdd 0%, #eadcbf 55%, #f3e8d2 100%);
+      box-shadow: inset 0 3px 8px rgba(70,48,15,.35), inset 0 0 0 1px rgba(184,148,90,.7); }
+    .slot { position:relative; min-height:0; border-radius:3px; padding:0; overflow:hidden;
+      background: linear-gradient(150deg,#f5ecd9,#e3d3b2);
+      box-shadow: inset 0 2px 4px rgba(70,48,15,.28), inset 0 -1px 0 rgba(255,255,255,.7); }
+    .slot::before { content:''; position:absolute; top:8%; bottom:8%; left:50%; transform:translateX(-50%); aspect-ratio:1; max-width:84%; border-radius:50%;
+      background: radial-gradient(circle, #f9f2e4 0 56%, rgba(0,0,0,0) 58%), repeating-conic-gradient(#dcc69c 0 5deg, #f3e7cd 5deg 10deg);
+      box-shadow: inset 0 2px 5px rgba(80,55,20,.35), 0 0 0 1px rgba(184,148,90,.65); }
+    .slot img { position:absolute; z-index:1; top:15%; left:50%; transform:translateX(-50%); height:70% !important; width:auto !important; aspect-ratio:1; max-width:76%; border-radius:50%; object-fit:cover; mix-blend-mode:multiply; }
+    .slot-plein { cursor:pointer; transition: transform .15s; }
+    .slot-plein:hover { transform: scale(.96); }
+    .vitrine .ecrin { animation: balancement 9s ease-in-out infinite; }
+    .vitrine .ecrin.suit-souris { animation:none; }
+    @keyframes balancement { 0%,100% { transform: rotateX(26deg) rotateY(-7deg); } 50% { transform: rotateX(24deg) rotateY(7deg); } }
+    @media (prefers-reduced-motion: reduce) { .vitrine .ecrin { animation:none; } }
+    .vitrine .slot img { animation: apparition .8s both; }
+    @keyframes apparition { from { opacity:0; transform:translateX(-50%) scale(.6); } to { opacity:1; transform:translateX(-50%) scale(1); } }
+  </style>
+  <link rel="stylesheet" href="../assets/finitions.css">
+  <link rel="canonical" href="https://nouarideba-bit.github.io/maison-nakur-site/es/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maison Nakûr">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Maison Nakûr — Alta pastelería del Rif con harina de semillas de cáñamo">
+  <meta property="og:description" content="Maison Nakûr, alta pastelería marroquí artesanal de Alhucemas: cuernos de gacela, ghriba, makrout y sellou con harina de semillas de cáñamo del Rif. Cajas para componer, tarjetas regalo y espacio profesional.">
+  <meta property="og:url" content="https://nouarideba-bit.github.io/maison-nakur-site/es/">
+  <meta property="og:image" content="https://nouarideba-bit.github.io/maison-nakur-site/images/artisanes.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Maison Nakûr — Alta pastelería del Rif con harina de semillas de cáñamo">
+  <meta name="twitter:description" content="Maison Nakûr, alta pastelería marroquí artesanal de Alhucemas: cuernos de gacela, ghriba, makrout y sellou con harina de semillas de cáñamo del Rif. Cajas para componer, tarjetas regalo y espacio profesional.">
+  <meta name="twitter:image" content="https://nouarideba-bit.github.io/maison-nakur-site/images/artisanes.jpg">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://nouarideba-bit.github.io/maison-nakur-site/#org",
+   "name": "Maison Nakûr",
+   "url": "https://nouarideba-bit.github.io/maison-nakur-site/",
+   "logo": "https://nouarideba-bit.github.io/maison-nakur-site/favicon.svg",
+   "email": "mnedjah@gmail.com",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+31687267720",
+    "email": "mnedjah@gmail.com",
+    "availableLanguage": [
+     "fr",
+     "ar"
+    ]
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://nouarideba-bit.github.io/maison-nakur-site/#page",
+   "url": "https://nouarideba-bit.github.io/maison-nakur-site/",
+   "name": "Maison Nakûr — Alta pastelería del Rif con harina de semillas de cáñamo",
+   "description": "Maison Nakûr, alta pastelería marroquí artesanal de Alhucemas: cuernos de gacela, ghriba, makrout y sellou con harina de semillas de cáñamo del Rif. Cajas para componer, tarjetas regalo y espacio profesional.",
+   "inLanguage": "fr",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Maison Nakûr",
+    "url": "https://nouarideba-bit.github.io/maison-nakur-site/"
+   },
+   "publisher": {
+    "@id": "https://nouarideba-bit.github.io/maison-nakur-site/#org"
+   }
+  }
+ ]
+}
+  </script>
+</head>
+<body class="bg-creme text-charbon font-sans">
+
+
+  <!-- 1. EN-TÊTE -->
+  <header id="top" class="sticky top-0 z-40 bg-creme/90 backdrop-blur border-b border-or/20">
+    <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between" aria-label="Navegación principal">
+      <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="Maison Nakûr, volver arriba">
+        <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" class="text-olive">
+          <path d="M20 2 L25 10 L34 7 L31 16 L39 20 L31 24 L34 33 L25 30 L20 38 L15 30 L6 33 L9 24 L1 20 L9 16 L6 7 L15 10 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M20 12 C24.5 16 24.5 24 20 28 C15.5 24 15.5 16 20 12 Z" fill="#B8945A"/>
+        </svg>
+        <span class="leading-none">
+          <span class="block font-serif text-2xl tracking-wide text-oliveDeep">Maison Nakûr</span>
+          <span class="block text-[10px] uppercase tracking-luxe text-or mt-1">Alta pastelería del Rif</span>
+        </span>
+      </a>
+      <ul class="hidden xl:flex items-center gap-7 text-sm whitespace-nowrap">
+        <li><a href="#maison" class="hover:text-olive transition">La Maison</a></li>
+        <li><a href="#creations" class="hover:text-olive transition">Nuestras creaciones</a></li>
+        <li><a href="#chanvre" class="hover:text-olive transition">El cáñamo del Rif</a></li>
+        <li><a href="#engagements" class="hover:text-olive transition">Compromisos y calidad</a></li>
+        <li><a href="#pro" class="hover:text-olive transition">Espacio Pro / Hostelería</a></li>
+      </ul>
+      <a href="composer.html" class="hidden sm:inline-flex whitespace-nowrap items-center border border-olive text-olive px-5 py-2.5 text-xs uppercase tracking-luxe hover:bg-olive hover:text-creme transition">Componer una caja</a>
+      <button id="menuBtn" class="xl:hidden p-2 -mr-2" aria-label="Abrir el menú" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="hidden xl:hidden border-t border-or/20 bg-creme">
+      <ul class="px-5 py-4 space-y-3 text-base">
+        <li><a href="#maison" class="block py-1">La Maison</a></li>
+        <li><a href="#creations" class="block py-1">Nuestras creaciones</a></li>
+        <li><a href="#chanvre" class="block py-1">El cáñamo del Rif</a></li>
+        <li><a href="#engagements" class="block py-1">Compromisos y calidad</a></li>
+        <li><a href="#pro" class="block py-1">Espacio Pro / Hostelería</a></li>
+        <li><a href="composer.html" class="block py-1 text-terracotta">Componer una caja</a></li>
+        <li><a href="bon-cadeau.html" class="block py-1">Regalar una tarjeta regalo</a></li>
+        <li><a href="bons-de-reduction.html" class="block py-1">Cupones de descuento</a></li>
+        <li><a href="devenir-distributeur.html" class="block py-1">Ser distribuidor</a></li>
+        <li><a href="devenir-franchise.html" class="block py-1">Ser franquiciado</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="avec-filets">
+    <!-- 2. HÉROS : vidéo de fond des artisanes (images d'illustration générées) -->
+    <section class="relative overflow-hidden min-h-[88vh] flex items-center bg-oliveDeep">
+      <div id="heroArt" class="absolute inset-0" aria-hidden="true">
+        <video id="heroVideo" class="absolute inset-0 w-full h-full object-cover scale-110" autoplay muted loop playsinline preload="auto" poster="../images/artisanes.jpg">
+          <source src="../videos/artisanes.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-r from-charbon/85 via-charbon/55 to-charbon/10"></div>
+      <div class="relative w-full max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+        <div class="max-w-2xl">
+          <p class="text-xs uppercase tracking-luxe text-or mb-6" data-hero>Pastelería marroquí con harina de semillas de cáñamo · Alhucemas</p>
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-creme" data-hero>
+            La pastelería marroquí, reinventada <em class="text-or not-italic font-medium">con harina de cáñamo del Rif</em>.
+          </h1>
+          <p class="mt-8 text-lg text-creme/85 max-w-xl leading-relaxed" data-hero>
+            Cuernos de gacela, ghriba y sellou elaborados a mano por las artesanas de Alhucemas. Cada receta incorpora un 25 % de harina de semillas de cáñamo, con un sutil sabor a avellana. Un dulce excepcional, trazado desde la cooperativa hasta la caja.
+          </p>
+          <div class="mt-10 flex flex-wrap gap-4" data-hero>
+            <a href="#creations" class="bg-or text-charbon px-7 py-4 text-xs uppercase tracking-luxe hover:bg-creme transition">Descubrir la colección</a>
+            <a href="composer.html" class="border border-creme/50 text-creme px-7 py-4 text-xs uppercase tracking-luxe hover:border-or hover:text-or transition">Componer una caja</a>
+          </div>
+          <p class="mt-6 inline-flex items-center gap-2 border border-or/50 text-or px-4 py-2 text-xs uppercase tracking-luxe" data-hero>25 % de harina de semillas de cáñamo · sin THC</p>
+        </div>
+      </div>
+      <div class="absolute bottom-5 right-5 lg:right-8 flex items-center gap-4 text-xs text-creme/70">
+        <span>Imágenes ilustrativas</span>
+        <button id="heroToggle" type="button" class="border border-creme/40 px-3 py-1.5 uppercase tracking-luxe hover:border-or hover:text-or transition" aria-pressed="false">Pausa</button>
+      </div>
+    </section>
+
+    <!-- 3. SAVOIR-FAIRE & TERROIR -->
+    <section id="maison" class="bg-sable/60 border-y border-or/15">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+        <div class="max-w-3xl" data-reveal>
+          <p class="text-xs uppercase tracking-luxe text-or mb-4">La Maison · Nuestro saber hacer y nuestra tierra</p>
+          <h2 class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Un nombre nacido de la historia del Rif.</h2>
+          <p class="mt-6 text-lg text-charbon/80 leading-relaxed">Nakûr —Nekor en bereber— fue en el siglo VIII la capital de un emirato situado cerca de la actual Alhucemas, centro de cultura e intercambios entre las montañas del Rif y el Mediterráneo. Maison Nakûr toma su nombre para decir lo que es: una casa de pastelería arraigada en este territorio, que transmite los gestos de la pastelería marroquí familiar y los une a una semilla de su tierra.</p>
+        </div>
+        <div class="mt-14 grid md:grid-cols-3 gap-px bg-or/20" data-stagger>
+          <article class="bg-creme p-8 lg:p-10">
+            <span class="font-serif text-5xl text-or">01</span>
+            <h3 class="font-serif text-2xl text-oliveDeep mt-4">Las artesanas de Alhucemas</h3>
+            <p class="mt-4 text-charbon/75 leading-relaxed">Cada pieza está elaborada a mano por mujeres de la región, contratadas y formadas en nuestro propio taller. Un saber hacer transmitido, empleo local y un orgullo compartido.</p>
+          </article>
+          <article class="bg-creme p-8 lg:p-10">
+            <span class="font-serif text-5xl text-or">02</span>
+            <h3 class="font-serif text-2xl text-oliveDeep mt-4">Las cooperativas del Rif</h3>
+            <p class="mt-4 text-charbon/75 leading-relaxed">Nuestras semillas procederán exclusivamente de cooperativas y operadores autorizados del Rif. Cada lote será identificado, documentado y controlado antes de entrar en el taller.</p>
+          </article>
+          <article class="bg-creme p-8 lg:p-10">
+            <span class="font-serif text-5xl text-or">03</span>
+            <h3 class="font-serif text-2xl text-oliveDeep mt-4">Una fabricación integrada</h3>
+            <p class="mt-4 text-charbon/75 leading-relaxed">Todas nuestras creaciones se elaboran en nuestro taller, sin subcontratación. Amasado, formado, horneado y presentación en caja: dominamos cada etapa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 bis. VIDÉO : DE LA MER À LA GRAINE (images d'illustration générées) -->
+    <section class="relative h-[75vh] min-h-[480px] overflow-hidden bg-oliveDeep" aria-labelledby="rifTitle">
+      <video id="rifVideo" class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" poster="../images/rif-aerien.jpg" aria-hidden="true">
+        <source src="../videos/rif-aerien.mp4" type="video/mp4">
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-r from-charbon/80 via-charbon/45 to-charbon/10"></div>
+      <div class="relative h-full max-w-7xl mx-auto px-5 lg:px-8 flex flex-col justify-end pb-14 text-creme" data-reveal>
+        <p class="text-xs uppercase tracking-luxe text-or">De dónde vienen nuestras semillas</p>
+        <h2 id="rifTitle" class="font-serif text-4xl sm:text-6xl leading-tight mt-3 max-w-3xl">Del mar a la semilla: las terrazas del Rif.</h2>
+        <p class="mt-4 max-w-xl text-creme/85">Entre la bahía de Alhucemas y las cumbres del Rif central, cooperativas autorizadas cultivan en sus terrazas las semillas que componen nuestra harina.</p>
+        <div class="mt-6 flex items-center gap-4 text-xs">
+          <button id="rifToggle" type="button" class="border border-creme/50 px-4 py-2 uppercase tracking-luxe hover:border-or hover:text-or transition" aria-pressed="false">Pausar</button>
+          <span class="text-creme/60">Imágenes ilustrativas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LA GRAINE DE CHANVRE -->
+    <section id="chanvre" class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-5 lg:sticky lg:top-32" data-reveal>
+          <p class="text-xs uppercase tracking-luxe text-or mb-4">El cáñamo del Rif</p>
+          <h2 class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Una semilla nutritiva, con sabor a avellana.</h2>
+          <p class="mt-6 text-lg text-charbon/80 leading-relaxed">Nuestra harina procede de semillas de cáñamo descascarilladas. Ni la flor ni la hoja de la planta: su semilla, consumida desde hace siglos y apreciada tanto por su sabor como por su riqueza. Representa una parte medida de la receta, junto a la sémola y la harina tradicionales.</p>
+          <p class="mt-4 text-sm text-charbon/60 leading-relaxed">La información que aparece al lado describe el ingrediente. No constituye declaraciones de salud sobre nuestros pasteles, que ante todo son dulces para disfrutar.</p>
+        </div>
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6" data-stagger>
+          <div class="border border-or/30 p-8">
+            <h3 class="font-serif text-2xl text-oliveDeep">Un sabor sutil</h3>
+            <p class="mt-3 text-charbon/75 leading-relaxed">Una nota suave de avellana y cereal tostado, que combina de forma natural con la almendra, la miel y el azahar.</p>
+          </div>
+          <div class="border border-or/30 p-8">
+            <h3 class="font-serif text-2xl text-oliveDeep">Proteínas vegetales</h3>
+            <p class="mt-3 text-charbon/75 leading-relaxed">La semilla de cáñamo descascarillada es naturalmente rica en proteínas vegetales.</p>
+          </div>
+          <div class="border border-or/30 p-8">
+            <h3 class="font-serif text-2xl text-oliveDeep">Omega-3 y fibra</h3>
+            <p class="mt-3 text-charbon/75 leading-relaxed">Aporta ácidos grasos de la familia omega-3 (ácido alfa-linolénico) y fibra.</p>
+          </div>
+          <div class="border border-olive/40 bg-olive/5 p-8">
+            <h3 class="font-serif text-2xl text-oliveDeep">Sin efecto psicotrópico</h3>
+            <p class="mt-3 text-charbon/75 leading-relaxed">La semilla de cáñamo no produce ningún efecto psicotrópico. Para garantizarlo, el contenido de THC de cada lote se controlará en laboratorio, respetando los umbrales reglamentarios.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COLLECTION SIGNATURE -->
+    <section id="creations" class="bg-oliveDeep text-creme">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6" data-reveal>
+          <div class="max-w-2xl">
+            <p class="text-xs uppercase tracking-luxe text-or mb-4">Nuestras creaciones · Colección Signature</p>
+            <h2 class="font-serif text-4xl lg:text-5xl leading-tight">Nuestras creaciones, una misma tierra.</h2>
+          </div>
+          <p class="text-creme/70 max-w-md">Recetas en fase de finalización. Composiciones y alérgenos orientativos, confirmados en cada etiqueta en el momento de la venta. Imágenes ilustrativas.</p>
+        </div>
+
+        <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6" data-stagger>
+          <article class="bg-creme text-charbon flex flex-col group">
+            <div class="aspect-square bg-sable overflow-hidden">
+              <img src="../images/hilal.jpg" width="1200" height="1200" loading="lazy" alt="Cuernos de gacela Hilal espolvoreados con semillas de cáñamo en un plato de cerámica" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-[10px] uppercase tracking-luxe text-or">Cuerno de gacela</p>
+              <h3 class="font-serif text-3xl text-oliveDeep mt-1">Hilal</h3>
+              <p class="mt-3 text-sm text-charbon/75 leading-relaxed flex-1">Una media luna de masa fina y crujiente, con un corazón de almendra y azahar realzado con un toque de cáñamo tostado.</p>
+              <p class="mt-5 text-xs text-charbon/60 border-t border-or/30 pt-4"><span class="font-semibold text-charbon/80">Alérgenos:</span> gluten, frutos de cáscara (almendra), leche.</p>
+            </div>
+          </article>
+          <article class="bg-creme text-charbon flex flex-col group">
+            <div class="aspect-square bg-sable overflow-hidden">
+              <img src="../images/ghriba-des-cimes.jpg" width="1200" height="1200" loading="lazy" alt="Ghriba de las Cumbres de craquelado dorado, servidas con un tarro de miel" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-[10px] uppercase tracking-luxe text-or">Ghriba tierna</p>
+              <h3 class="font-serif text-3xl text-oliveDeep mt-1">Ghriba de las Cumbres</h3>
+              <p class="mt-3 text-sm text-charbon/75 leading-relaxed flex-1">El craquelado dorado de la ghriba tradicional, una textura que se deshace en la boca y la dulzura de una miel de montaña del Rif.</p>
+              <p class="mt-5 text-xs text-charbon/60 border-t border-or/30 pt-4"><span class="font-semibold text-charbon/80">Alérgenos:</span> gluten, leche, huevo.</p>
+            </div>
+          </article>
+          <article class="bg-creme text-charbon flex flex-col group">
+            <div class="aspect-square bg-sable overflow-hidden">
+              <img src="../images/sellou-de-la-baie.jpg" width="1200" height="1200" loading="lazy" alt="Sellou de la Bahía en forma de cúpula, decorado con almendras, sésamo y semillas de cáñamo" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-[10px] uppercase tracking-luxe text-or">Sellou</p>
+              <h3 class="font-serif text-3xl text-oliveDeep mt-1">Sellou de la Bahía</h3>
+              <p class="mt-3 text-sm text-charbon/75 leading-relaxed flex-1">Harina tostada, almendras, sésamo y semillas de cáñamo: la receta para compartir por excelencia, intensa y aromática, en homenaje a la bahía de Alhucemas.</p>
+              <p class="mt-5 text-xs text-charbon/60 border-t border-or/30 pt-4"><span class="font-semibold text-charbon/80">Alérgenos:</span> gluten, frutos de cáscara (almendra), sésamo, leche.</p>
+            </div>
+          </article>
+          <article class="bg-creme text-charbon flex flex-col group">
+            <div class="aspect-square bg-sable overflow-hidden">
+              <img src="../images/coffret-emir.jpg" width="1200" height="905" loading="lazy" alt="Caja Emir verde salvia con estrella dorada, llena de cuernos de gacela" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-[10px] uppercase tracking-luxe text-or">Caja de degustación prestigio</p>
+              <h3 class="font-serif text-3xl text-oliveDeep mt-1">Caja Emir</h3>
+              <p class="mt-3 text-sm text-charbon/75 leading-relaxed flex-1">Toda la colección reunida en nuestro estuche verde salvia con estrella dorada: el regalo ideal para las fiestas, los invitados especiales y los regalos de empresa.</p>
+              <p class="mt-5 text-xs text-charbon/60 border-t border-or/30 pt-4"><span class="font-semibold text-charbon/80">Alérgenos:</span> gluten, frutos de cáscara (almendra), sésamo, leche, huevo.</p>
+            </div>
+          </article>
+        </div>
+
+
+        <div class="mt-14" data-reveal>
+          <p class="text-xs uppercase tracking-luxe text-or mb-5">Y también, en nuestros estuches para componer</p>
+          <div class="grid md:grid-cols-3 gap-6">
+            <a href="composer.html" class="group flex items-center gap-5 border border-or/30 bg-creme/5 p-5 hover:bg-creme/10 transition">
+              <img src="../images/pieces/briouate.jpg" width="96" height="96" loading="lazy" alt="Briouate Badis" class="w-24 h-24 rounded-full object-cover ring-1 ring-or/60 shrink-0 transition duration-500 group-hover:scale-105">
+              <div>
+                <p class="text-[10px] uppercase tracking-luxe text-or">Briouate</p>
+                <h3 class="font-serif text-2xl leading-tight">Briouate Badis</h3>
+                <p class="text-sm text-creme/70 mt-1">Hoja crujiente, almendra y miel.</p>
+                <p class="text-[11px] text-creme/50 mt-2">Alérgenos: gluten, frutos de cáscara (almendra), leche.</p>
+              </div>
+            </a>
+            <a href="composer.html" class="group flex items-center gap-5 border border-or/30 bg-creme/5 p-5 hover:bg-creme/10 transition">
+              <img src="../images/pieces/makrout.jpg" width="96" height="96" loading="lazy" alt="Makrout del Rif" class="w-24 h-24 rounded-full object-cover ring-1 ring-or/60 shrink-0 transition duration-500 group-hover:scale-105">
+              <div>
+                <p class="text-[10px] uppercase tracking-luxe text-or">Makrout</p>
+                <h3 class="font-serif text-2xl leading-tight">Makrout del Rif</h3>
+                <p class="text-sm text-creme/70 mt-1">Sémola, pasta de dátiles, miel.</p>
+                <p class="text-[11px] text-creme/50 mt-2">Alérgenos: gluten, leche.</p>
+              </div>
+            </a>
+            <a href="composer.html" class="group flex items-center gap-5 border border-or/30 bg-creme/5 p-5 hover:bg-creme/10 transition">
+              <img src="../images/pieces/fekkas.jpg" width="96" height="96" loading="lazy" alt="Fekkas Nakûr" class="w-24 h-24 rounded-full object-cover ring-1 ring-or/60 shrink-0 transition duration-500 group-hover:scale-105">
+              <div>
+                <p class="text-[10px] uppercase tracking-luxe text-or">Fekkas</p>
+                <h3 class="font-serif text-2xl leading-tight">Fekkas Nakûr</h3>
+                <p class="text-sm text-creme/70 mt-1">Crujiente de almendras y semillas.</p>
+                <p class="text-[11px] text-creme/50 mt-2">Alérgenos: gluten, frutos de cáscara (almendra), huevo.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-16 grid md:grid-cols-2 gap-10 items-center bg-creme/5 border border-or/30 p-8 lg:p-12" data-reveal>
+          <div>
+            <p class="text-xs uppercase tracking-luxe text-or">Exclusiva de la Maison</p>
+            <h3 class="font-serif text-4xl mt-3">El Estuche que cuenta</h3>
+            <p class="mt-4 text-creme/75">Esconda un mensaje secreto en su caja. Al escanear la tarjeta, la persona abre un sobre en su teléfono, descubre sus palabras y después la historia de su caja: la artesana que la elaboró, la cooperativa de origen y el análisis de su lote.</p>
+            <a href="ecrin.html" class="inline-block mt-6 bg-or text-charbon px-7 py-4 text-xs uppercase tracking-luxe hover:bg-creme transition">Crear mi mensaje secreto</a>
+          </div>
+          <a href="ecrin.html?lot=DEMO" class="block text-center border border-dashed border-or/50 p-10 hover:border-or transition">
+            <span class="font-serif text-6xl text-or">✉</span>
+            <span class="block mt-4 text-sm text-creme/70">Ver la demostración: abra el sobre</span>
+          </a>
+        </div>
+        <div class="mt-16 grid md:grid-cols-3 gap-8 border-t border-creme/15 pt-12" data-stagger>
+          <div>
+            <p class="font-serif text-2xl text-creme">Estuche Mediterráneo</p>
+            <p class="mt-2 text-sm text-creme/70">Seis piezas, para un detalle o una bienvenida en la habitación.</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl text-creme">Caja Emir</p>
+            <p class="mt-2 text-sm text-creme/70">Veinticuatro piezas, la colección completa, para recibir y regalar.</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl text-creme">Un lote, una historia</p>
+            <p class="mt-2 text-sm text-creme/70">Cada caja llevará un número de lote y un código QR que lleva a su ficha de trazabilidad.</p>
+          </div>
+        </div>
+        <div class="mt-12 text-center" data-reveal>
+          <a href="composer.html" class="inline-block bg-or text-charbon px-8 py-4 text-xs uppercase tracking-luxe hover:bg-creme transition">Componer mi caja, para regalar o para mí</a>
+          <a href="bon-cadeau.html" class="inline-block mt-4 sm:mt-0 sm:ml-4 border border-creme/40 text-creme px-8 py-4 text-xs uppercase tracking-luxe hover:border-or hover:text-or transition">Regalar una tarjeta regalo</a>
+          <a href="bons-de-reduction.html" class="inline-block mt-4 sm:mt-0 sm:ml-4 border border-creme/40 text-creme px-8 py-4 text-xs uppercase tracking-luxe hover:border-or hover:text-or transition">Descargar un cupón de descuento</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- VITRINE : ÉCRIN 3D -->
+    <section id="vitrine" class="vitrine bg-creme overflow-hidden" aria-labelledby="vitrineTitre">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5" data-reveal>
+          <p class="text-xs uppercase tracking-luxe text-or mb-4">Firma de la Maison</p>
+          <h2 id="vitrineTitre" class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Su estuche, compuesto pieza a pieza.</h2>
+          <p class="mt-6 text-charbon/75 leading-relaxed">Laca verde oliva, filetes dorados, alvéolos plisados y cinta satinada: elija cada pastel y vea cómo se llena su caja ante sus ojos, antes de regalarla o de regalársela.</p>
+          <ul class="mt-8 grid grid-cols-3 gap-3 text-center" aria-label="Tamaño de la caja">
+            <li><a href="composer.html?taille=ecrin" data-taille="ecrin" data-pieces="6" aria-pressed="false" class="vitrine-taille block border border-or/40 py-4 hover:border-olive hover:bg-olive/10 transition" aria-label="Ver la caja de 6 piezas"><span class="block font-serif text-3xl text-oliveDeep">6</span><span class="text-[11px] uppercase tracking-luxe text-charbon/60">piezas</span><span class="block mt-1 text-xs text-or">18 €</span></a></li>
+            <li><a href="composer.html?taille=baie" data-taille="baie" data-pieces="12" aria-pressed="true" class="vitrine-taille block border border-olive bg-olive/5 py-4 hover:border-olive hover:bg-olive/10 transition" aria-label="Ver la caja de 12 piezas"><span class="block font-serif text-3xl text-oliveDeep">12</span><span class="text-[11px] uppercase tracking-luxe text-charbon/60">piezas</span><span class="block mt-1 text-xs text-or">36 €</span></a></li>
+            <li><a href="composer.html?taille=emir" data-taille="emir" data-pieces="24" aria-pressed="false" class="vitrine-taille block border border-or/40 py-4 hover:border-olive hover:bg-olive/10 transition" aria-label="Ver la caja de 24 piezas"><span class="block font-serif text-3xl text-oliveDeep">24</span><span class="text-[11px] uppercase tracking-luxe text-charbon/60">piezas</span><span class="block mt-1 text-xs text-or">72 €</span></a></li>
+          </ul>
+          <p class="mt-3 text-xs text-charbon/60">3 € la pieza.</p>
+          <a href="composer.html?taille=baie" id="vitrineComposer" class="mt-10 inline-block bg-olive text-creme px-8 py-4 text-xs uppercase tracking-luxe hover:bg-oliveDeep transition">Componer la suya</a>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="ecrin-scene" id="vitrineScene" aria-label="Estuche Maison Nakûr con 12 pasteles" role="img">
+            <div class="ecrin" id="vitrineEcrin">
+              <div class="ecrin-couvercle" aria-hidden="true">
+                <svg class="ecrin-embleme" viewBox="0 0 40 40"><path d="M20 2 L25 10 L34 7 L31 16 L39 20 L31 24 L34 33 L25 30 L20 38 L15 30 L6 33 L9 24 L1 20 L9 16 L6 7 L15 10 Z" fill="none" stroke="#C9A464" stroke-width="1.2"/><path d="M20 12 C24.5 16 24.5 24 20 28 C15.5 24 15.5 16 20 12 Z" fill="#C9A464"/></svg>
+                <p class="ecrin-marque">Maison Nakûr</p>
+                <p class="ecrin-lieu">Alhucemas</p>
+              </div>
+              <div class="ecrin-face ecrin-face-g" aria-hidden="true"></div>
+              <div class="ecrin-face ecrin-face-d" aria-hidden="true"></div>
+              <div class="ecrin-face ecrin-face-avant" aria-hidden="true"><div class="ecrin-ruban-avant"></div></div>
+              <div class="ecrin-ruban" aria-hidden="true"></div>
+              <svg class="ecrin-noeud" viewBox="0 0 120 70" aria-hidden="true">
+                <path d="M60 30 C40 4 8 6 10 24 C12 40 40 40 60 32Z" fill="var(--rib)"/>
+                <path d="M60 30 C80 4 112 6 110 24 C108 40 80 40 60 32Z" fill="var(--rib)"/>
+                <path d="M60 30 C44 12 20 12 18 22 C30 18 46 22 60 30Z" fill="#fff" opacity=".28"/>
+                <path d="M60 30 C76 12 100 12 102 22 C90 18 74 22 60 30Z" fill="#fff" opacity=".28"/>
+                <path d="M54 34 L40 68 L48 62 L54 69 L60 36Z M66 34 L80 68 L72 62 L66 69 L60 36Z" fill="var(--rib)"/>
+                <path d="M54 34 L40 68 L48 62 L54 69 L60 36Z M66 34 L80 68 L72 62 L66 69 L60 36Z" fill="#000" opacity=".12"/>
+                <rect x="52" y="24" width="16" height="14" rx="4" fill="var(--rib)"/>
+                <rect x="52" y="24" width="16" height="14" rx="4" fill="url(#noeudRefletV)"/>
+                <defs><linearGradient id="noeudRefletV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
+              </svg>
+              <div class="ecrin-plateau"><div id="vitrineSlots" class="grid gap-1.5" style="aspect-ratio:4/3;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))"><div class="slot"><img src="../images/pieces/hilal.jpg" alt="Hilal, cuerno de gacela — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.00s"></div><div class="slot"><img src="../images/pieces/ghriba.jpg" alt="Ghriba de las Cumbres — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.15s"></div><div class="slot"><img src="../images/pieces/briouate.jpg" alt="Briouate Badis — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.30s"></div><div class="slot"><img src="../images/pieces/makrout.jpg" alt="Makrout del Rif — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.45s"></div><div class="slot"><img src="../images/pieces/fekkas.jpg" alt="Fekkas Nakûr — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.60s"></div><div class="slot"><img src="../images/pieces/hilal.jpg" alt="Hilal, cuerno de gacela — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.75s"></div><div class="slot"><img src="../images/pieces/ghriba.jpg" alt="Ghriba de las Cumbres — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.90s"></div><div class="slot"><img src="../images/pieces/makrout.jpg" alt="Makrout del Rif — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.05s"></div><div class="slot"><img src="../images/pieces/briouate.jpg" alt="Briouate Badis — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.20s"></div><div class="slot"><img src="../images/pieces/fekkas.jpg" alt="Fekkas Nakûr — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.35s"></div><div class="slot"><img src="../images/pieces/ghriba.jpg" alt="Ghriba de las Cumbres — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.50s"></div><div class="slot"><img src="../images/pieces/hilal.jpg" alt="Hilal, cuerno de gacela — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.65s"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TRANSPARENCE, TRAÇABILITÉ & CONFORMITÉ -->
+    <section id="engagements" class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+      <div class="max-w-3xl" data-reveal>
+        <p class="text-xs uppercase tracking-luxe text-or mb-4">Compromisos y calidad</p>
+        <h2 class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Transparencia, trazabilidad, conformidad.</h2>
+        <p class="mt-6 text-lg text-charbon/80 leading-relaxed">El cáñamo es un ingrediente regulado. Lo convertimos en una exigencia: cada etapa estará documentada, controlada y será conforme a la normativa marroquí.</p>
+      </div>
+      <div class="mt-14 grid md:grid-cols-2 lg:grid-cols-4 gap-6" data-stagger>
+        <div class="p-8 bg-sable/60">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4A5A3A" stroke-width="1.3" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3 class="font-serif text-2xl text-oliveDeep mt-5">Marco legal</h3>
+          <p class="mt-3 text-sm text-charbon/75 leading-relaxed">Nuestra actividad se enmarca en la ley n.º 13-21 relativa a los usos lícitos del cannabis. Solo comenzará tras la obtención de las autorizaciones de la ANRAC.</p>
+        </div>
+        <div class="p-8 bg-sable/60">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4A5A3A" stroke-width="1.3" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 14h9"/></svg>
+          <h3 class="font-serif text-2xl text-oliveDeep mt-5">Control del THC</h3>
+          <p class="mt-3 text-sm text-charbon/75 leading-relaxed">Cada lote de materia prima y de producto terminado será analizado en un laboratorio independiente, con bloqueo de todo lote no conforme.</p>
+        </div>
+        <div class="p-8 bg-sable/60">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4A5A3A" stroke-width="1.3" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+          <h3 class="font-serif text-2xl text-oliveDeep mt-5">Trazabilidad total</h3>
+          <p class="mt-3 text-sm text-charbon/75 leading-relaxed">Cada caja estará vinculada a su lote: cooperativa de origen, fecha de fabricación, controles realizados y destino. Está previsto un procedimiento de retirada.</p>
+        </div>
+        <div class="p-8 bg-sable/60">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4A5A3A" stroke-width="1.3" aria-hidden="true"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+          <h3 class="font-serif text-2xl text-oliveDeep mt-5">Higiene HACCP</h3>
+          <p class="mt-3 text-sm text-charbon/75 leading-relaxed">Un taller diseñado según el método HACCP y sometido a la autorización sanitaria de la ONSSA antes de cualquier comercialización.</p>
+        </div>
+      </div>
+      <p class="mt-8 text-xs text-charbon/55">Los números de autorización ANRAC y ONSSA se publicarán en esta página en cuanto se expidan.</p>
+    </section>
+
+    <!-- 7. ESPACE PRO -->
+    <section id="pro" class="bg-sable/60 border-y border-or/15">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16">
+        <div class="lg:col-span-5" data-reveal>
+          <p class="text-xs uppercase tracking-luxe text-or mb-4">Espacio Pro · Hostelería y tiendas gourmet</p>
+          <h2 class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Lleve el Rif a su mesa.</h2>
+          <p class="mt-6 text-lg text-charbon/80 leading-relaxed">Hoteles de lujo, riads, restaurantes gastronómicos y tiendas gourmet: únase a la lista de nuestros primeros socios y reciba con prioridad nuestra caja de degustación profesional desde la apertura.</p>
+          <ul class="mt-8 space-y-4 text-charbon/80">
+            <li class="flex gap-3"><span class="text-or" aria-hidden="true">—</span>Estuches de bienvenida y mignardises para hostelería</li>
+            <li class="flex gap-3"><span class="text-or" aria-hidden="true">—</span>Gama para revendedores en tiendas gourmet</li>
+            <li class="flex gap-3"><span class="text-or" aria-hidden="true">—</span>Cajas personalizadas para regalos de empresa</li>
+            <li class="flex gap-3"><span class="text-or" aria-hidden="true">—</span>Fichas técnicas, alérgenos y documentos de trazabilidad incluidos</li>
+          </ul>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="devenir-distributeur.html" class="border border-olive text-olive px-5 py-3 text-xs uppercase tracking-luxe hover:bg-olive hover:text-creme transition">Ser distribuidor</a>
+            <a href="devenir-franchise.html" class="border border-olive text-olive px-5 py-3 text-xs uppercase tracking-luxe hover:bg-olive hover:text-creme transition">Ser franquiciado</a>
+          </div>
+        </div>
+        <form id="proForm" class="lg:col-span-7 bg-creme p-8 lg:p-10" data-reveal novalidate>
+          <h3 class="font-serif text-2xl text-oliveDeep">Solicitud de socio</h3>
+          <div class="mt-6 grid sm:grid-cols-2 gap-5">
+            <label class="block text-sm">Nombre y apellidos<span class="text-terracotta"> *</span>
+              <input name="nom" required autocomplete="name" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+            </label>
+            <label class="block text-sm">Establecimiento<span class="text-terracotta"> *</span>
+              <input name="etablissement" required autocomplete="organization" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+            </label>
+            <label class="block text-sm">Correo electrónico profesional<span class="text-terracotta"> *</span>
+              <input type="email" name="email" required autocomplete="email" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+            </label>
+            <label class="block text-sm">Teléfono
+              <input type="tel" name="telephone" autocomplete="tel" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+            </label>
+            <label class="block text-sm">Tipo de establecimiento
+              <select name="type" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+                <option>Hotel / Riad</option><option>Restaurante gastronómico</option><option>Tienda gourmet</option><option>Regalos de empresa</option><option>Otro</option>
+              </select>
+            </label>
+            <label class="block text-sm">Ciudad
+              <input name="ville" autocomplete="address-level2" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+            </label>
+          </div>
+          <fieldset class="mt-6 text-sm">
+            <legend class="mb-3">Su solicitud</legend>
+            <label class="flex items-center gap-3 mb-2"><input type="checkbox" name="demande" value="Coffret de dégustation professionnel" class="accent-olive"> Recibir una caja de degustación en la apertura</label>
+            <label class="flex items-center gap-3 mb-2"><input type="checkbox" name="demande" value="Devenir revendeur" class="accent-olive"> Ser revendedor</label>
+            <label class="flex items-center gap-3"><input type="checkbox" name="demande" value="Plaquette professionnelle" class="accent-olive"> Recibir el folleto profesional</label>
+          </fieldset>
+          <label class="block text-sm mt-6">Mensaje
+            <textarea name="message" rows="3" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2 resize-none"></textarea>
+          </label>
+          <label class="flex items-start gap-3 mt-6 text-xs text-charbon/70"><input type="checkbox" name="consentement" required class="accent-olive mt-0.5"> <span>Acepto que mis datos se utilicen para responder a mi solicitud, de conformidad con el RGPD (Reglamento europeo 2016/679) y la ley marroquí n.º 09-08 relativa a la protección de datos personales.<span class="text-terracotta"> *</span></span></label>
+          <button type="submit" class="mt-8 bg-oliveDeep text-creme px-8 py-4 text-xs uppercase tracking-luxe hover:bg-olive transition">Enviar mi solicitud</button>
+          <p class="mt-3 text-center text-sm text-charbon/70">Más rápido: <a href="https://wa.me/31687267720?text=Bonjour%20Maison%20Nak%C3%BBr%2C%20je%20vous%20contacte%20pour%20une%20demande%20professionnelle." target="_blank" rel="noopener" class="text-olive underline underline-offset-4 hover:text-oliveDeep">escríbanos por WhatsApp</a></p>
+          <p id="formMsg" class="mt-4 text-sm" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. PIED DE PAGE -->
+  <footer class="bg-charbon text-creme/80">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-4">
+        <p class="font-serif text-3xl text-creme">Maison Nakûr</p>
+        <p class="mt-3 text-sm leading-relaxed">Alta pastelería marroquí artesanal con harina de semillas de cáñamo del Rif.</p>
+        <p class="mt-5 text-sm">Provincia de Alhucemas, Marruecos</p>
+      </div>
+      <div class="md:col-span-3">
+        <p class="text-xs uppercase tracking-luxe text-or mb-4">La Maison</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#maison" class="hover:text-creme">Nuestro saber hacer</a></li>
+          <li><a href="#creations" class="hover:text-creme">Nuestras creaciones</a></li>
+          <li><a href="#engagements" class="hover:text-creme">Compromisos y calidad</a></li>
+          <li><a href="composer.html" class="hover:text-creme">Componer una caja</a></li>
+          <li><a href="bon-cadeau.html" class="hover:text-creme">Tarjeta regalo</a></li>
+          <li><a href="ecrin.html" class="hover:text-creme">El Estuche que cuenta</a></li>
+          <li><a href="bons-de-reduction.html" class="hover:text-creme">Cupones de descuento</a></li>
+          <li><a href="devenir-distributeur.html" class="hover:text-creme">Ser distribuidor</a></li>
+          <li><a href="devenir-franchise.html" class="hover:text-creme">Ser franquiciado</a></li>
+          <li><a href="https://wa.me/31687267720" target="_blank" rel="noopener" class="hover:text-creme">WhatsApp +31 6 87 26 77 20</a></li>
+          <li><a href="mentions-legales.html" class="hover:text-creme">Aviso legal</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-5">
+        <p class="text-xs uppercase tracking-luxe text-or mb-4">La Carta de la Maison</p>
+        <p class="text-sm mb-4">Reciba noticias de la apertura y de las colecciones de temporada.</p>
+        <form id="newsForm" class="flex border-b border-creme/30" novalidate>
+          <label for="newsEmail" class="sr-only">Correo electrónico</label>
+          <input id="newsEmail" type="email" required placeholder="Su correo electrónico" class="flex-1 bg-transparent py-3 outline-none placeholder:text-creme/40 text-sm">
+          <button class="text-xs uppercase tracking-luxe text-or px-2">Suscribirse</button>
+        </form>
+        <p id="newsMsg" class="mt-3 text-xs" role="status" aria-live="polite"></p>
+        <!-- Liens des réseaux sociaux à renseigner après création des comptes -->
+        <div class="mt-6 flex gap-5 text-sm">
+          <span class="text-creme/40 cursor-default" title="Cuenta disponible próximamente">Instagram <span class="text-[10px] italic">· próximamente</span></span>
+          <span class="text-creme/40 cursor-default" title="Cuenta disponible próximamente">LinkedIn <span class="text-[10px] italic">· próximamente</span></span>
+          <span class="text-creme/40 cursor-default" title="Cuenta disponible próximamente">Facebook <span class="text-[10px] italic">· próximamente</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-creme/10">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-6 text-xs text-creme/50 flex flex-col sm:flex-row gap-2 justify-between">
+        <p>© <span id="year"></span> Maison Nakûr. Todos los derechos reservados.</p>
+        <p>Autorización ANRAC y homologación ONSSA: en trámite.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Comportements de base (sans dépendance) -->
+  <script>
+    // Adresse de réception des demandes : à renseigner avant la mise en ligne.
+    window.CONTACT_EMAIL = 'mnedjah@gmail.com';
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const open = !mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Cerrar el menú' : 'Abrir el menú');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    const heroV = document.getElementById('heroVideo'), heroB = document.getElementById('heroToggle');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { heroV.removeAttribute('autoplay'); heroV.pause(); heroB.textContent = 'Reproducir'; heroB.setAttribute('aria-pressed', 'true'); }
+    heroB.addEventListener('click', () => {
+      if (heroV.paused) { heroV.play(); heroB.textContent = 'Pausa'; heroB.setAttribute('aria-pressed', 'false'); }
+      else { heroV.pause(); heroB.textContent = 'Reproducir'; heroB.setAttribute('aria-pressed', 'true'); }
+    });
+    const rifV = document.getElementById('rifVideo'), rifB = document.getElementById('rifToggle');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { rifV.removeAttribute('autoplay'); rifV.pause(); rifB.textContent = 'Reproducir el vídeo'; rifB.setAttribute('aria-pressed', 'true'); }
+    rifB.addEventListener('click', () => {
+      if (rifV.paused) { rifV.play(); rifB.textContent = 'Pausar'; rifB.setAttribute('aria-pressed', 'false'); }
+      else { rifV.pause(); rifB.textContent = 'Reproducir el vídeo'; rifB.setAttribute('aria-pressed', 'true'); }
+    });
+
+    const notReady = (el, text) => { el.className = 'mt-4 text-sm text-terracotta'; el.textContent = text; };
+
+    document.getElementById('proForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, msg = document.getElementById('formMsg');
+      if (!f.checkValidity()) { notReady(msg, 'Por favor, complete los campos obligatorios (*).'); f.reportValidity(); return; }
+      if (!window.CONTACT_EMAIL) { notReady(msg, 'El formulario estará activo en la apertura. Gracias por su interés.'); return; }
+      const d = new FormData(f);
+      const body = [
+        'Nombre: ' + d.get('nom'), 'Establecimiento: ' + d.get('etablissement'), 'Tipo: ' + d.get('type'),
+        'Ciudad: ' + (d.get('ville') || ''), 'Correo: ' + d.get('email'), 'Teléfono: ' + (d.get('telephone') || ''),
+        'Solicitud: ' + (d.getAll('demande').join(', ') || 'No indicado'), '', d.get('message') || ''
+      ].join('\n');
+      window.envoyer('Solicitud de socio – ' + d.get('etablissement'), body, msg, '¡Gracias! Su solicitud se ha enviado correctamente: le responderemos muy pronto.', d.get('email'));
+    });
+
+    document.getElementById('newsForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('newsEmail'), msg = document.getElementById('newsMsg');
+      if (!input.checkValidity()) { msg.textContent = 'Correo electrónico no válido.'; return; }
+      if (!window.CONTACT_EMAIL) { msg.textContent = 'La suscripción se abrirá próximamente.'; return; }
+      window.envoyer('Suscripción a la Carta de la Maison', input.value, msg, '¡Gracias! Ya está suscrito/a a la Carta de la Maison.', input.value);
+    });
+    // Vitrine : 6, 12 ou 24 pièces dans le même écrin garni (3 € la pièce)
+    (() => {
+      const grille = document.getElementById('vitrineSlots'), scene = document.getElementById('vitrineScene'), cta = document.getElementById('vitrineComposer');
+      if (!grille) return;
+      const PIECES = [['hilal','Hilal, cuerno de gacela'],['ghriba','Ghriba de las Cumbres'],['briouate','Briouate Badis'],['makrout','Makrout del Rif'],['fekkas','Fekkas Nakûr']];
+      const COLS = { 6: 3, 12: 4, 24: 6 };
+      const boutons = document.querySelectorAll('.vitrine-taille');
+      const garnir = n => {
+        const cols = COLS[n], rows = n / cols;
+        grille.style.gridTemplateColumns = 'repeat(' + cols + ',minmax(0,1fr))';
+        grille.style.gridTemplateRows = 'repeat(' + rows + ',minmax(0,1fr))';
+        grille.innerHTML = Array.from({ length: n }, (_, i) => {
+          const [img, nom] = PIECES[(i + Math.floor(i / cols)) % PIECES.length];
+          return '<div class="slot"><img src="../images/pieces/' + img + '.jpg" alt="' + nom + ' — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:' + (i * 0.06).toFixed(2) + 's"></div>';
+        }).join('');
+        scene.setAttribute('aria-label', 'Estuche Maison Nakûr con ' + n + ' pasteles, ' + (n * 3) + ' €');
+      };
+      boutons.forEach(b => b.addEventListener('click', e => {
+        e.preventDefault();
+        boutons.forEach(x => { const on = x === b; x.setAttribute('aria-pressed', String(on)); x.classList.toggle('border-olive', on); x.classList.toggle('bg-olive/5', on); x.classList.toggle('border-or/40', !on); });
+        garnir(+b.dataset.pieces);
+        cta.href = 'composer.html?taille=' + b.dataset.taille;
+      }));
+    })();
+  </script>
+
+  <!-- Animations Motion (bibliothèque vanilla de Framer Motion). Si elle ne charge pas, le contenu reste visible. -->
+  <script type="module">
+    import { animate, inView, scroll, stagger } from 'https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm';
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const ease = [0.22, 1, 0.36, 1];
+
+      const heroItems = document.querySelectorAll('[data-hero]');
+      heroItems.forEach(el => { el.style.opacity = 0; });
+      animate(heroItems, { opacity: [0, 1], y: [24, 0] }, { duration: 1, delay: stagger(0.12), ease });
+
+      animate('#heroArt', { opacity: [0, 1], scale: [0.97, 1] }, { duration: 1.2, ease });
+
+      scroll(animate('#heroVideo', { y: [0, 60] }, { ease: 'linear' }), { target: document.getElementById('heroArt').parentElement, offset: ['start start', 'end start'] });
+
+      document.querySelectorAll('[data-reveal]').forEach(el => {
+        el.style.opacity = 0;
+        inView(el, () => { animate(el, { opacity: [0, 1], y: [28, 0] }, { duration: 0.9, ease }); }, { amount: 0.2 });
+      });
+
+      document.querySelectorAll('[data-stagger]').forEach(group => {
+        const items = Array.from(group.children);
+        items.forEach(c => { c.style.opacity = 0; });
+        inView(group, () => { animate(items, { opacity: [0, 1], y: [30, 0] }, { duration: 0.8, delay: stagger(0.1), ease }); }, { amount: 0.15 });
+      });
+    }
+  </script>
+  <script src="envoi.js"></script>
+  <script src="../langues.js" defer></script>
+  <script src="search.js" defer></script>
+
+  <script>
+    // Vitrine : l'écrin suit la souris
+    (() => {
+      const scene = document.getElementById('vitrineScene'), box = document.getElementById('vitrineEcrin');
+      if (!scene || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+      scene.addEventListener('pointermove', e => {
+        const r = scene.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        box.classList.add('suit-souris');
+        box.style.setProperty('--ry', (x * 16).toFixed(1) + 'deg'); box.style.setProperty('--rx', (26 + y * 10).toFixed(1) + 'deg');
+      });
+      scene.addEventListener('pointerleave', () => { box.classList.remove('suit-souris'); box.style.removeProperty('--ry'); box.style.removeProperty('--rx'); });
+    })();
+  </script>
+</body>
+</html>

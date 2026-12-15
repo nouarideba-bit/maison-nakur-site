@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <title>Gebak met hennepmeel uit de Rif — Stel uw cassette samen | Maison Nakûr</title>
+  <link rel="alternate" hreflang="fr" href="https://nouarideba-bit.github.io/maison-nakur-site/composer.html">
+  <link rel="alternate" hreflang="es" href="https://nouarideba-bit.github.io/maison-nakur-site/es/composer.html">
+  <link rel="alternate" hreflang="nl" href="https://nouarideba-bit.github.io/maison-nakur-site/nl/composer.html">
+  <link rel="alternate" hreflang="x-default" href="https://nouarideba-bit.github.io/maison-nakur-site/composer.html">
+  <meta name="description" content="Gebak en Marokkaanse lekkernijen met 25 % meel van hennepzaad uit de Rif: hazelnootsmaak, geen psychoactief effect. Handgemaakt in Al Hoceïma, in cassettes van 6, 12 of 24 stuks.">
+  <link rel="canonical" href="https://nouarideba-bit.github.io/maison-nakur-site/nl/composer.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23344128'/%3E%3Cpath d='M20 4 L24.5 11 L32.5 8.5 L30 16.5 L37 20 L30 23.5 L32.5 31.5 L24.5 29 L20 36 L15.5 29 L7.5 31.5 L10 23.5 L3 20 L10 16.5 L7.5 8.5 L15.5 11 Z' fill='none' stroke='%23C9A464' stroke-width='1.6'/%3E%3Cpath d='M20 13 C24 16.5 24 23.5 20 27 C16 23.5 16 16.5 20 13 Z' fill='%23C9A464'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maison Nakûr">
+  <meta property="og:title" content="Gebak met hennepmeel uit de Rif — Maison Nakûr">
+  <meta property="og:description" content="Chocoladefondant, carrot cake, gazellenhoorntjes: gebak met 25 % hennepmeel, stuk voor stuk samen te stellen.">
+  <meta property="og:url" content="https://nouarideba-bit.github.io/maison-nakur-site/nl/composer.html">
+  <meta property="og:image" content="https://nouarideba-bit.github.io/maison-nakur-site/images/coffret-emir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","name":"Maison Nakûr","url":"https://nouarideba-bit.github.io/maison-nakur-site/","email":"mnedjah@gmail.com","address":{"@type":"PostalAddress","addressRegion":"Al Hoceïma","addressCountry":"MA"}},
+    {"@type":"WebPage","name":"Stel uw cassette met hennepmeelgebak samen","url":"https://nouarideba-bit.github.io/maison-nakur-site/composer.html","inLanguage":"fr"},
+    {"@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://nouarideba-bit.github.io/maison-nakur-site/"},
+      {"@type":"ListItem","position":2,"name":"Stel een cassette samen","item":"https://nouarideba-bit.github.io/maison-nakur-site/composer.html"}]}
+  ]}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/composer.css">
+  <style>
+    body { -webkit-font-smoothing: antialiased; }
+    /* ===== Écrin de luxe (aperçu du coffret) ===== */
+    .ecrin-scene { --rib:#C9A464; --d:34px; perspective:1300px; perspective-origin:50% 0%; padding:70px 6px 36px; position:relative; }
+    .ecrin-scene::after { content:''; position:absolute; left:8%; right:8%; bottom:10px; height:46px; border-radius:50%;
+      background: radial-gradient(closest-side, rgba(30,30,18,.45), rgba(30,30,18,0)); filter: blur(6px); z-index:0; }
+    .ecrin { position:relative; z-index:1; transform-style:preserve-3d; transform: rotateX(var(--rx,26deg)) rotateY(var(--ry,0deg));
+      transition: transform .5s cubic-bezier(.22,1,.36,1); padding:16px 16px 18px; border-radius:4px;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 62%, rgba(255,255,255,.06) 80%, rgba(255,255,255,0) 100%),
+        radial-gradient(120% 90% at 30% 10%, #4a5a3a 0%, #34412a 45%, #222c1a 100%);
+      box-shadow: inset 0 0 0 1px rgba(214,178,112,.9), inset 0 0 0 5px #2a3521, inset 0 0 0 6px rgba(214,178,112,.45); }
+    .ecrin-face { position:absolute; pointer-events:none; backface-visibility:hidden; }
+    .ecrin-face-avant { left:0; right:0; top:100%; height:var(--d); transform-origin:top; transform: rotateX(-90deg);
+      background: linear-gradient(180deg,#2c3822,#1b2313); box-shadow: inset 0 1px 0 rgba(214,178,112,.9), inset 0 -1px 0 rgba(214,178,112,.5); }
+    .ecrin-face-g { top:0; bottom:0; right:100%; width:var(--d); transform-origin:right; transform: rotateY(90deg);
+      background: linear-gradient(90deg,#161d10,#26311d); box-shadow: inset -1px 0 0 rgba(214,178,112,.8); }
+    .ecrin-face-d { top:0; bottom:0; left:100%; width:var(--d); transform-origin:left; transform: rotateY(-90deg);
+      background: linear-gradient(270deg,#161d10,#2b3621); box-shadow: inset 1px 0 0 rgba(214,178,112,.8); }
+    .ecrin-couvercle { position:absolute; left:0; right:0; bottom:100%; height:100%; transform-origin:bottom; transform: rotateX(48deg);
+      border-radius:4px; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+      background: linear-gradient(180deg,#efe3c8 0%,#f8f0de 55%,#e5d4b0 100%);
+      box-shadow: inset 0 0 0 7px #2c3822, inset 0 0 0 8px rgba(214,178,112,.8), inset 0 0 0 9px #2c3822, inset 0 -10px 22px rgba(60,40,10,.25); }
+    .ecrin-embleme { width:34px; height:34px; }
+    .ecrin-marque { margin:0; font-family:'Cormorant Garamond',serif; font-size:clamp(14px,1.4vw,19px); letter-spacing:.34em; text-transform:uppercase; white-space:nowrap;
+      background: linear-gradient(180deg,#c9a05a 0%,#8f6a2c 55%,#6b4c1c 100%); -webkit-background-clip:text; font-weight:600; background-clip:text; color:transparent; }
+    .ecrin-lieu { margin:0; font-size:10px; font-weight:500; letter-spacing:.4em; text-transform:uppercase; color:#a9843f; }
+    .ecrin-ruban { position:absolute; top:0; bottom:0; left:20%; width:20px; z-index:1; pointer-events:none; transform: translateZ(.5px);
+      background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,0) 22%, rgba(255,255,255,.38) 48%, rgba(255,255,255,0) 60%, rgba(0,0,0,.25)), var(--rib); }
+    .ecrin-ruban-avant { position:absolute; top:0; bottom:0; left:20%; width:20px;
+      background: linear-gradient(90deg, rgba(0,0,0,.4), rgba(0,0,0,.1) 30%, rgba(255,255,255,.2) 50%, rgba(0,0,0,.35)), var(--rib); }
+    .ecrin-noeud { position:absolute; z-index:3; width:88px; left:calc(20% + 10px); bottom:-14px; transform:translateX(-50%) translateZ(4px); pointer-events:none; filter: drop-shadow(0 4px 4px rgba(0,0,0,.35)); }
+    .sans-ruban .ecrin-ruban-avant, .sans-ruban .ecrin-noeud { display:none; }
+    .ecrin-plateau { position:relative; z-index:2; padding:9px; border-radius:3px; transform: translateZ(1px);
+      background: linear-gradient(160deg, #f7efdd 0%, #eadcbf 55%, #f3e8d2 100%);
+      box-shadow: inset 0 3px 8px rgba(70,48,15,.35), inset 0 0 0 1px rgba(184,148,90,.7); }
+    .slot { position:relative; min-height:0; border-radius:3px; padding:0; overflow:hidden;
+      background: linear-gradient(150deg,#f5ecd9,#e3d3b2);
+      box-shadow: inset 0 2px 4px rgba(70,48,15,.28), inset 0 -1px 0 rgba(255,255,255,.7); }
+    .slot::before { content:''; position:absolute; top:8%; bottom:8%; left:50%; transform:translateX(-50%); aspect-ratio:1; max-width:84%; border-radius:50%;
+      background: radial-gradient(circle, #f9f2e4 0 56%, rgba(0,0,0,0) 58%), repeating-conic-gradient(#dcc69c 0 5deg, #f3e7cd 5deg 10deg);
+      box-shadow: inset 0 2px 5px rgba(80,55,20,.35), 0 0 0 1px rgba(184,148,90,.65); }
+    .slot img { position:absolute; z-index:1; top:15%; left:50%; transform:translateX(-50%); height:70% !important; width:auto !important; aspect-ratio:1; max-width:76%; border-radius:50%; object-fit:cover; mix-blend-mode:multiply; }
+    .slot .medaillon { position:absolute; z-index:1; top:15%; left:50%; transform:translateX(-50%); height:70% !important; width:auto !important; aspect-ratio:1; max-width:76%; border-radius:50%; }
+    .slot-plein { cursor:pointer; transition: transform .15s; }
+    .slot-plein:hover { transform: scale(.96); }
+    .opt[aria-pressed="true"] { border-color: #4A5A3A; background: rgba(74,90,58,.06); box-shadow: inset 0 0 0 1px #4A5A3A; }
+  </style>
+  <link rel="stylesheet" href="../assets/finitions.css">
+</head>
+<body class="bg-creme text-charbon font-sans">
+
+  <div class="bg-oliveDeep text-creme text-center text-xs sm:text-sm py-2 px-4">
+    Pre-orders geopend — vandaag geen betaling, bevestigd met u bij de opening van de Maison.
+  </div>
+
+  <header class="border-b border-or/20 bg-creme/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3" aria-label="Maison Nakûr, home">
+        <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" class="text-olive"><path d="M20 2 L25 10 L34 7 L31 16 L39 20 L31 24 L34 33 L25 30 L20 38 L15 30 L6 33 L9 24 L1 20 L9 16 L6 7 L15 10 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 12 C24.5 16 24.5 24 20 28 C15.5 24 15.5 16 20 12 Z" fill="#B8945A"/></svg>
+        <span class="font-serif text-2xl text-oliveDeep">Maison Nakûr</span>
+      </a>
+      <nav class="flex items-center gap-6 text-sm" aria-label="Hoofdnavigatie"><a href="index.html#maison" class="hover:text-olive hidden lg:inline">La Maison</a><a href="index.html#creations" class="hover:text-olive hidden md:inline">Creaties</a><a href="index.html#engagements" class="hover:text-olive hidden lg:inline">Beloften</a><a href="ecrin.html" class="hover:text-olive hidden lg:inline">Het Etui dat vertelt</a><a href="bon-cadeau.html" class="hover:text-olive hidden md:inline">Cadeaubon</a></nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-5 lg:px-8 py-12 lg:py-20">
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="chanvre" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="11.3" stroke-width=".45"/><circle cx="12" cy="12" r="10.4" stroke-width=".25"/><g transform="rotate(0 12 18.6) translate(12 18.6) scale(1) translate(-12 -18.6)"><path d="M12 18.6 C10.7 14 10.8 8.6 12 4.2 C13.2 8.6 13.3 14 12 18.6 Z" stroke-width="0.55"/><path d="M12 18.2 L12 5.6" stroke-width="0.33"/></g><g transform="rotate(-30 12 18.6) translate(12 18.6) scale(0.84) translate(-12 -18.6)"><path d="M12 18.6 C10.7 14 10.8 8.6 12 4.2 C13.2 8.6 13.3 14 12 18.6 Z" stroke-width="0.65"/><path d="M12 18.2 L12 5.6" stroke-width="0.39"/></g><g transform="rotate(30 12 18.6) translate(12 18.6) scale(0.84) translate(-12 -18.6)"><path d="M12 18.6 C10.7 14 10.8 8.6 12 4.2 C13.2 8.6 13.3 14 12 18.6 Z" stroke-width="0.65"/><path d="M12 18.2 L12 5.6" stroke-width="0.39"/></g><g transform="rotate(-60 12 18.6) translate(12 18.6) scale(0.66) translate(-12 -18.6)"><path d="M12 18.6 C10.7 14 10.8 8.6 12 4.2 C13.2 8.6 13.3 14 12 18.6 Z" stroke-width="0.83"/><path d="M12 18.2 L12 5.6" stroke-width="0.5"/></g><g transform="rotate(60 12 18.6) translate(12 18.6) scale(0.66) translate(-12 -18.6)"><path d="M12 18.6 C10.7 14 10.8 8.6 12 4.2 C13.2 8.6 13.3 14 12 18.6 Z" stroke-width="0.83"/><path d="M12 18.2 L12 5.6" stroke-width="0.5"/></g><g transform="rotate(-90 12 18.6) translate(12 18.6) scale(0.44) translate(-12 -18.6)"><path d="M12 18.6 C10.7 14 10.8 8.6 12 4.2 C13.2 8.6 13.3 14 12 18.6 Z" stroke-width="1.25"/><path d="M12 18.2 L12 5.6" stroke-width="0.75"/></g><g transform="rotate(90 12 18.6) translate(12 18.6) scale(0.44) translate(-12 -18.6)"><path d="M12 18.6 C10.7 14 10.8 8.6 12 4.2 C13.2 8.6 13.3 14 12 18.6 Z" stroke-width="1.25"/><path d="M12 18.2 L12 5.6" stroke-width="0.75"/></g><path d="M12 18.6 L12 21.2" stroke-width=".55"/></g></symbol></svg>
+    <div class="max-w-3xl">
+      <p class="text-xs uppercase tracking-luxe text-or mb-4"><svg width="18" height="18" aria-hidden="true" style="display:inline-block;vertical-align:-0.3em;margin-right:8px"><use href="#chanvre"/></svg>Het atelier van het hennepgebak</p>
+      <h1 class="font-serif text-5xl lg:text-6xl text-oliveDeep leading-tight">Stel uw cassette samen <span class="block text-3xl lg:text-4xl text-terracotta mt-2">met gebak van hennepmeel</span></h1>
+      <p class="mt-5 text-lg text-charbon/80">Elk gebakje bevat 25 % meel van hennepzaad uit de Rif: een hazelnootsmaak, vezels en plantaardige eiwitten, zonder psychoactief effect. Met de hand gemaakt door de ambachtsvrouwen van Al Hoceïma. Kies uw etui, vul het stuk voor stuk en verstuur uw aanvraag met één klik via WhatsApp.</p>
+      <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-charbon/75">
+        <li class="flex items-center gap-2"><span class="text-or"><svg width="20" height="20" aria-hidden="true" style="display:inline-block;vertical-align:-0.15em"><use href="#chanvre"/></svg></span>25 % hennepmeel</li>
+        <li class="flex items-center gap-2"><span class="text-or" aria-hidden="true">✦</span>Handgemaakt in Al Hoceïma</li>
+        <li class="flex items-center gap-2"><span class="text-or" aria-hidden="true">✦</span>THC-analyse van elke partij</li>
+        <li class="flex items-center gap-2"><span class="text-or" aria-hidden="true">✦</span>Vandaag geen betaling</li>
+      </ul>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-7 space-y-14">
+
+        <section aria-labelledby="t1">
+          <h2 id="t1" class="font-serif text-3xl text-oliveDeep"><span class="text-or">1.</span> Voor wie?</h2>
+          <div class="mt-5 grid sm:grid-cols-2 gap-4" role="group" aria-label="Gebruik van de cassette">
+            <button type="button" class="opt usage text-left border border-charbon/15 p-5 transition" data-usage="cadeau" aria-pressed="true">
+              <span class="block font-serif text-2xl text-oliveDeep">Een cadeau</span>
+              <span class="block text-sm text-charbon/70 mt-1">Lint, handgeschreven kaartje en cadeauverpakking, zonder prijs in de cassette.</span>
+            </button>
+            <button type="button" class="opt usage text-left border border-charbon/15 p-5 transition" data-usage="soi" aria-pressed="false">
+              <span class="block font-serif text-2xl text-oliveDeep">Voor mezelf</span>
+              <span class="block text-sm text-charbon/70 mt-1">De cassette van de Maison, zonder cadeauverpakking.</span>
+            </button>
+          </div>
+        </section>
+
+        <section aria-labelledby="t2">
+          <h2 id="t2" class="font-serif text-3xl text-oliveDeep"><span class="text-or">2.</span> Kies uw etui</h2>
+          <div id="sizes" class="mt-5 grid sm:grid-cols-3 gap-4" role="group" aria-label="Formaat van de cassette"></div>
+        </section>
+
+        <section aria-labelledby="t3">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <h2 id="t3" class="font-serif text-3xl text-oliveDeep"><span class="text-or">3.</span> Garnissez-le</h2>
+            <div class="flex gap-4 text-xs uppercase tracking-luxe">
+              <button type="button" id="fillRandom" class="text-olive hover:underline">Willekeurig aanvullen</button>
+              <button type="button" id="clearBox" class="text-terracotta hover:underline">Leegmaken</button>
+            </div>
+          </div>
+          <p class="mt-2 text-sm text-charbon/65">Voeg de stukken van uw keuze toe. Tik op een stuk in het voorbeeld om het te verwijderen.</p>
+          <div id="pieces" class="mt-5 grid sm:grid-cols-2 gap-4"></div>
+        </section>
+
+        <section aria-labelledby="t4">
+          <h2 id="t4" class="font-serif text-3xl text-oliveDeep"><span class="text-or">4.</span> De afwerking</h2>
+          <div class="mt-5 space-y-5">
+            <label class="flex items-start gap-3 border border-charbon/15 p-5 cursor-pointer">
+              <input type="checkbox" id="sellou" class="accent-olive mt-1">
+              <span><span class="block font-serif text-xl text-oliveDeep">Een pot Sellou van de Baai toevoegen</span><span class="block text-sm text-charbon/70">Geroosterd meel, amandelen, sesam en hennepzaad (pot van 250 g). Allergenen: gluten, amandel, sesam, melk.</span></span>
+            </label>
+            <div id="giftFields" class="space-y-5">
+              <p class="text-sm bg-oliveDeep/5 border-l-2 border-or p-3">Nieuw: maak van uw boodschap een <a href="ecrin.html" class="text-olive underline">geheime kaart</a>, die opengaat als een envelop op de telefoon van de ontvanger.</p>
+              <label class="block text-sm">Boodschap voor het kaartje (optioneel, 200 tekens)
+                <textarea id="cardMsg" maxlength="200" rows="3" class="mt-2 w-full bg-transparent border border-charbon/20 focus:border-olive outline-none p-3 resize-none" placeholder="Met al mijn liefde…"></textarea>
+                <span id="cardCount" class="block text-right text-xs text-charbon/50 mt-1">0 / 200</span>
+              </label>
+              <fieldset>
+                <legend class="text-sm mb-3">Kleur van het lint</legend>
+                <div class="flex flex-wrap gap-3">
+                  <button type="button" class="opt ribbon border border-charbon/15 px-4 py-2 text-sm flex items-center gap-2" data-ribbon="Geborsteld goud" aria-pressed="true"><span class="w-4 h-4 rounded-full" style="background:#B8945A"></span>Geborsteld goud</button>
+                  <button type="button" class="opt ribbon border border-charbon/15 px-4 py-2 text-sm flex items-center gap-2" data-ribbon="Terracotta" aria-pressed="false"><span class="w-4 h-4 rounded-full" style="background:#C98B6B"></span>Terracotta</button>
+                  <button type="button" class="opt ribbon border border-charbon/15 px-4 py-2 text-sm flex items-center gap-2" data-ribbon="Olijf" aria-pressed="false"><span class="w-4 h-4 rounded-full" style="background:#4A5A3A"></span>Olijf</button>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+        <div class="bg-sable/70 p-6 lg:p-8">
+          <div class="flex items-baseline justify-between gap-3">
+            <p id="boxName" class="font-serif text-3xl text-oliveDeep"></p>
+            <p id="counter" class="text-sm text-charbon/70" aria-live="polite"></p>
+          </div>
+          <div class="ecrin-scene mt-12" id="ecrinScene" aria-label="Voorbeeld van uw etui">
+            <div class="ecrin" id="ecrin">
+              <div class="ecrin-couvercle" aria-hidden="true">
+                <svg class="ecrin-embleme" viewBox="0 0 40 40"><path d="M20 2 L25 10 L34 7 L31 16 L39 20 L31 24 L34 33 L25 30 L20 38 L15 30 L6 33 L9 24 L1 20 L9 16 L6 7 L15 10 Z" fill="none" stroke="#C9A464" stroke-width="1.2"/><path d="M20 12 C24.5 16 24.5 24 20 28 C15.5 24 15.5 16 20 12 Z" fill="#C9A464"/></svg>
+                <p class="ecrin-marque">Maison Nakûr</p>
+                <p class="ecrin-lieu">Al Hoceïma</p>
+              </div>
+              <div class="ecrin-face ecrin-face-g" aria-hidden="true"></div>
+              <div class="ecrin-face ecrin-face-d" aria-hidden="true"></div>
+              <div class="ecrin-face ecrin-face-avant" aria-hidden="true"><div class="ecrin-ruban-avant"></div></div>
+              <div id="ribbonV" class="ecrin-ruban" aria-hidden="true"></div>
+              <svg class="ecrin-noeud" viewBox="0 0 120 70" aria-hidden="true">
+                <path d="M60 30 C40 4 8 6 10 24 C12 40 40 40 60 32Z" fill="var(--rib)"/>
+                <path d="M60 30 C80 4 112 6 110 24 C108 40 80 40 60 32Z" fill="var(--rib)"/>
+                <path d="M60 30 C44 12 20 12 18 22 C30 18 46 22 60 30Z" fill="#fff" opacity=".28"/>
+                <path d="M60 30 C76 12 100 12 102 22 C90 18 74 22 60 30Z" fill="#fff" opacity=".28"/>
+                <path d="M54 34 L40 68 L48 62 L54 69 L60 36Z M66 34 L80 68 L72 62 L66 69 L60 36Z" fill="var(--rib)"/>
+                <path d="M54 34 L40 68 L48 62 L54 69 L60 36Z M66 34 L80 68 L72 62 L66 69 L60 36Z" fill="#000" opacity=".12"/>
+                <rect x="52" y="24" width="16" height="14" rx="4" fill="var(--rib)"/>
+                <rect x="52" y="24" width="16" height="14" rx="4" fill="url(#noeudReflet)"/>
+                <defs><linearGradient id="noeudReflet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
+              </svg>
+              <div class="ecrin-plateau"><div id="slots" class="grid gap-1.5" style="aspect-ratio:4/3"></div></div>
+            </div>
+          </div>
+          <div class="mt-4 h-1.5 bg-charbon/10"><div id="bar" class="h-full bg-olive transition-all duration-300" style="width:0%"></div></div>
+          <p id="remain" class="mt-2 text-xs text-charbon/70" aria-live="polite"></p>
+          <dl class="mt-6 space-y-2 text-sm" id="summary"></dl>
+          <p class="mt-4 text-xs text-charbon/60" id="allergens"></p>
+          <p class="mt-4 text-sm text-charbon/80 border-t border-or/30 pt-4"><span class="font-semibold">Prijs:</span> <span id="price">bekendgemaakt bij de opening</span></p>
+        </div>
+
+        <form id="orderForm" class="bg-creme border border-or/30 p-6 lg:p-8" novalidate>
+          <h2 class="font-serif text-2xl text-oliveDeep">Mijn aanvraag versturen</h2>
+          <p class="text-xs text-charbon/60 mt-1">Aanvraag zonder verplichting of betaling: we nemen contact met u op om de prijs en de datum te bevestigen.</p>
+          <button type="button" id="waSend" class="mt-5 w-full flex items-center justify-center gap-3 bg-[#1F7A4D] text-white px-6 py-4 text-xs uppercase tracking-luxe hover:bg-[#17633e] transition">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.3-.2-.5-.3z"/></svg>
+            Versturen via WhatsApp
+          </button>
+          <p id="waMsg" class="mt-2 text-sm" role="status" aria-live="polite"></p>
+          <div class="flex items-center gap-3 my-6 text-xs text-charbon/50"><span class="flex-1 h-px bg-charbon/15"></span>ou par e-mail<span class="flex-1 h-px bg-charbon/15"></span></div>
+          <div class="mt-5 grid sm:grid-cols-2 gap-4">
+            <label class="block text-sm">Voor- en achternaam<span class="text-terracotta"> *</span><input name="nom" required autocomplete="name" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
+            <label class="block text-sm">E-mail<span class="text-terracotta"> *</span><input name="email" type="email" required autocomplete="email" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
+            <label class="block text-sm">Telefoon<input name="telephone" type="tel" autocomplete="tel" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
+            <label class="block text-sm">Plaats<span class="text-terracotta"> *</span><input name="ville" required autocomplete="address-level2" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
+            <label class="block text-sm">Gewenste datum<input name="date" type="date" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
+            <label class="block text-sm">Aantal cassettes<input name="quantite" type="number" min="1" max="500" value="1" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
+          </div>
+          <label class="flex items-start gap-3 mt-5 text-xs text-charbon/70"><input type="checkbox" name="consentement" required class="accent-olive mt-0.5"><span>Ik ga ermee akkoord dat mijn gegevens worden gebruikt om mijn aanvraag te behandelen (AVG en Marokkaanse wet nr. 09-08).<span class="text-terracotta"> *</span></span></label>
+          <button type="submit" class="mt-6 w-full border border-oliveDeep text-oliveDeep px-6 py-4 text-xs uppercase tracking-luxe hover:bg-oliveDeep hover:text-creme transition">Versturen per e-mail</button>
+          <p id="orderMsg" class="mt-3 text-sm" role="status" aria-live="polite"></p>
+        </form>
+      </aside>
+    </div>
+
+    <section class="mt-24 grid md:grid-cols-3 gap-px bg-or/25" aria-label="Onze beloften">
+      <div class="bg-creme p-8"><p class="font-serif text-2xl text-oliveDeep">Handgemaakt in Al Hoceïma</p><p class="mt-2 text-sm text-charbon/70">Elk stuk wordt in ons atelier gemaakt door ambachtsvrouwen uit de regio, zonder uitbesteding.</p></div>
+      <div class="bg-creme p-8"><p class="font-serif text-2xl text-oliveDeep">Elke partij geanalyseerd</p><p class="mt-2 text-sm text-charbon/70">Het THC-gehalte van de grondstof en het gebak wordt gecontroleerd door een onafhankelijk laboratorium. <a href="index.html#engagements" class="text-olive underline">Onze beloften</a></p></div>
+      <div class="bg-creme p-8"><p class="font-serif text-2xl text-oliveDeep">Een vraag?</p><p class="mt-2 text-sm text-charbon/70">Stuur ons een bericht via <a href="https://wa.me/31687267720" target="_blank" rel="noopener" class="text-olive underline">WhatsApp</a> of naar <a href="mailto:mnedjah@gmail.com" class="text-olive underline">mnedjah@gmail.com</a>.</p></div>
+    </section>
+
+    <section class="mt-20 grid lg:grid-cols-2 gap-14" aria-labelledby="faq">
+      <div>
+        <h2 class="font-serif text-4xl text-oliveDeep">Gebak met hennepmeel uit de Rif</h2>
+        <div class="mt-6 space-y-4 text-charbon/80 leading-relaxed">
+          <p>Elk recept van de Maison bevat 25 % meel van hennepzaad uit de Rif: genoeg voor de hazelnootsmaak, de vezels en de plantaardige eiwitten, met de lichtheid van handgemaakt gebak. Chocoladefondant, appelcake, carrot cake en cookies staan naast de grote Marokkaanse klassiekers, allemaal gemaakt met hennepmeel.</p>
+          <p>Gazellenhoorntjes, ghriba, briouates, makrout en fekkas: Marokkaanse patisserie deel je, geef je en geef je door. In het atelier van Maison Nakûr kiest u elk stuk van uw cassette, zodat ze lijkt op degene die haar ontvangt — of op uzelf.</p>
+          <p>Kies het Etui Mediterraan van 6 stuks voor een attentie, de Cassette van de Baai van 12 stuks om te delen, of de Cassette Emir van 24 stuks voor grote tafels, het Ramadan- en Suikerfeest, bruiloften of relatiegeschenken.</p>
+          <p>Voor een cadeau voegt u een lint toe, een handgeschreven kaartje of een <a href="ecrin.html" class="text-olive underline">kaart met geheime boodschap</a> die opengaat op de telefoon van de ontvanger. Laat u liever zelf kiezen? Geef een <a href="bon-cadeau.html" class="text-olive underline">cadeaubon</a>.</p>
+        </div>
+      </div>
+      <div>
+        <h2 id="faq" class="font-serif text-4xl text-oliveDeep">Veelgestelde vragen</h2>
+        <div class="mt-6 divide-y divide-or/30 border-y border-or/30">
+          <details class="py-4 group"><summary class="cursor-pointer font-serif text-xl text-oliveDeep list-none flex justify-between gap-4">Wanneer en hoe word ik geleverd?<span class="text-or group-open:rotate-45 transition">+</span></summary><p class="mt-3 text-sm text-charbon/75">De leveringsgebieden en -termijnen worden bevestigd wanneer we contact met u opnemen, vóór elke definitieve bestelling.</p></details>
+          <details class="py-4 group"><summary class="cursor-pointer font-serif text-xl text-oliveDeep list-none flex justify-between gap-4">Heeft hennepzaad een effect?<span class="text-or group-open:rotate-45 transition">+</span></summary><p class="mt-3 text-sm text-charbon/75">Ja: een effect van puur smaakgenot! Het meel geeft een zachte hazelnootsmaak, vezels en plantaardige eiwitten. Maar geen enkel psychoactief effect: we gebruiken uitsluitend voedingshennepzaad en het THC-gehalte van elke partij wordt gecontroleerd door een onafhankelijk laboratorium. <a href="index.html#chanvre" class="text-olive underline">Meer weten</a></p></details>
+          <details class="py-4 group"><summary class="cursor-pointer font-serif text-xl text-oliveDeep list-none flex justify-between gap-4">Zit ik vast aan mijn aanvraag?<span class="text-or group-open:rotate-45 transition">+</span></summary><p class="mt-3 text-sm text-charbon/75">Nee. Er wordt geen betaling gevraagd: we nemen contact met u op om de samenstelling, de prijs en de datum te bevestigen. U kunt de aanvraag vrij wijzigen of annuleren.</p></details>
+          <details class="py-4 group"><summary class="cursor-pointer font-serif text-xl text-oliveDeep list-none flex justify-between gap-4">Bent u een hotel of een bedrijf?<span class="text-or group-open:rotate-45 transition">+</span></summary><p class="mt-3 text-sm text-charbon/75">Voor grote hoeveelheden of gepersonaliseerde cassettes kunt u terecht in de<a href="index.html#pro" class="text-olive underline">zakelijke ruimte</a> ou <a href="devenir-distributeur.html" class="text-olive underline">word distributeur</a>.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barre fixe mobile : progression, prix et envoi toujours visibles -->
+  <div id="mobileBar" class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-creme/95 backdrop-blur border-t border-or/40 shadow-[0_-8px_24px_rgba(0,0,0,.08)]">
+    <div class="h-1 bg-charbon/10"><div id="mbBar" class="h-full bg-olive transition-all duration-300" style="width:0%"></div></div>
+    <div class="px-4 py-3 flex items-center gap-3">
+      <button type="button" id="mbPreview" class="flex items-center gap-2 text-left min-w-0" aria-label="Bekijk het voorbeeld van mijn etui">
+        <span id="mbThumbs" class="flex -space-x-2 shrink-0"></span>
+        <span class="min-w-0"><span id="mbCount" class="block text-sm font-medium text-oliveDeep"></span><span id="mbPrice" class="block text-[11px] text-charbon/60 truncate"></span></span>
+      </button>
+      <button type="button" id="mbSend" class="ml-auto shrink-0 bg-oliveDeep text-creme px-4 py-3 text-[11px] uppercase tracking-luxe"></button>
+    </div>
+  </div>
+
+  <footer class="bg-charbon text-creme/70 text-sm pb-24 lg:pb-0">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-12 grid sm:grid-cols-2 md:grid-cols-4 gap-8">
+      <div><p class="font-serif text-2xl text-creme">Maison Nakûr</p><p class="mt-2 text-xs">Marokkaanse fijne patisserie · Provincie Al Hoceïma, Marokko</p></div>
+      <nav aria-label="La Maison"><p class="text-xs uppercase tracking-luxe text-or mb-3">La Maison</p><ul class="space-y-2"><li><a href="index.html#maison" class="hover:text-creme">Ons vakmanschap</a></li><li><a href="index.html#creations" class="hover:text-creme">Onze creaties</a></li><li><a href="index.html#engagements" class="hover:text-creme">Beloften &amp; kwaliteit</a></li></ul></nav>
+      <nav aria-label="Schenken"><p class="text-xs uppercase tracking-luxe text-or mb-3">Schenken</p><ul class="space-y-2"><li><a href="composer.html" class="hover:text-creme">Stel een cassette samen</a></li><li><a href="ecrin.html" class="hover:text-creme">Het Etui dat vertelt</a></li><li><a href="bon-cadeau.html" class="hover:text-creme">Cadeaubon</a></li><li><a href="bons-de-reduction.html" class="hover:text-creme">Kortingsbonnen</a></li></ul></nav>
+      <nav aria-label="Zakelijk"><p class="text-xs uppercase tracking-luxe text-or mb-3">Zakelijk</p><ul class="space-y-2"><li><a href="index.html#pro" class="hover:text-creme">Zakelijke ruimte</a></li><li><a href="devenir-distributeur.html" class="hover:text-creme">Distributeur worden</a></li><li><a href="devenir-franchise.html" class="hover:text-creme">Franchisenemer worden</a></li><li><a href="https://wa.me/31687267720" target="_blank" rel="noopener" class="hover:text-creme">WhatsApp</a></li></ul></nav>
+    </div>
+    <div class="border-t border-creme/10"><div class="max-w-7xl mx-auto px-5 lg:px-8 py-5 text-xs text-creme/50 flex flex-col sm:flex-row gap-2 justify-between"><p>© <span id="year"></span> Maison Nakûr</p><a href="mentions-legales.html" class="hover:text-creme">Juridische informatie</a></div></div>
+  </footer>
+
+  <script>
+    // ===== Réglages à compléter =====
+    window.CONTACT_EMAIL = 'mnedjah@gmail.com';            // adresse qui reçoit les demandes
+    // Prix en euros (€) : laisser null tant que les tarifs ne sont pas fixés.
+    const PRIX = { coffret: { ecrin: 18, baie: 36, emir: 72 } /* 3 € la pièce */, sellou: null, emballageCadeau: null };
+
+    const TAILLES = [
+      { id: 'ecrin', nom: 'Etui Mediterraan', pieces: 6,  cols: 3, desc: 'Een attentie, een welkomstgebaar op de kamer.' },
+      { id: 'baie',  nom: 'Cassette van de Baai', pieces: 12, cols: 4, desc: 'Om thuis te delen of te schenken.' },
+      { id: 'emir',  nom: 'Cassette Emir',       pieces: 24, cols: 6, desc: 'De grote tafel, feestdagen, relatiegeschenken.' }
+    ];
+    // Toutes les pièces : 25 % de farine de graines de chanvre du Rif.
+    // photo:false = pas encore de photo, on affiche le symbole du chanvre.
+    // allerg:null = allergènes communiqués sur demande (à compléter dès que connus).
+    const PIECES = [
+      { id: 'fondant',  famille: 'chanvre', nom: 'Fondant uit de Rif',    type: 'Hennepgebak', desc: 'Intense chocolade, hennepmeel, smeuïge kern.',          allerg: null, couleur: '#5A3A28', photo: false },
+      { id: 'cake',     famille: 'chanvre', nom: 'Boomgaardcake',  type: 'Hennepgebak', desc: 'Appels, hennepzaad, compote met gezouten boter.',       allerg: null, couleur: '#C99A55', photo: false },
+      { id: 'carrot',   famille: 'chanvre', nom: 'Carrot cake Nakûr', type: 'Hennepgebak', desc: 'Geraspte wortel, zachte specerijen, hennepmeel.',         allerg: null, couleur: '#C8763C', photo: false },
+      { id: 'cookie',   famille: 'chanvre', nom: 'Hennepcookie',    type: 'Hennepgebak', desc: 'Chocoladestukjes, gepelde hennepzaden.',      allerg: null, couleur: '#A8743F', photo: false },
+      { id: 'hilal',    famille: 'tradition', nom: 'Hilal',            type: 'Gazellenhoorntje', desc: 'Hennepmeel, amandel, oranjebloesem, geroosterde hennep.', allerg: ['gluten','amandel','melk'], couleur: '#D7AE6E', forme: 'croissant' },
+      { id: 'ghriba',   famille: 'tradition', nom: 'Ghriba van de Toppen', type: 'Smeltende ghriba',  desc: 'Hennepmeel, met barstjes, met berghoning.',          allerg: ['gluten','melk','ei'],   couleur: '#EAD2A4', forme: 'rond' },
+      { id: 'briouate', famille: 'tradition', nom: 'Briouate Badis',   type: 'Briouate',         desc: 'Hennepmeel, krokant deeg, amandel en honing.',   allerg: ['gluten','amandel','melk'], couleur: '#C99A55', forme: 'triangle' },
+      { id: 'makrout',  famille: 'tradition', nom: 'Makrout uit de Rif',   type: 'Makrout',          desc: 'Hennepmeel, griesmeel, dadelpasta, honing.',          allerg: ['gluten','melk'],         couleur: '#A8743F', forme: 'losange' },
+      { id: 'fekkas',   famille: 'tradition', nom: 'Fekkas Nakûr',     type: 'Fekkas',           desc: 'Hennepmeel, krokant met amandelen en zaden.',        allerg: ['gluten','amandel','ei'], couleur: '#E2C08A', forme: 'barre' }
+    ];
+
+    // Photo réaliste de chaque pièce (../images/pieces/<id>.jpg)
+    const shape = (p, size = 40, alt = '') => p.photo === false
+      ? `<span role="img" class="medaillon" aria-label="${alt || p.nom}" style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#46552F,#2A3520);color:#C9A464"><svg width="72%" height="72%" aria-hidden="true"><use href="#chanvre"/></svg></span>`
+      : `<img src="../images/pieces/${p.id}.jpg" alt="${alt}" width="${size}" height="${size}" loading="lazy" class="w-full h-full object-cover">`;
+
+    // ===== État, gardé dans le navigateur =====
+    const KEY = 'nakur-coffret-v2';
+    let state = { taille: 'baie', ordre: [], usage: 'cadeau', ruban: 'Geborsteld goud', sellou: false, message: '' };
+    try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.taille) state = { ...state, ...saved }; } catch (e) {}
+    // Taille demandée par un lien (ex. composer.html?taille=emir depuis l'accueil)
+    try { const t = new URLSearchParams(location.search).get('taille'); if (['ecrin','baie','emir'].includes(t)) state.taille = t; } catch (e) {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+    const taille = () => TAILLES.find(t => t.id === state.taille);
+    const count = id => state.ordre.filter(x => x === id).length;
+    const fmt = n => n.toLocaleString('nl-NL') + ' €';
+
+    document.getElementById('sizes').innerHTML = TAILLES.map(t => `
+      <button type="button" class="opt size text-left border border-charbon/15 p-5 transition" data-size="${t.id}" aria-pressed="false">
+        <span class="block text-xs uppercase tracking-luxe text-or">${t.pieces} stuks</span>
+        <span class="block font-serif text-2xl text-oliveDeep mt-1">${t.nom}</span>
+        <span class="block text-sm text-charbon/70 mt-1">${t.desc}</span>
+      </button>`).join('');
+
+    const FAMILLES = { chanvre: 'Het hennepgebak', tradition: 'De Marokkaanse lekkernijen met hennep' };
+    const titreFamille = (p, i) => (i === 0 || PIECES[i - 1].famille !== p.famille)
+      ? `<p class="font-serif text-2xl text-oliveDeep flex items-center gap-2" style="grid-column:1/-1;margin-top:${i ? '12px' : '0'}"><span class="text-or"><svg width="26" height="26" aria-hidden="true"><use href="#chanvre"/></svg></span>${FAMILLES[p.famille]}</p>` : '';
+    document.getElementById('pieces').innerHTML = PIECES.map((p, i) => titreFamille(p, i) + `
+      <div class="border border-charbon/15 p-4 flex gap-4 items-center bg-creme">
+        <div class="shrink-0 w-16 h-16 bg-sable overflow-hidden">${shape(p, 64, p.nom + ' — ' + p.type.toLowerCase() + ' Maison Nakûr')}</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-[10px] uppercase tracking-luxe text-or">${p.type}</p>
+          <p class="font-serif text-xl text-oliveDeep leading-tight">${p.nom}</p>
+          <p class="text-xs text-charbon/65 mt-0.5">${p.desc}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="minus w-8 h-8 border border-charbon/25 hover:border-olive" data-id="${p.id}" aria-label="Eén verwijderen: ${p.nom}">−</button>
+          <span class="qty w-6 text-center tabular-nums" data-id="${p.id}">0</span>
+          <button type="button" class="plus w-8 h-8 bg-olive text-creme hover:bg-oliveDeep disabled:opacity-30" data-id="${p.id}" aria-label="Eén toevoegen: ${p.nom}">+</button>
+        </div>
+      </div>`).join('');
+
+    const slotsEl = document.getElementById('slots');
+
+    // Inclinaison 3D de l'écrin qui suit la souris
+    (() => {
+      const scene = document.getElementById('ecrinScene'), box = document.getElementById('ecrin');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+      scene.addEventListener('pointermove', e => {
+        const r = scene.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        box.style.setProperty('--ry', (x * 14).toFixed(1) + 'deg'); box.style.setProperty('--rx', (26 + y * 10).toFixed(1) + 'deg');
+      });
+      scene.addEventListener('pointerleave', () => { box.style.removeProperty('--ry'); box.style.removeProperty('--rx'); });
+    })();
+
+    function render() {
+      const t = taille();
+      if (state.ordre.length > t.pieces) state.ordre = state.ordre.slice(0, t.pieces);
+      const n = state.ordre.length, full = n >= t.pieces, cadeau = state.usage === 'cadeau';
+
+      document.querySelectorAll('.size').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === t.id));
+      document.querySelectorAll('.usage').forEach(b => b.setAttribute('aria-pressed', b.dataset.usage === state.usage));
+      document.querySelectorAll('.ribbon').forEach(b => b.setAttribute('aria-pressed', b.dataset.ribbon === state.ruban));
+      document.getElementById('giftFields').style.display = cadeau ? '' : 'none';
+      const rib = document.getElementById('ribbonV');
+      rib.style.display = cadeau ? '' : 'none';
+      document.getElementById('ecrinScene').classList.toggle('sans-ruban', !cadeau);
+      document.getElementById('ecrinScene').style.setProperty('--rib', { 'Geborsteld goud': '#C9A464', 'Terracotta': '#C98B6B', 'Olijf': '#6E7F52' }[state.ruban]);
+      document.getElementById('sellou').checked = state.sellou;
+      document.getElementById('cardMsg').value = state.message;
+      document.getElementById('cardCount').textContent = state.message.length + ' / 200';
+
+      document.querySelectorAll('.qty').forEach(q => q.textContent = count(q.dataset.id));
+      document.querySelectorAll('.plus').forEach(b => b.disabled = full);
+
+      document.getElementById('boxName').textContent = t.nom;
+      document.getElementById('counter').textContent = `${n} / ${t.pieces} stuks`;
+      document.getElementById('bar').style.width = (n / t.pieces * 100) + '%';
+      const reste = t.pieces - n;
+      document.getElementById('remain').textContent = reste > 0 ? `Nog ${reste} stuk${reste > 1 ? 's' : ''} om uw etui te vullen.` : 'Uw etui is vol: u hoeft alleen nog uw aanvraag te versturen.';
+      document.getElementById('mbBar').style.width = (n / t.pieces * 100) + '%';
+      document.getElementById('mbCount').textContent = `${t.nom} · ${n} / ${t.pieces}`;
+      document.getElementById('mbThumbs').innerHTML = state.ordre.slice(-4).map(id => `<span class="w-8 h-8 rounded-full overflow-hidden border-2 border-creme bg-sable inline-block">${shape(PIECES.find(p => p.id === id), 32)}</span>`).join('') || '<span class="w-8 h-8 rounded-full border-2 border-dashed border-or/60 inline-block"></span>';
+      document.getElementById('mbSend').textContent = reste > 0 ? 'Aanvullen' : 'Versturen';
+
+      slotsEl.style.gridTemplateColumns = `repeat(${t.cols}, minmax(0,1fr))`;
+      slotsEl.style.gridTemplateRows = `repeat(${t.pieces / t.cols}, minmax(0,1fr))`;
+      slotsEl.innerHTML = Array.from({ length: t.pieces }, (_, i) => {
+        const p = PIECES.find(x => x.id === state.ordre[i]);
+        return p
+          ? `<button type="button" class="slot slot-plein" data-i="${i}" aria-label="Verwijderen: ${p.nom}" title="${p.nom} — tik om te verwijderen">${shape(p, 34)}</button>`
+          : `<div class="slot" data-i="${i}" aria-hidden="true"></div>`;
+      }).join('');
+
+      const lignes = PIECES.filter(p => count(p.id)).map(p => `<div class="flex justify-between"><dt>${p.nom}</dt><dd class="tabular-nums">× ${count(p.id)}</dd></div>`);
+      if (state.sellou) lignes.push(`<div class="flex justify-between"><dt>Pot Sellou van de Baai</dt><dd>× 1</dd></div>`);
+      lignes.push(`<div class="flex justify-between text-charbon/60"><dt>Gebruik</dt><dd>${cadeau ? 'Cadeau, lint ' + state.ruban.toLowerCase() : 'Voor mezelf'}</dd></div>`);
+      document.getElementById('summary').innerHTML = lignes.join('');
+
+      const allerg = new Set(state.ordre.flatMap(id => PIECES.find(p => p.id === id).allerg || []));
+      const surDemande = state.ordre.some(id => PIECES.find(p => p.id === id).allerg === null);
+      if (state.sellou) ['gluten','amandel','sesam','melk'].forEach(a => allerg.add(a));
+      document.getElementById('allergens').textContent = (allerg.size ? 'Aanwezige allergenen: ' + [...allerg].join(', ') + '. ' : '')
+        + (surDemande ? 'Hennepgebak: allergenen op aanvraag, en altijd vóór de bevestiging van uw bestelling.' : '');
+
+      const pc = PRIX.coffret[t.id];
+      const prixTxt = pc == null ? 'bekendgemaakt bij de opening'
+        : fmt(pc + (state.sellou && PRIX.sellou ? PRIX.sellou : 0) + (cadeau && PRIX.emballageCadeau ? PRIX.emballageCadeau : 0)) + ' per cassette';
+      document.getElementById('price').textContent = prixTxt;
+      document.getElementById('mbPrice').textContent = 'Prijs: ' + prixTxt;
+      save();
+    }
+
+    function pop(i) {
+      const el = slotsEl.querySelector(`[data-i="${i}"]`);
+      if (el && window.motionAnimate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.motionAnimate(el, { scale: [0.4, 1.08, 1], opacity: [0, 1] }, { duration: 0.45, ease: [0.22, 1, 0.36, 1] });
+      }
+    }
+
+    document.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('size')) { state.taille = b.dataset.size; render(); }
+      else if (b.classList.contains('usage')) { state.usage = b.dataset.usage; render(); }
+      else if (b.classList.contains('ribbon')) { state.ruban = b.dataset.ribbon; render(); }
+      else if (b.classList.contains('plus')) {
+        if (state.ordre.length < taille().pieces) { state.ordre.push(b.dataset.id); render(); pop(state.ordre.length - 1); }
+      }
+      else if (b.classList.contains('minus')) {
+        const i = state.ordre.lastIndexOf(b.dataset.id); if (i > -1) { state.ordre.splice(i, 1); render(); }
+      }
+      else if (b.classList.contains('slot')) { state.ordre.splice(+b.dataset.i, 1); render(); }
+      else if (b.id === 'clearBox') { state.ordre = []; render(); }
+      else if (b.id === 'fillRandom') {
+        const start = state.ordre.length;
+        while (state.ordre.length < taille().pieces) state.ordre.push(PIECES[Math.floor(Math.random() * PIECES.length)].id);
+        render();
+        for (let i = start; i < state.ordre.length; i++) setTimeout(() => pop(i), (i - start) * 40);
+      }
+    });
+    document.getElementById('sellou').addEventListener('change', e => { state.sellou = e.target.checked; render(); });
+    document.getElementById('cardMsg').addEventListener('input', e => { state.message = e.target.value.slice(0, 200); document.getElementById('cardCount').textContent = state.message.length + ' / 200'; save(); });
+
+    document.getElementById('orderForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, msg = document.getElementById('orderMsg'), t = taille();
+      const err = text => { msg.className = 'mt-3 text-sm text-terracotta'; msg.textContent = text; };
+      if (state.ordre.length < t.pieces) return err(`Uw cassette is nog niet vol (${state.ordre.length} / ${t.pieces} stuks).`);
+      if (!f.checkValidity()) { f.reportValidity(); return err('Vul de verplichte velden (*) in.'); }
+      if (!window.CONTACT_EMAIL) return err('Aanvragen gaan zeer binnenkort open. Uw samenstelling wordt op dit apparaat bewaard.');
+      const d = new FormData(f);
+      const corps = [
+        `Cassette: ${t.nom} (${t.pieces} stuks) × ${d.get('quantite') || 1}`,
+        ...PIECES.filter(p => count(p.id)).map(p => `- ${p.nom} × ${count(p.id)}`),
+        state.sellou ? '- Pot Sellou van de Baai × 1' : '',
+        `Gebruik: ${state.usage === 'cadeau' ? 'cadeau, lint ' + state.ruban : 'voor mezelf'}`,
+        state.usage === 'cadeau' && state.message ? `Boodschap op het kaartje: « ${state.message} »` : '',
+        '', `Naam: ${d.get('nom')}`, `E-mail: ${d.get('email')}`, `Telefoon: ${d.get('telephone') || ''}`,
+        `Plaats: ${d.get('ville')}`, `Gewenste datum: ${d.get('date') || 'niet opgegeven'}`
+      ].filter(Boolean).join('\n');
+      envoyer('Pre-order cassette – ' + d.get('nom'), corps, msg, 'Bedankt! Uw aanvraag is verstuurd: we nemen snel contact met u op.', d.get('email'));
+    });
+
+    // ===== Envoi par WhatsApp =====
+    const WHATSAPP = '31687267720';
+    function composition() {
+      const t = taille(), d = new FormData(document.getElementById('orderForm'));
+      return [
+        'Hallo Maison Nakûr, ik wil graag het volgende reserveren:',
+        `Cassette: ${t.nom} (${t.pieces} stuks) × ${d.get('quantite') || 1}`,
+        ...PIECES.filter(p => count(p.id)).map(p => `- ${p.nom} × ${count(p.id)}`),
+        state.sellou ? '- Pot Sellou van de Baai × 1' : '',
+        `Gebruik: ${state.usage === 'cadeau' ? 'cadeau, lint ' + state.ruban : 'voor mezelf'}`,
+        state.usage === 'cadeau' && state.message ? `Boodschap op het kaartje: « ${state.message} »` : '',
+        d.get('nom') ? `Naam: ${d.get('nom')}` : '', d.get('ville') ? `Plaats: ${d.get('ville')}` : '',
+        d.get('date') ? `Gewenste datum: ${d.get('date')}` : ''
+      ].filter(Boolean).join('\n');
+    }
+    document.getElementById('waSend').addEventListener('click', () => {
+      const t = taille(), msg = document.getElementById('waMsg');
+      if (state.ordre.length < t.pieces) {
+        msg.className = 'mt-2 text-sm text-terracotta';
+        msg.textContent = `Uw etui is nog niet vol (${state.ordre.length} / ${t.pieces} stuks).`;
+        document.getElementById('t3').scrollIntoView({ behavior: 'smooth' }); return;
+      }
+      msg.textContent = '';
+      window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(composition()), '_blank', 'noopener');
+    });
+    document.getElementById('mbSend').addEventListener('click', () => {
+      document.getElementById(state.ordre.length < taille().pieces ? 't3' : 'orderForm').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('mbPreview').addEventListener('click', () => document.getElementById('ecrinScene').scrollIntoView({ behavior: 'smooth', block: 'center' }));
+    if ('IntersectionObserver' in window) {
+      const bar = document.getElementById('mobileBar'); bar.style.transition = 'transform .3s';
+      new IntersectionObserver(([en]) => { bar.style.transform = en.isIntersecting ? 'translateY(110%)' : ''; }, { threshold: .2 }).observe(document.getElementById('orderForm'));
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    render();
+  </script>
+  <script type="module">
+    import { animate } from 'https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm';
+    window.motionAnimate = animate;
+  </script>
+  <script src="envoi.js"></script>
+  <script src="../langues.js" defer></script>
+  <script src="search.js" defer></script>
+</body>
+</html>
