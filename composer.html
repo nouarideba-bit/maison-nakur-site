@@ -3,18 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Composer mon coffret — Maison Nakûr</title>
-  <meta name="description" content="Composez vous-même votre coffret Maison Nakûr, à offrir ou à savourer : choisissez la taille, les pièces et le message.">
+  <title>Coffret de pâtisseries marocaines personnalisé — Maison Nakûr</title>
+  <meta name="description" content="Composez votre coffret de pâtisseries marocaines : cornes de gazelle, ghriba, briouates, makrout et fekkas façonnés à la main à Al Hoceïma. À offrir ou pour vous, 6, 12 ou 24 pièces.">
+  <link rel="canonical" href="https://nouarideba-bit.github.io/maison-nakur-site/composer.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23344128'/%3E%3Cpath d='M20 4 L24.5 11 L32.5 8.5 L30 16.5 L37 20 L30 23.5 L32.5 31.5 L24.5 29 L20 36 L15.5 29 L7.5 31.5 L10 23.5 L3 20 L10 16.5 L7.5 8.5 L15.5 11 Z' fill='none' stroke='%23C9A464' stroke-width='1.6'/%3E%3Cpath d='M20 13 C24 16.5 24 23.5 20 27 C16 23.5 16 16.5 20 13 Z' fill='%23C9A464'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maison Nakûr">
+  <meta property="og:title" content="Composez votre coffret de pâtisseries marocaines — Maison Nakûr">
+  <meta property="og:description" content="Cornes de gazelle, ghriba, briouates : garnissez votre écrin pièce par pièce, à offrir ou pour vous.">
+  <meta property="og:url" content="https://nouarideba-bit.github.io/maison-nakur-site/composer.html">
+  <meta property="og:image" content="https://nouarideba-bit.github.io/maison-nakur-site/images/coffret-emir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","name":"Maison Nakûr","url":"https://nouarideba-bit.github.io/maison-nakur-site/","email":"mnedjah@gmail.com","address":{"@type":"PostalAddress","addressRegion":"Al Hoceïma","addressCountry":"MA"}},
+    {"@type":"WebPage","name":"Composez votre coffret de pâtisseries marocaines","url":"https://nouarideba-bit.github.io/maison-nakur-site/composer.html","inLanguage":"fr"},
+    {"@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Accueil","item":"https://nouarideba-bit.github.io/maison-nakur-site/"},
+      {"@type":"ListItem","position":2,"name":"Composer un coffret","item":"https://nouarideba-bit.github.io/maison-nakur-site/composer.html"}]}
+  ]}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: {
-      colors: { creme:'#FAF6EE', sable:'#F1EADB', sauge:'#A7B59A', olive:'#4A5A3A', oliveDeep:'#344128', or:'#B8945A', terracotta:'#C98B6B', charbon:'#2B2A27' },
-      fontFamily: { serif:['"Cormorant Garamond"','Georgia','serif'], sans:['"Plus Jakarta Sans"','system-ui','sans-serif'] },
-      letterSpacing: { luxe:'0.22em' } } } }
-  </script>
+  <link rel="stylesheet" href="assets/composer.css">
   <style>
     body { -webkit-font-smoothing: antialiased; }
     /* ===== Écrin de luxe (aperçu du coffret) ===== */
@@ -66,7 +78,7 @@
 <body class="bg-creme text-charbon font-sans">
 
   <div class="bg-oliveDeep text-creme text-center text-xs sm:text-sm py-2 px-4">
-    Précommandes ouvertes en liste d'attente — aucune vente ni paiement avant l'obtention des autorisations ANRAC et ONSSA.
+    Précommandes ouvertes — sans paiement aujourd'hui, confirmées avec vous à l'ouverture de la Maison.
   </div>
 
   <header class="border-b border-or/20 bg-creme/90 backdrop-blur sticky top-0 z-40">
@@ -75,15 +87,20 @@
         <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" class="text-olive"><path d="M20 2 L25 10 L34 7 L31 16 L39 20 L31 24 L34 33 L25 30 L20 38 L15 30 L6 33 L9 24 L1 20 L9 16 L6 7 L15 10 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 12 C24.5 16 24.5 24 20 28 C15.5 24 15.5 16 20 12 Z" fill="#B8945A"/></svg>
         <span class="font-serif text-2xl text-oliveDeep">Maison Nakûr</span>
       </a>
-      <nav class="flex gap-6 text-sm"><a href="bon-cadeau.html" class="hover:text-olive hidden sm:inline">Offrir un bon cadeau</a><a href="index.html#creations" class="hover:text-olive">← Collection</a></nav>
+      <nav class="flex items-center gap-6 text-sm" aria-label="Navigation principale"><a href="index.html#maison" class="hover:text-olive hidden lg:inline">La Maison</a><a href="index.html#creations" class="hover:text-olive hidden md:inline">Créations</a><a href="index.html#engagements" class="hover:text-olive hidden lg:inline">Engagements</a><a href="ecrin.html" class="hover:text-olive hidden lg:inline">L'Écrin qui raconte</a><a href="bon-cadeau.html" class="hover:text-olive hidden md:inline">Bon cadeau</a></nav>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-5 lg:px-8 py-12 lg:py-20">
     <div class="max-w-3xl">
       <p class="text-xs uppercase tracking-luxe text-or mb-4">L'atelier des coffrets</p>
-      <h1 class="font-serif text-5xl lg:text-6xl text-oliveDeep leading-tight">Composez votre coffret.</h1>
-      <p class="mt-5 text-lg text-charbon/80">À offrir ou à savourer : choisissez votre écrin, garnissez-le pièce par pièce, puis envoyez votre demande. Nous vous recontacterons dès l'ouverture pour confirmer le tarif et la date.</p>
+      <h1 class="font-serif text-5xl lg:text-6xl text-oliveDeep leading-tight">Composez votre coffret <span class="block text-3xl lg:text-4xl text-terracotta mt-2">de pâtisseries marocaines</span></h1>
+      <p class="mt-5 text-lg text-charbon/80">Façonnées à la main par les artisanes d'Al Hoceïma, à la farine de graines de chanvre du Rif. À offrir ou à savourer : choisissez votre écrin, garnissez-le pièce par pièce, puis envoyez votre demande en un clic sur WhatsApp.</p>
+      <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-charbon/75">
+        <li class="flex items-center gap-2"><span class="text-or" aria-hidden="true">✦</span>Fait main à Al Hoceïma</li>
+        <li class="flex items-center gap-2"><span class="text-or" aria-hidden="true">✦</span>Analyse THC de chaque lot</li>
+        <li class="flex items-center gap-2"><span class="text-or" aria-hidden="true">✦</span>Sans paiement aujourd'hui</li>
+      </ul>
     </div>
 
     <div class="mt-12 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -178,6 +195,7 @@
             </div>
           </div>
           <div class="mt-4 h-1.5 bg-charbon/10"><div id="bar" class="h-full bg-olive transition-all duration-300" style="width:0%"></div></div>
+          <p id="remain" class="mt-2 text-xs text-charbon/70" aria-live="polite"></p>
           <dl class="mt-6 space-y-2 text-sm" id="summary"></dl>
           <p class="mt-4 text-xs text-charbon/60" id="allergens"></p>
           <p class="mt-4 text-sm text-charbon/80 border-t border-or/30 pt-4"><span class="font-semibold">Tarif :</span> <span id="price">communiqué à l'ouverture</span></p>
@@ -185,7 +203,13 @@
 
         <form id="orderForm" class="bg-creme border border-or/30 p-6 lg:p-8" novalidate>
           <h2 class="font-serif text-2xl text-oliveDeep">Envoyer ma demande</h2>
-          <p class="text-xs text-charbon/60 mt-1">Demande sans engagement ni paiement : nous vous recontactons à l'ouverture.</p>
+          <p class="text-xs text-charbon/60 mt-1">Demande sans engagement ni paiement : nous vous recontactons pour confirmer le tarif et la date.</p>
+          <button type="button" id="waSend" class="mt-5 w-full flex items-center justify-center gap-3 bg-[#1F7A4D] text-white px-6 py-4 text-xs uppercase tracking-luxe hover:bg-[#17633e] transition">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.3-.2-.5-.3z"/></svg>
+            Envoyer par WhatsApp
+          </button>
+          <p id="waMsg" class="mt-2 text-sm" role="status" aria-live="polite"></p>
+          <div class="flex items-center gap-3 my-6 text-xs text-charbon/50"><span class="flex-1 h-px bg-charbon/15"></span>ou par e-mail<span class="flex-1 h-px bg-charbon/15"></span></div>
           <div class="mt-5 grid sm:grid-cols-2 gap-4">
             <label class="block text-sm">Nom et prénom<span class="text-terracotta"> *</span><input name="nom" required autocomplete="name" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
             <label class="block text-sm">E-mail<span class="text-terracotta"> *</span><input name="email" type="email" required autocomplete="email" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
@@ -195,18 +219,59 @@
             <label class="block text-sm">Nombre de coffrets<input name="quantite" type="number" min="1" max="500" value="1" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
           </div>
           <label class="flex items-start gap-3 mt-5 text-xs text-charbon/70"><input type="checkbox" name="consentement" required class="accent-olive mt-0.5"><span>J'accepte que mes données soient utilisées pour traiter ma demande (loi n°09-08).<span class="text-terracotta"> *</span></span></label>
-          <button type="submit" class="mt-6 w-full bg-oliveDeep text-creme px-6 py-4 text-xs uppercase tracking-luxe hover:bg-olive transition">Envoyer ma demande de précommande</button>
+          <button type="submit" class="mt-6 w-full border border-oliveDeep text-oliveDeep px-6 py-4 text-xs uppercase tracking-luxe hover:bg-oliveDeep hover:text-creme transition">Envoyer par e-mail</button>
           <p id="orderMsg" class="mt-3 text-sm" role="status" aria-live="polite"></p>
         </form>
       </aside>
     </div>
+
+    <section class="mt-24 grid md:grid-cols-3 gap-px bg-or/25" aria-label="Nos engagements">
+      <div class="bg-creme p-8"><p class="font-serif text-2xl text-oliveDeep">Fait main à Al Hoceïma</p><p class="mt-2 text-sm text-charbon/70">Chaque pièce est façonnée dans notre atelier par des artisanes de la région, sans sous-traitance.</p></div>
+      <div class="bg-creme p-8"><p class="font-serif text-2xl text-oliveDeep">Chaque lot analysé</p><p class="mt-2 text-sm text-charbon/70">La teneur en THC de la matière première et des pâtisseries est contrôlée en laboratoire indépendant. <a href="index.html#engagements" class="text-olive underline">Nos engagements</a></p></div>
+      <div class="bg-creme p-8"><p class="font-serif text-2xl text-oliveDeep">Une question ?</p><p class="mt-2 text-sm text-charbon/70">Écrivez-nous sur <a href="https://wa.me/31687267720" target="_blank" rel="noopener" class="text-olive underline">WhatsApp</a> ou à <a href="mailto:mnedjah@gmail.com" class="text-olive underline">mnedjah@gmail.com</a>.</p></div>
+    </section>
+
+    <section class="mt-20 grid lg:grid-cols-2 gap-14" aria-labelledby="faq">
+      <div>
+        <h2 class="font-serif text-4xl text-oliveDeep">Le coffret de pâtisseries marocaines qui vous ressemble</h2>
+        <div class="mt-6 space-y-4 text-charbon/80 leading-relaxed">
+          <p>Cornes de gazelle, ghriba, briouates, makrout et fekkas : la pâtisserie marocaine se partage, s'offre et se transmet. À l'atelier Maison Nakûr, vous choisissez chaque pièce de votre coffret, pour qu'il ressemble à la personne qui le reçoit — ou à vous.</p>
+          <p>Choisissez l'Écrin Méditerranée de 6 pièces pour une attention, le Coffret de la Baie de 12 pièces pour partager, ou le Coffret Émir de 24 pièces pour les grandes tables, les fêtes de Ramadan et de l'Aïd, les mariages ou les cadeaux d'affaires.</p>
+          <p>Toutes nos pâtisseries sont enrichies d'une part mesurée de farine de graines de chanvre du Rif, au goût subtil de noisette. Pour un cadeau, ajoutez un ruban, une carte manuscrite, ou une <a href="ecrin.html" class="text-olive underline">carte à message secret</a> qui s'ouvre sur le téléphone de la personne. Vous préférez laisser choisir ? Offrez un <a href="bon-cadeau.html" class="text-olive underline">bon cadeau</a>.</p>
+        </div>
+      </div>
+      <div>
+        <h2 id="faq" class="font-serif text-4xl text-oliveDeep">Questions fréquentes</h2>
+        <div class="mt-6 divide-y divide-or/30 border-y border-or/30">
+          <details class="py-4 group"><summary class="cursor-pointer font-serif text-xl text-oliveDeep list-none flex justify-between gap-4">Quand et comment serai-je livré ?<span class="text-or group-open:rotate-45 transition">+</span></summary><p class="mt-3 text-sm text-charbon/75">Les zones et délais de livraison vous sont confirmés lors de notre prise de contact, avant toute commande définitive.</p></details>
+          <details class="py-4 group"><summary class="cursor-pointer font-serif text-xl text-oliveDeep list-none flex justify-between gap-4">La graine de chanvre a-t-elle un effet ?<span class="text-or group-open:rotate-45 transition">+</span></summary><p class="mt-3 text-sm text-charbon/75">Non. La graine de chanvre ne procure aucun effet psychotrope ; la teneur en THC de chaque lot est contrôlée en laboratoire. <a href="index.html#chanvre" class="text-olive underline">En savoir plus</a></p></details>
+          <details class="py-4 group"><summary class="cursor-pointer font-serif text-xl text-oliveDeep list-none flex justify-between gap-4">Ma demande m'engage-t-elle ?<span class="text-or group-open:rotate-45 transition">+</span></summary><p class="mt-3 text-sm text-charbon/75">Non. Aucun paiement n'est demandé : nous vous recontactons pour confirmer la composition, le tarif et la date. Vous pouvez la modifier ou l'annuler librement.</p></details>
+          <details class="py-4 group"><summary class="cursor-pointer font-serif text-xl text-oliveDeep list-none flex justify-between gap-4">Vous êtes un hôtel ou une entreprise ?<span class="text-or group-open:rotate-45 transition">+</span></summary><p class="mt-3 text-sm text-charbon/75">Pour des quantités importantes ou des coffrets personnalisés, rendez-vous dans l'<a href="index.html#pro" class="text-olive underline">espace pro</a> ou <a href="devenir-distributeur.html" class="text-olive underline">devenez distributeur</a>.</p></details>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="bg-charbon text-creme/60 text-xs">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-8 flex flex-col sm:flex-row gap-2 justify-between">
-      <p>© <span id="year"></span> Maison Nakûr · Province d'Al Hoceïma, Maroc</p>
-      <a href="mentions-legales.html" class="hover:text-creme">Mentions légales</a>
+  <!-- Barre fixe mobile : progression, prix et envoi toujours visibles -->
+  <div id="mobileBar" class="lg:hidden fixed bottom-0 inset-x-0 z-50 bg-creme/95 backdrop-blur border-t border-or/40 shadow-[0_-8px_24px_rgba(0,0,0,.08)]">
+    <div class="h-1 bg-charbon/10"><div id="mbBar" class="h-full bg-olive transition-all duration-300" style="width:0%"></div></div>
+    <div class="px-4 py-3 flex items-center gap-3">
+      <button type="button" id="mbPreview" class="flex items-center gap-2 text-left min-w-0" aria-label="Voir l'aperçu de mon écrin">
+        <span id="mbThumbs" class="flex -space-x-2 shrink-0"></span>
+        <span class="min-w-0"><span id="mbCount" class="block text-sm font-medium text-oliveDeep"></span><span id="mbPrice" class="block text-[11px] text-charbon/60 truncate"></span></span>
+      </button>
+      <button type="button" id="mbSend" class="ml-auto shrink-0 bg-oliveDeep text-creme px-4 py-3 text-[11px] uppercase tracking-luxe"></button>
     </div>
+  </div>
+
+  <footer class="bg-charbon text-creme/70 text-sm pb-24 lg:pb-0">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-12 grid sm:grid-cols-2 md:grid-cols-4 gap-8">
+      <div><p class="font-serif text-2xl text-creme">Maison Nakûr</p><p class="mt-2 text-xs">Haute pâtisserie marocaine · Province d'Al Hoceïma, Maroc</p></div>
+      <nav aria-label="La Maison"><p class="text-xs uppercase tracking-luxe text-or mb-3">La Maison</p><ul class="space-y-2"><li><a href="index.html#maison" class="hover:text-creme">Notre savoir-faire</a></li><li><a href="index.html#creations" class="hover:text-creme">Nos créations</a></li><li><a href="index.html#engagements" class="hover:text-creme">Engagements &amp; qualité</a></li></ul></nav>
+      <nav aria-label="Offrir"><p class="text-xs uppercase tracking-luxe text-or mb-3">Offrir</p><ul class="space-y-2"><li><a href="composer.html" class="hover:text-creme">Composer un coffret</a></li><li><a href="ecrin.html" class="hover:text-creme">L'Écrin qui raconte</a></li><li><a href="bon-cadeau.html" class="hover:text-creme">Bon cadeau</a></li><li><a href="bons-de-reduction.html" class="hover:text-creme">Bons de réduction</a></li></ul></nav>
+      <nav aria-label="Professionnels"><p class="text-xs uppercase tracking-luxe text-or mb-3">Professionnels</p><ul class="space-y-2"><li><a href="index.html#pro" class="hover:text-creme">Espace pro</a></li><li><a href="devenir-distributeur.html" class="hover:text-creme">Devenir distributeur</a></li><li><a href="devenir-franchise.html" class="hover:text-creme">Devenir franchisé</a></li><li><a href="https://wa.me/31687267720" target="_blank" rel="noopener" class="hover:text-creme">WhatsApp</a></li></ul></nav>
+    </div>
+    <div class="border-t border-creme/10"><div class="max-w-7xl mx-auto px-5 lg:px-8 py-5 text-xs text-creme/50 flex flex-col sm:flex-row gap-2 justify-between"><p>© <span id="year"></span> Maison Nakûr</p><a href="mentions-legales.html" class="hover:text-creme">Mentions légales</a></div></div>
   </footer>
 
   <script>
@@ -229,8 +294,8 @@
     ];
 
     // Photo réaliste de chaque pièce (images/pieces/<id>.jpg)
-    const shape = (p, size = 40) =>
-      `<img src="images/pieces/${p.id}.jpg" alt="" width="${size}" height="${size}" loading="lazy" class="w-full h-full object-cover">`;
+    const shape = (p, size = 40, alt = '') =>
+      `<img src="images/pieces/${p.id}.jpg" alt="${alt}" width="${size}" height="${size}" loading="lazy" class="w-full h-full object-cover">`;
 
     // ===== État, gardé dans le navigateur =====
     const KEY = 'nakur-coffret-v2';
@@ -251,7 +316,7 @@
 
     document.getElementById('pieces').innerHTML = PIECES.map(p => `
       <div class="border border-charbon/15 p-4 flex gap-4 items-center bg-creme">
-        <div class="shrink-0 w-16 h-16 bg-sable overflow-hidden">${shape(p, 64)}</div>
+        <div class="shrink-0 w-16 h-16 bg-sable overflow-hidden">${shape(p, 64, p.nom + ' — ' + p.type.toLowerCase() + ' Maison Nakûr')}</div>
         <div class="flex-1 min-w-0">
           <p class="text-[10px] uppercase tracking-luxe text-or">${p.type}</p>
           <p class="font-serif text-xl text-oliveDeep leading-tight">${p.nom}</p>
@@ -300,6 +365,12 @@
       document.getElementById('boxName').textContent = t.nom;
       document.getElementById('counter').textContent = `${n} / ${t.pieces} pièces`;
       document.getElementById('bar').style.width = (n / t.pieces * 100) + '%';
+      const reste = t.pieces - n;
+      document.getElementById('remain').textContent = reste > 0 ? `Encore ${reste} pièce${reste > 1 ? 's' : ''} pour compléter votre écrin.` : 'Votre écrin est complet : il ne reste qu\'à envoyer votre demande.';
+      document.getElementById('mbBar').style.width = (n / t.pieces * 100) + '%';
+      document.getElementById('mbCount').textContent = `${t.nom} · ${n} / ${t.pieces}`;
+      document.getElementById('mbThumbs').innerHTML = state.ordre.slice(-4).map(id => `<span class="w-8 h-8 rounded-full overflow-hidden border-2 border-creme bg-sable inline-block">${shape(PIECES.find(p => p.id === id), 32)}</span>`).join('') || '<span class="w-8 h-8 rounded-full border-2 border-dashed border-or/60 inline-block"></span>';
+      document.getElementById('mbSend').textContent = reste > 0 ? 'Compléter' : 'Envoyer';
 
       slotsEl.style.gridTemplateColumns = `repeat(${t.cols}, minmax(0,1fr))`;
       slotsEl.style.gridTemplateRows = `repeat(${t.pieces / t.cols}, minmax(0,1fr))`;
@@ -320,8 +391,10 @@
       document.getElementById('allergens').textContent = allerg.size ? 'Allergènes présents : ' + [...allerg].join(', ') + '.' : '';
 
       const pc = PRIX.coffret[t.id];
-      document.getElementById('price').textContent = pc == null ? 'communiqué à l\'ouverture'
+      const prixTxt = pc == null ? 'communiqué à l\'ouverture'
         : fmt(pc + (state.sellou && PRIX.sellou ? PRIX.sellou : 0) + (cadeau && PRIX.emballageCadeau ? PRIX.emballageCadeau : 0)) + ' par coffret';
+      document.getElementById('price').textContent = prixTxt;
+      document.getElementById('mbPrice').textContent = 'Tarif : ' + prixTxt;
       save();
     }
 
@@ -375,6 +448,40 @@
       location.href = 'mailto:' + window.CONTACT_EMAIL + '?subject=' + encodeURIComponent('Précommande coffret – ' + d.get('nom')) + '&body=' + encodeURIComponent(corps);
       msg.className = 'mt-3 text-sm text-olive'; msg.textContent = 'Votre messagerie s\'ouvre pour envoyer la demande.';
     });
+
+    // ===== Envoi par WhatsApp =====
+    const WHATSAPP = '31687267720';
+    function composition() {
+      const t = taille(), d = new FormData(document.getElementById('orderForm'));
+      return [
+        'Bonjour Maison Nakûr, je souhaite précommander :',
+        `Coffret : ${t.nom} (${t.pieces} pièces) × ${d.get('quantite') || 1}`,
+        ...PIECES.filter(p => count(p.id)).map(p => `- ${p.nom} × ${count(p.id)}`),
+        state.sellou ? '- Pot de Sellou de la Baie × 1' : '',
+        `Usage : ${state.usage === 'cadeau' ? 'cadeau, ruban ' + state.ruban : 'pour moi'}`,
+        state.usage === 'cadeau' && state.message ? `Message de la carte : « ${state.message} »` : '',
+        d.get('nom') ? `Nom : ${d.get('nom')}` : '', d.get('ville') ? `Ville : ${d.get('ville')}` : '',
+        d.get('date') ? `Date souhaitée : ${d.get('date')}` : ''
+      ].filter(Boolean).join('\n');
+    }
+    document.getElementById('waSend').addEventListener('click', () => {
+      const t = taille(), msg = document.getElementById('waMsg');
+      if (state.ordre.length < t.pieces) {
+        msg.className = 'mt-2 text-sm text-terracotta';
+        msg.textContent = `Votre écrin n'est pas encore complet (${state.ordre.length} / ${t.pieces} pièces).`;
+        document.getElementById('t3').scrollIntoView({ behavior: 'smooth' }); return;
+      }
+      msg.textContent = '';
+      window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(composition()), '_blank', 'noopener');
+    });
+    document.getElementById('mbSend').addEventListener('click', () => {
+      document.getElementById(state.ordre.length < taille().pieces ? 't3' : 'orderForm').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('mbPreview').addEventListener('click', () => document.getElementById('ecrinScene').scrollIntoView({ behavior: 'smooth', block: 'center' }));
+    if ('IntersectionObserver' in window) {
+      const bar = document.getElementById('mobileBar'); bar.style.transition = 'transform .3s';
+      new IntersectionObserver(([en]) => { bar.style.transform = en.isIntersecting ? 'translateY(110%)' : ''; }, { threshold: .2 }).observe(document.getElementById('orderForm'));
+    }
 
     document.getElementById('year').textContent = new Date().getFullYear();
     render();
