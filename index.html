@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maison Nakûr — Haute pâtisserie du Rif à la farine de graines de chanvre</title>
-  <meta property="og:image" content="images/coffret-emir.jpg">
+  <meta property="og:image" content="images/artisanes.jpg">
   <meta name="description" content="Maison Nakûr, haute pâtisserie marocaine artisanale d'Al Hoceïma : cornes de gazelle, ghriba et sellou à la farine de graines de chanvre du Rif. Ouverture prochaine.">
   <!-- À retirer à l'ouverture officielle, une fois les autorisations obtenues -->
   <meta name="robots" content="noindex, nofollow">
@@ -85,29 +85,32 @@
   </header>
 
   <main>
-    <!-- 2. HÉROS -->
-    <section class="relative overflow-hidden">
-      <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center py-16 lg:py-28">
-        <div class="lg:col-span-6">
+    <!-- 2. HÉROS : vidéo de fond des artisanes (images d'illustration générées) -->
+    <section class="relative overflow-hidden min-h-[88vh] flex items-center bg-oliveDeep">
+      <div id="heroArt" class="absolute inset-0" aria-hidden="true">
+        <video id="heroVideo" class="absolute inset-0 w-full h-full object-cover scale-110" autoplay muted loop playsinline preload="auto" poster="images/artisanes.jpg">
+          <source src="videos/artisanes.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-r from-charbon/85 via-charbon/55 to-charbon/10"></div>
+      <div class="relative w-full max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+        <div class="max-w-2xl">
           <p class="text-xs uppercase tracking-luxe text-or mb-6" data-hero>Haute pâtisserie marocaine · Al Hoceïma</p>
-          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-oliveDeep" data-hero>
-            La tradition pâtissière marocaine rencontre <em class="text-terracotta not-italic font-medium">la graine du Rif</em>.
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-creme" data-hero>
+            La tradition pâtissière marocaine rencontre <em class="text-or not-italic font-medium">la graine du Rif</em>.
           </h1>
-          <p class="mt-8 text-lg text-charbon/80 max-w-xl leading-relaxed" data-hero>
-            Cornes de gazelle, ghriba et sellou façonnés à la main à Al Hoceïma, enrichis d'une farine de graines de chanvre au goût subtil de noisette. Une gourmandise d'exception, tracée de la coopérative jusqu'au coffret.
+          <p class="mt-8 text-lg text-creme/85 max-w-xl leading-relaxed" data-hero>
+            Cornes de gazelle, ghriba et sellou façonnés à la main par les artisanes d'Al Hoceïma, enrichis d'une farine de graines de chanvre au goût subtil de noisette. Une gourmandise d'exception, tracée de la coopérative jusqu'au coffret.
           </p>
           <div class="mt-10 flex flex-wrap gap-4" data-hero>
-            <a href="#creations" class="bg-oliveDeep text-creme px-7 py-4 text-xs uppercase tracking-luxe hover:bg-olive transition">Découvrir la collection</a>
-            <a href="#pro" class="border border-charbon/30 px-7 py-4 text-xs uppercase tracking-luxe hover:border-olive hover:text-olive transition">Espace professionnels</a>
+            <a href="#creations" class="bg-or text-charbon px-7 py-4 text-xs uppercase tracking-luxe hover:bg-creme transition">Découvrir la collection</a>
+            <a href="composer.html" class="border border-creme/50 text-creme px-7 py-4 text-xs uppercase tracking-luxe hover:border-or hover:text-or transition">Composer un coffret</a>
           </div>
         </div>
-        <!-- Visuel d'illustration généré (Canva) : à remplacer par la photo réelle des produits -->
-        <div class="lg:col-span-6">
-          <figure id="heroArt" class="relative aspect-[4/5] overflow-hidden bg-sable">
-            <img src="images/hero-hilal.jpg" width="1200" height="1494" alt="Cornes de gazelle Hilal saupoudrées de graines de chanvre décortiquées sur un plat en céramique" class="absolute inset-0 w-full h-full object-cover scale-110" fetchpriority="high">
-            <figcaption class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-charbon/50 to-transparent text-[11px] uppercase tracking-luxe text-creme text-center">Hilal — corne de gazelle aux amandes &amp; chanvre torréfié · visuel d'illustration</figcaption>
-          </figure>
-        </div>
+      </div>
+      <div class="absolute bottom-5 right-5 lg:right-8 flex items-center gap-4 text-xs text-creme/70">
+        <span>Images d'illustration</span>
+        <button id="heroToggle" type="button" class="border border-creme/40 px-3 py-1.5 uppercase tracking-luxe hover:border-or hover:text-or transition" aria-pressed="false">Pause</button>
       </div>
     </section>
 
@@ -435,6 +438,12 @@
       mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false');
     }));
 
+    const heroV = document.getElementById('heroVideo'), heroB = document.getElementById('heroToggle');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { heroV.removeAttribute('autoplay'); heroV.pause(); heroB.textContent = 'Lecture'; heroB.setAttribute('aria-pressed', 'true'); }
+    heroB.addEventListener('click', () => {
+      if (heroV.paused) { heroV.play(); heroB.textContent = 'Pause'; heroB.setAttribute('aria-pressed', 'false'); }
+      else { heroV.pause(); heroB.textContent = 'Lecture'; heroB.setAttribute('aria-pressed', 'true'); }
+    });
     const rifV = document.getElementById('rifVideo'), rifB = document.getElementById('rifToggle');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { rifV.removeAttribute('autoplay'); rifV.pause(); rifB.textContent = 'Lire la vidéo'; rifB.setAttribute('aria-pressed', 'true'); }
     rifB.addEventListener('click', () => {
@@ -481,7 +490,7 @@
 
       animate('#heroArt', { opacity: [0, 1], scale: [0.97, 1] }, { duration: 1.2, ease });
 
-      scroll(animate('#heroArt img', { y: [0, 50] }, { ease: 'linear' }), { target: document.getElementById('heroArt'), offset: ['start start', 'end start'] });
+      scroll(animate('#heroVideo', { y: [0, 60] }, { ease: 'linear' }), { target: document.getElementById('heroArt').parentElement, offset: ['start start', 'end start'] });
 
       document.querySelectorAll('[data-reveal]').forEach(el => {
         el.style.opacity = 0;
