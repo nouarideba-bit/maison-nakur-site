@@ -406,12 +406,13 @@
           <p class="text-xs uppercase tracking-luxe text-or mb-4">Signature de la Maison</p>
           <h2 id="vitrineTitre" class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Votre écrin, composé pièce par pièce.</h2>
           <p class="mt-6 text-charbon/75 leading-relaxed">Laque vert olive, filets d'or, alvéoles plissées et ruban satiné : choisissez chaque pâtisserie et voyez votre coffret se garnir sous vos yeux, avant de l'offrir ou de vous l'offrir.</p>
-          <ul class="mt-8 grid grid-cols-3 gap-3 text-center">
-            <li><a href="composer.html?taille=ecrin" class="block border border-or/40 py-4 hover:border-olive hover:bg-olive/10 transition" aria-label="Composer un coffret de 6 pièces"><span class="block font-serif text-3xl text-oliveDeep">6</span><span class="text-[11px] uppercase tracking-luxe text-charbon/60">pièces</span></a></li>
-            <li><a href="composer.html?taille=baie" class="block border border-olive py-4 bg-olive/5 hover:border-olive hover:bg-olive/10 transition" aria-label="Composer un coffret de 12 pièces"><span class="block font-serif text-3xl text-oliveDeep">12</span><span class="text-[11px] uppercase tracking-luxe text-charbon/60">pièces</span></a></li>
-            <li><a href="composer.html?taille=emir" class="block border border-or/40 py-4 hover:border-olive hover:bg-olive/10 transition" aria-label="Composer un coffret de 24 pièces"><span class="block font-serif text-3xl text-oliveDeep">24</span><span class="text-[11px] uppercase tracking-luxe text-charbon/60">pièces</span></a></li>
+          <ul class="mt-8 grid grid-cols-3 gap-3 text-center" aria-label="Taille du coffret">
+            <li><a href="composer.html?taille=ecrin" data-taille="ecrin" data-pieces="6" aria-pressed="false" class="vitrine-taille block border border-or/40 py-4 hover:border-olive hover:bg-olive/10 transition" aria-label="Voir le coffret de 6 pièces"><span class="block font-serif text-3xl text-oliveDeep">6</span><span class="text-[11px] uppercase tracking-luxe text-charbon/60">pièces</span><span class="block mt-1 text-xs text-or">18 €</span></a></li>
+            <li><a href="composer.html?taille=baie" data-taille="baie" data-pieces="12" aria-pressed="true" class="vitrine-taille block border border-olive bg-olive/5 py-4 hover:border-olive hover:bg-olive/10 transition" aria-label="Voir le coffret de 12 pièces"><span class="block font-serif text-3xl text-oliveDeep">12</span><span class="text-[11px] uppercase tracking-luxe text-charbon/60">pièces</span><span class="block mt-1 text-xs text-or">36 €</span></a></li>
+            <li><a href="composer.html?taille=emir" data-taille="emir" data-pieces="24" aria-pressed="false" class="vitrine-taille block border border-or/40 py-4 hover:border-olive hover:bg-olive/10 transition" aria-label="Voir le coffret de 24 pièces"><span class="block font-serif text-3xl text-oliveDeep">24</span><span class="text-[11px] uppercase tracking-luxe text-charbon/60">pièces</span><span class="block mt-1 text-xs text-or">72 €</span></a></li>
           </ul>
-          <a href="composer.html" class="mt-10 inline-block bg-olive text-creme px-8 py-4 text-xs uppercase tracking-luxe hover:bg-oliveDeep transition">Composer le vôtre</a>
+          <p class="mt-3 text-xs text-charbon/60">3 € la pièce.</p>
+          <a href="composer.html?taille=baie" id="vitrineComposer" class="mt-10 inline-block bg-olive text-creme px-8 py-4 text-xs uppercase tracking-luxe hover:bg-oliveDeep transition">Composer le vôtre</a>
         </div>
         <div class="lg:col-span-7">
           <div class="ecrin-scene" id="vitrineScene" aria-label="Écrin Maison Nakûr garni de 12 pâtisseries" role="img">
@@ -436,7 +437,7 @@
                 <rect x="52" y="24" width="16" height="14" rx="4" fill="url(#noeudRefletV)"/>
                 <defs><linearGradient id="noeudRefletV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
               </svg>
-              <div class="ecrin-plateau"><div class="grid gap-1.5" style="aspect-ratio:4/3;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))"><div class="slot"><img src="images/pieces/hilal.jpg" alt="Hilal, corne de gazelle — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.00s"></div><div class="slot"><img src="images/pieces/ghriba.jpg" alt="Ghriba des Cimes — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.15s"></div><div class="slot"><img src="images/pieces/briouate.jpg" alt="Briouate Badis — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.30s"></div><div class="slot"><img src="images/pieces/makrout.jpg" alt="Makrout du Rif — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.45s"></div><div class="slot"><img src="images/pieces/fekkas.jpg" alt="Fekkas Nakûr — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.60s"></div><div class="slot"><img src="images/pieces/hilal.jpg" alt="Hilal, corne de gazelle — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.75s"></div><div class="slot"><img src="images/pieces/ghriba.jpg" alt="Ghriba des Cimes — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.90s"></div><div class="slot"><img src="images/pieces/makrout.jpg" alt="Makrout du Rif — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.05s"></div><div class="slot"><img src="images/pieces/briouate.jpg" alt="Briouate Badis — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.20s"></div><div class="slot"><img src="images/pieces/fekkas.jpg" alt="Fekkas Nakûr — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.35s"></div><div class="slot"><img src="images/pieces/ghriba.jpg" alt="Ghriba des Cimes — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.50s"></div><div class="slot"><img src="images/pieces/hilal.jpg" alt="Hilal, corne de gazelle — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.65s"></div></div></div>
+              <div class="ecrin-plateau"><div id="vitrineSlots" class="grid gap-1.5" style="aspect-ratio:4/3;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))"><div class="slot"><img src="images/pieces/hilal.jpg" alt="Hilal, corne de gazelle — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.00s"></div><div class="slot"><img src="images/pieces/ghriba.jpg" alt="Ghriba des Cimes — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.15s"></div><div class="slot"><img src="images/pieces/briouate.jpg" alt="Briouate Badis — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.30s"></div><div class="slot"><img src="images/pieces/makrout.jpg" alt="Makrout du Rif — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.45s"></div><div class="slot"><img src="images/pieces/fekkas.jpg" alt="Fekkas Nakûr — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.60s"></div><div class="slot"><img src="images/pieces/hilal.jpg" alt="Hilal, corne de gazelle — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.75s"></div><div class="slot"><img src="images/pieces/ghriba.jpg" alt="Ghriba des Cimes — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:0.90s"></div><div class="slot"><img src="images/pieces/makrout.jpg" alt="Makrout du Rif — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.05s"></div><div class="slot"><img src="images/pieces/briouate.jpg" alt="Briouate Badis — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.20s"></div><div class="slot"><img src="images/pieces/fekkas.jpg" alt="Fekkas Nakûr — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.35s"></div><div class="slot"><img src="images/pieces/ghriba.jpg" alt="Ghriba des Cimes — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.50s"></div><div class="slot"><img src="images/pieces/hilal.jpg" alt="Hilal, corne de gazelle — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:1.65s"></div></div></div>
             </div>
           </div>
         </div>
@@ -638,6 +639,30 @@
       if (!window.CONTACT_EMAIL) { msg.textContent = 'L\'inscription sera ouverte prochainement.'; return; }
       window.envoyer('Inscription à la Lettre de la Maison', input.value, msg, 'Merci ! Vous êtes inscrit(e) à la Lettre de la Maison.', input.value);
     });
+    // Vitrine : 6, 12 ou 24 pièces dans le même écrin garni (3 € la pièce)
+    (() => {
+      const grille = document.getElementById('vitrineSlots'), scene = document.getElementById('vitrineScene'), cta = document.getElementById('vitrineComposer');
+      if (!grille) return;
+      const PIECES = [['hilal','Hilal, corne de gazelle'],['ghriba','Ghriba des Cimes'],['briouate','Briouate Badis'],['makrout','Makrout du Rif'],['fekkas','Fekkas Nakûr']];
+      const COLS = { 6: 3, 12: 4, 24: 6 };
+      const boutons = document.querySelectorAll('.vitrine-taille');
+      const garnir = n => {
+        const cols = COLS[n], rows = n / cols;
+        grille.style.gridTemplateColumns = 'repeat(' + cols + ',minmax(0,1fr))';
+        grille.style.gridTemplateRows = 'repeat(' + rows + ',minmax(0,1fr))';
+        grille.innerHTML = Array.from({ length: n }, (_, i) => {
+          const [img, nom] = PIECES[(i + Math.floor(i / cols)) % PIECES.length];
+          return '<div class="slot"><img src="images/pieces/' + img + '.jpg" alt="' + nom + ' — Maison Nakûr" width="64" height="64" loading="lazy" style="animation-delay:' + (i * 0.06).toFixed(2) + 's"></div>';
+        }).join('');
+        scene.setAttribute('aria-label', 'Écrin Maison Nakûr garni de ' + n + ' pâtisseries, ' + (n * 3) + ' €');
+      };
+      boutons.forEach(b => b.addEventListener('click', e => {
+        e.preventDefault();
+        boutons.forEach(x => { const on = x === b; x.setAttribute('aria-pressed', String(on)); x.classList.toggle('border-olive', on); x.classList.toggle('bg-olive/5', on); x.classList.toggle('border-or/40', !on); });
+        garnir(+b.dataset.pieces);
+        cta.href = 'composer.html?taille=' + b.dataset.taille;
+      }));
+    })();
   </script>
 
   <!-- Animations Motion (bibliothèque vanilla de Framer Motion). Si elle ne charge pas, le contenu reste visible. -->
