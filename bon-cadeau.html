@@ -48,7 +48,7 @@
       <div id="card" class="mt-10 relative aspect-[1.6] max-w-lg p-7 sm:p-9 text-creme overflow-hidden shadow-xl" style="background:#4A5A3A">
         <svg class="absolute -right-10 -bottom-10 w-64 h-64 opacity-20" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L25 10 L34 7 L31 16 L39 20 L31 24 L34 33 L25 30 L20 38 L15 30 L6 33 L9 24 L1 20 L9 16 L6 7 L15 10 Z" fill="none" stroke="#B8945A" stroke-width=".6"/></svg>
         <p class="text-[10px] uppercase tracking-luxe text-or">Maison Nakûr · Bon cadeau</p>
-        <p id="cardAmount" class="font-serif text-6xl sm:text-7xl mt-4">500 <span class="text-3xl">MAD</span></p>
+        <p id="cardAmount" class="font-serif text-6xl sm:text-7xl mt-4">50 <span class="text-3xl">€</span></p>
         <p id="cardTo" class="mt-4 font-serif text-xl italic">Pour …</p>
         <p id="cardMsg" class="mt-1 text-sm text-creme/80"></p>
         <p class="absolute bottom-6 left-7 sm:left-9 text-[10px] uppercase tracking-luxe text-creme/60">Code personnel remis à l'ouverture</p>
@@ -71,15 +71,15 @@
       <fieldset class="mt-6">
         <legend class="text-sm mb-3">Montant</legend>
         <div class="grid grid-cols-4 gap-3">
-          <button type="button" class="opt amt border border-charbon/15 bg-creme py-3 font-serif text-2xl" data-v="250" aria-pressed="false">250</button>
-          <button type="button" class="opt amt border border-charbon/15 bg-creme py-3 font-serif text-2xl" data-v="500" aria-pressed="true">500</button>
-          <button type="button" class="opt amt border border-charbon/15 bg-creme py-3 font-serif text-2xl" data-v="1000" aria-pressed="false">1000</button>
+          <button type="button" class="opt amt border border-charbon/15 bg-creme py-3 font-serif text-2xl" data-v="25" aria-pressed="false">25</button>
+          <button type="button" class="opt amt border border-charbon/15 bg-creme py-3 font-serif text-2xl" data-v="50" aria-pressed="true">50</button>
+          <button type="button" class="opt amt border border-charbon/15 bg-creme py-3 font-serif text-2xl" data-v="100" aria-pressed="false">100</button>
           <button type="button" class="opt amt border border-charbon/15 bg-creme py-3 text-sm" data-v="libre" aria-pressed="false">Autre</button>
         </div>
-        <label id="freeWrap" class="hidden mt-3 text-sm">Montant libre (MAD)
-          <input id="freeAmount" type="number" min="100" max="20000" step="50" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+        <label id="freeWrap" class="hidden mt-3 text-sm">Montant libre (€)
+          <input id="freeAmount" type="number" min="10" max="2000" step="5" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
         </label>
-        <p class="mt-2 text-xs text-charbon/55">Montants indicatifs, en dirhams, confirmés à l'ouverture.</p>
+        <p class="mt-2 text-xs text-charbon/55">Montants indicatifs, en euros, confirmés à l'ouverture.</p>
       </fieldset>
 
       <fieldset class="mt-6">
@@ -116,13 +116,13 @@
 
   <script>
     window.CONTACT_EMAIL = 'mnedjah@gmail.com';   // adresse qui reçoit les inscriptions
-    let amount = '500';
+    let amount = '50';
     const $ = id => document.getElementById(id);
     const card = $('card');
 
     function update() {
       const v = amount === 'libre' ? ($('freeAmount').value || '…') : amount;
-      $('cardAmount').innerHTML = `${v} <span class="text-3xl">MAD</span>`;
+      $('cardAmount').innerHTML = `${v} <span class="text-3xl">€</span>`;
       const to = $('toInput').value.trim();
       $('cardTo').textContent = to ? 'Pour ' + to : 'Pour …';
       $('cardMsg').textContent = $('msgInput').value;
@@ -145,11 +145,11 @@
       e.preventDefault();
       const f = e.target, msg = $('giftMsg');
       const err = t => { msg.className = 'mt-3 text-sm text-terracotta'; msg.textContent = t; };
-      if (amount === 'libre' && !(+$('freeAmount').value >= 100)) return err('Indiquez un montant d\'au moins 100 MAD.');
+      if (amount === 'libre' && !(+$('freeAmount').value >= 10)) return err('Indiquez un montant d\'au moins 10 €.');
       if (!f.checkValidity()) { f.reportValidity(); return err('Merci de compléter les champs obligatoires (*).'); }
       if (!window.CONTACT_EMAIL) return err('Les inscriptions ouvrent très prochainement. Merci de votre intérêt.');
       const d = new FormData(f), v = amount === 'libre' ? $('freeAmount').value : amount;
-      const body = [`Bon cadeau souhaité : ${v} MAD`, `Bénéficiaire : ${d.get('beneficiaire')}`, `Message : ${d.get('message') || ''}`,
+      const body = [`Bon cadeau souhaité : ${v} €`, `Bénéficiaire : ${d.get('beneficiaire')}`, `Message : ${d.get('message') || ''}`,
         `Date d'envoi souhaitée : ${d.get('date') || 'non précisée'}`, '', `Offert par : ${d.get('offrant')}`, `E-mail : ${d.get('email')}`].join('\n');
       location.href = 'mailto:' + window.CONTACT_EMAIL + '?subject=' + encodeURIComponent('Liste d\'attente bon cadeau – ' + d.get('offrant')) + '&body=' + encodeURIComponent(body);
       msg.className = 'mt-3 text-sm text-olive'; msg.textContent = 'Votre messagerie s\'ouvre pour confirmer l\'inscription.';

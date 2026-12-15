@@ -280,7 +280,7 @@
   <script>
     // ===== Réglages à compléter =====
     window.CONTACT_EMAIL = 'mnedjah@gmail.com';            // adresse qui reçoit les demandes
-    // Prix en dirhams (MAD) : laisser null tant que les tarifs ne sont pas fixés.
+    // Prix en euros (€) : laisser null tant que les tarifs ne sont pas fixés.
     const PRIX = { coffret: { ecrin: null, baie: null, emir: null }, sellou: null, emballageCadeau: null };
 
     const TAILLES = [
@@ -310,7 +310,7 @@
 
     const taille = () => TAILLES.find(t => t.id === state.taille);
     const count = id => state.ordre.filter(x => x === id).length;
-    const fmt = n => n.toLocaleString('fr-MA') + ' MAD';
+    const fmt = n => n.toLocaleString('fr-FR') + ' €';
 
     document.getElementById('sizes').innerHTML = TAILLES.map(t => `
       <button type="button" class="opt size text-left border border-charbon/15 p-5 transition" data-size="${t.id}" aria-pressed="false">
