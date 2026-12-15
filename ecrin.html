@@ -5,24 +5,88 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <title>L'Écrin qui raconte — Maison Nakûr</title>
+  <title>L'Écrin qui raconte — un message secret dans votre coffret | Maison Nakûr</title>
   <meta name="description" content="Un message secret et l'histoire de votre coffret : l'artisane qui l'a façonné, la coopérative d'origine, l'analyse de votre lot.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/site.css">
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script>
-    tailwind.config = { theme: { extend: {
-      colors: { creme:'#FAF6EE', sable:'#F1EADB', sauge:'#A7B59A', olive:'#4A5A3A', oliveDeep:'#344128', or:'#B8945A', terracotta:'#C98B6B', charbon:'#2B2A27' },
-      fontFamily: { serif:['"Cormorant Garamond"','Georgia','serif'], sans:['"Plus Jakarta Sans"','system-ui','sans-serif'] },
-      letterSpacing: { luxe:'0.22em' } } } }
-  </script>
   <style>
     body { -webkit-font-smoothing: antialiased; }
     .flap { transform-origin: top center; }
   </style>
   <link rel="stylesheet" href="assets/finitions.css">
+  <link rel="canonical" href="https://nouarideba-bit.github.io/maison-nakur-site/ecrin.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maison Nakûr">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="L'Écrin qui raconte — un message secret dans votre coffret | Maison Nakûr">
+  <meta property="og:description" content="Un message secret et l'histoire de votre coffret : l'artisane qui l'a façonné, la coopérative d'origine, l'analyse de votre lot.">
+  <meta property="og:url" content="https://nouarideba-bit.github.io/maison-nakur-site/ecrin.html">
+  <meta property="og:image" content="https://nouarideba-bit.github.io/maison-nakur-site/images/coffret-emir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="L'Écrin qui raconte — un message secret dans votre coffret | Maison Nakûr">
+  <meta name="twitter:description" content="Un message secret et l'histoire de votre coffret : l'artisane qui l'a façonné, la coopérative d'origine, l'analyse de votre lot.">
+  <meta name="twitter:image" content="https://nouarideba-bit.github.io/maison-nakur-site/images/coffret-emir.jpg">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://nouarideba-bit.github.io/maison-nakur-site/#org",
+   "name": "Maison Nakûr",
+   "url": "https://nouarideba-bit.github.io/maison-nakur-site/",
+   "logo": "https://nouarideba-bit.github.io/maison-nakur-site/favicon.svg",
+   "email": "mnedjah@gmail.com",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+31687267720",
+    "email": "mnedjah@gmail.com",
+    "availableLanguage": [
+     "fr",
+     "ar"
+    ]
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://nouarideba-bit.github.io/maison-nakur-site/ecrin.html#page",
+   "url": "https://nouarideba-bit.github.io/maison-nakur-site/ecrin.html",
+   "name": "L'Écrin qui raconte — un message secret dans votre coffret | Maison Nakûr",
+   "description": "Un message secret et l'histoire de votre coffret : l'artisane qui l'a façonné, la coopérative d'origine, l'analyse de votre lot.",
+   "inLanguage": "fr",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Maison Nakûr",
+    "url": "https://nouarideba-bit.github.io/maison-nakur-site/"
+   },
+   "publisher": {
+    "@id": "https://nouarideba-bit.github.io/maison-nakur-site/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Accueil",
+     "item": "https://nouarideba-bit.github.io/maison-nakur-site/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "L'Écrin qui raconte",
+     "item": "https://nouarideba-bit.github.io/maison-nakur-site/ecrin.html"
+    }
+   ]
+  }
+ ]
+}
+  </script>
 </head>
 <body class="bg-creme text-charbon font-sans">
 
@@ -73,14 +137,14 @@
   <div id="create">
     <div class="bg-oliveDeep text-creme text-center text-xs sm:text-sm py-2 px-4">Ouverture prochaine — essayez dès maintenant : créez votre carte et scannez-la pour voir ce que verra la personne.</div>
     <header class="border-b border-or/20 bg-creme/90 backdrop-blur sticky top-0 z-40">
-      <div class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between">
-        <a href="index.html" class="flex items-center gap-3" aria-label="Maison Nakûr, accueil">
-          <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" class="text-olive"><path d="M20 2 L25 10 L34 7 L31 16 L39 20 L31 24 L34 33 L25 30 L20 38 L15 30 L6 33 L9 24 L1 20 L9 16 L6 7 L15 10 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 12 C24.5 16 24.5 24 20 28 C15.5 24 15.5 16 20 12 Z" fill="#B8945A"/></svg>
-          <span class="font-serif text-2xl text-oliveDeep">Maison Nakûr</span>
-        </a>
-        <nav class="flex gap-6 text-sm"><a href="composer.html" class="hover:text-olive hidden sm:inline">Composer un coffret</a><a href="index.html" class="hover:text-olive">← Accueil</a></nav>
-      </div>
-    </header>
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Maison Nakûr, accueil">
+        <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true" class="text-olive"><path d="M20 2 L25 10 L34 7 L31 16 L39 20 L31 24 L34 33 L25 30 L20 38 L15 30 L6 33 L9 24 L1 20 L9 16 L6 7 L15 10 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 12 C24.5 16 24.5 24 20 28 C15.5 24 15.5 16 20 12 Z" fill="#B8945A"/></svg>
+        <span class="font-serif text-2xl text-oliveDeep">Maison Nakûr</span>
+      </a>
+      <nav class="flex items-center gap-6 text-sm" aria-label="Navigation principale"><a href="index.html#maison" class="hover:text-olive hidden lg:inline">La Maison</a><a href="index.html#creations" class="hover:text-olive hidden md:inline">Créations</a><a href="index.html#engagements" class="hover:text-olive hidden lg:inline">Engagements</a><a href="ecrin.html" class="hover:text-olive hidden lg:inline">L'Écrin qui raconte</a><a href="bon-cadeau.html" class="hover:text-olive hidden md:inline">Bon cadeau</a><a href="composer.html" class="bg-oliveDeep text-creme px-4 py-2.5 text-xs uppercase tracking-luxe hover:bg-olive transition whitespace-nowrap">Composer<span class="hidden sm:inline"> un coffret</span></a></nav>
+    </div>
+  </header>
 
     <main class="max-w-7xl mx-auto px-5 lg:px-8 py-12 lg:py-20">
       <div class="max-w-3xl">
@@ -129,12 +193,15 @@
       </section>
     </main>
 
-    <footer class="bg-charbon text-creme/60 text-xs">
-      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-8 flex flex-col sm:flex-row gap-2 justify-between">
-        <p>© <span id="year"></span> Maison Nakûr · Province d'Al Hoceïma, Maroc</p>
-        <a href="mentions-legales.html" class="hover:text-creme">Mentions légales</a>
-      </div>
-    </footer>
+    <footer class="bg-charbon text-creme/70 text-sm">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-12 grid sm:grid-cols-2 md:grid-cols-4 gap-8">
+      <div><p class="font-serif text-2xl text-creme">Maison Nakûr</p><p class="mt-2 text-xs">Haute pâtisserie marocaine · Province d'Al Hoceïma, Maroc</p><p class="mt-4 text-xs space-y-1"><a href="mailto:mnedjah@gmail.com" class="block hover:text-creme">mnedjah@gmail.com</a><a href="https://wa.me/31687267720" target="_blank" rel="noopener" class="block hover:text-creme">WhatsApp +31 6 87 26 77 20</a></p></div>
+      <nav aria-label="La Maison"><p class="text-xs uppercase tracking-luxe text-or mb-3">La Maison</p><ul class="space-y-2"><li><a href="index.html#maison" class="hover:text-creme">Notre savoir-faire</a></li><li><a href="index.html#creations" class="hover:text-creme">Nos créations</a></li><li><a href="index.html#engagements" class="hover:text-creme">Engagements &amp; qualité</a></li></ul></nav>
+      <nav aria-label="Offrir"><p class="text-xs uppercase tracking-luxe text-or mb-3">Offrir</p><ul class="space-y-2"><li><a href="composer.html" class="hover:text-creme">Composer un coffret</a></li><li><a href="ecrin.html" class="hover:text-creme">L'Écrin qui raconte</a></li><li><a href="bon-cadeau.html" class="hover:text-creme">Bon cadeau</a></li><li><a href="bons-de-reduction.html" class="hover:text-creme">Bons de réduction</a></li></ul></nav>
+      <nav aria-label="Professionnels"><p class="text-xs uppercase tracking-luxe text-or mb-3">Professionnels</p><ul class="space-y-2"><li><a href="index.html#pro" class="hover:text-creme">Espace pro</a></li><li><a href="devenir-distributeur.html" class="hover:text-creme">Devenir distributeur</a></li><li><a href="devenir-franchise.html" class="hover:text-creme">Devenir franchisé</a></li></ul></nav>
+    </div>
+    <div class="border-t border-creme/10"><div class="max-w-7xl mx-auto px-5 lg:px-8 py-5 text-xs text-creme/50 flex flex-col sm:flex-row gap-2 justify-between"><p>© <span id="year"></span> Maison Nakûr · Autorisation ANRAC et agrément ONSSA en cours d'obtention</p><a href="mentions-legales.html" class="hover:text-creme">Mentions légales</a></div></div>
+  </footer>
   </div>
 
   <script>
