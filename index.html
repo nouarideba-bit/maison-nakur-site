@@ -34,6 +34,56 @@
     .zellige {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23B8945A' stroke-opacity='0.18' stroke-width='1'%3E%3Cpath d='M40 4 L52 28 L76 40 L52 52 L40 76 L28 52 L4 40 L28 28 Z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
     }
+
+    /* ===== Vitrine : écrin 3D (styles repris de composer.html) ===== */
+    .ecrin-scene { --rib:#C9A464; --d:34px; perspective:1300px; perspective-origin:50% 0%; padding:70px 6px 36px; position:relative; }
+    .ecrin-scene::after { content:''; position:absolute; left:8%; right:8%; bottom:10px; height:46px; border-radius:50%;
+      background: radial-gradient(closest-side, rgba(30,30,18,.45), rgba(30,30,18,0)); filter: blur(6px); z-index:0; }
+    .ecrin { position:relative; z-index:1; transform-style:preserve-3d; transform: rotateX(var(--rx,26deg)) rotateY(var(--ry,0deg));
+      transition: transform .5s cubic-bezier(.22,1,.36,1); padding:16px 16px 18px; border-radius:4px;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 62%, rgba(255,255,255,.06) 80%, rgba(255,255,255,0) 100%),
+        radial-gradient(120% 90% at 30% 10%, #4a5a3a 0%, #34412a 45%, #222c1a 100%);
+      box-shadow: inset 0 0 0 1px rgba(214,178,112,.9), inset 0 0 0 5px #2a3521, inset 0 0 0 6px rgba(214,178,112,.45); }
+    .ecrin-face { position:absolute; pointer-events:none; backface-visibility:hidden; }
+    .ecrin-face-avant { left:0; right:0; top:100%; height:var(--d); transform-origin:top; transform: rotateX(-90deg);
+      background: linear-gradient(180deg,#2c3822,#1b2313); box-shadow: inset 0 1px 0 rgba(214,178,112,.9), inset 0 -1px 0 rgba(214,178,112,.5); }
+    .ecrin-face-g { top:0; bottom:0; right:100%; width:var(--d); transform-origin:right; transform: rotateY(90deg);
+      background: linear-gradient(90deg,#161d10,#26311d); box-shadow: inset -1px 0 0 rgba(214,178,112,.8); }
+    .ecrin-face-d { top:0; bottom:0; left:100%; width:var(--d); transform-origin:left; transform: rotateY(-90deg);
+      background: linear-gradient(270deg,#161d10,#2b3621); box-shadow: inset 1px 0 0 rgba(214,178,112,.8); }
+    .ecrin-couvercle { position:absolute; left:0; right:0; bottom:100%; height:100%; transform-origin:bottom; transform: rotateX(48deg);
+      border-radius:4px; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+      background: linear-gradient(180deg,#efe3c8 0%,#f8f0de 55%,#e5d4b0 100%);
+      box-shadow: inset 0 0 0 7px #2c3822, inset 0 0 0 8px rgba(214,178,112,.8), inset 0 0 0 9px #2c3822, inset 0 -10px 22px rgba(60,40,10,.25); }
+    .ecrin-embleme { width:34px; height:34px; }
+    .ecrin-marque { margin:0; font-family:'Cormorant Garamond',serif; font-size:clamp(14px,1.4vw,19px); letter-spacing:.34em; text-transform:uppercase; white-space:nowrap;
+      background: linear-gradient(180deg,#c9a05a 0%,#8f6a2c 55%,#6b4c1c 100%); -webkit-background-clip:text; font-weight:600; background-clip:text; color:transparent; }
+    .ecrin-lieu { margin:0; font-size:10px; font-weight:500; letter-spacing:.4em; text-transform:uppercase; color:#a9843f; }
+    .ecrin-ruban { position:absolute; top:0; bottom:0; left:20%; width:20px; z-index:1; pointer-events:none; transform: translateZ(.5px);
+      background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,0) 22%, rgba(255,255,255,.38) 48%, rgba(255,255,255,0) 60%, rgba(0,0,0,.25)), var(--rib); }
+    .ecrin-ruban-avant { position:absolute; top:0; bottom:0; left:20%; width:20px;
+      background: linear-gradient(90deg, rgba(0,0,0,.4), rgba(0,0,0,.1) 30%, rgba(255,255,255,.2) 50%, rgba(0,0,0,.35)), var(--rib); }
+    .ecrin-noeud { position:absolute; z-index:3; width:88px; left:calc(20% + 10px); bottom:-14px; transform:translateX(-50%) translateZ(4px); pointer-events:none; filter: drop-shadow(0 4px 4px rgba(0,0,0,.35)); }
+    .sans-ruban .ecrin-ruban-avant, .sans-ruban .ecrin-noeud { display:none; }
+    .ecrin-plateau { position:relative; z-index:2; padding:9px; border-radius:3px; transform: translateZ(1px);
+      background: linear-gradient(160deg, #f7efdd 0%, #eadcbf 55%, #f3e8d2 100%);
+      box-shadow: inset 0 3px 8px rgba(70,48,15,.35), inset 0 0 0 1px rgba(184,148,90,.7); }
+    .slot { position:relative; min-height:0; border-radius:3px; padding:0; overflow:hidden;
+      background: linear-gradient(150deg,#f5ecd9,#e3d3b2);
+      box-shadow: inset 0 2px 4px rgba(70,48,15,.28), inset 0 -1px 0 rgba(255,255,255,.7); }
+    .slot::before { content:''; position:absolute; top:8%; bottom:8%; left:50%; transform:translateX(-50%); aspect-ratio:1; max-width:84%; border-radius:50%;
+      background: radial-gradient(circle, #f9f2e4 0 56%, rgba(0,0,0,0) 58%), repeating-conic-gradient(#dcc69c 0 5deg, #f3e7cd 5deg 10deg);
+      box-shadow: inset 0 2px 5px rgba(80,55,20,.35), 0 0 0 1px rgba(184,148,90,.65); }
+    .slot img { position:absolute; z-index:1; top:15%; left:50%; transform:translateX(-50%); height:70% !important; width:auto !important; aspect-ratio:1; max-width:76%; border-radius:50%; object-fit:cover; mix-blend-mode:multiply; }
+    .slot-plein { cursor:pointer; transition: transform .15s; }
+    .slot-plein:hover { transform: scale(.96); }
+    .vitrine .ecrin { animation: balancement 9s ease-in-out infinite; }
+    .vitrine .ecrin.suit-souris { animation:none; }
+    @keyframes balancement { 0%,100% { transform: rotateX(26deg) rotateY(-7deg); } 50% { transform: rotateX(24deg) rotateY(7deg); } }
+    @media (prefers-reduced-motion: reduce) { .vitrine .ecrin { animation:none; } }
+    .vitrine .slot img { animation: apparition .8s both; }
+    @keyframes apparition { from { opacity:0; transform:translateX(-50%) scale(.6); } to { opacity:1; transform:translateX(-50%) scale(1); } }
   </style>
 </head>
 <body class="bg-creme text-charbon font-sans">
@@ -311,6 +361,51 @@
       </div>
     </section>
 
+
+    <!-- VITRINE : ÉCRIN 3D -->
+    <section id="vitrine" class="vitrine bg-creme overflow-hidden" aria-labelledby="vitrineTitre">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5" data-reveal>
+          <p class="text-xs uppercase tracking-luxe text-or mb-4">Signature de la Maison</p>
+          <h2 id="vitrineTitre" class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Votre écrin, composé pièce par pièce.</h2>
+          <p class="mt-6 text-charbon/75 leading-relaxed">Laque vert olive, filets d'or, alvéoles plissées et ruban satiné : choisissez chaque pâtisserie et voyez votre coffret se garnir sous vos yeux, avant de l'offrir ou de vous l'offrir.</p>
+          <ul class="mt-8 grid grid-cols-3 gap-3 text-center">
+            <li class="border border-or/40 py-4"><span class="block font-serif text-3xl text-oliveDeep">6</span><span class="text-[11px] uppercase tracking-luxe text-charbon/60">pièces</span></li>
+            <li class="border border-olive py-4 bg-olive/5"><span class="block font-serif text-3xl text-oliveDeep">12</span><span class="text-[11px] uppercase tracking-luxe text-charbon/60">pièces</span></li>
+            <li class="border border-or/40 py-4"><span class="block font-serif text-3xl text-oliveDeep">24</span><span class="text-[11px] uppercase tracking-luxe text-charbon/60">pièces</span></li>
+          </ul>
+          <a href="composer.html" class="mt-10 inline-block bg-olive text-creme px-8 py-4 text-xs uppercase tracking-luxe hover:bg-oliveDeep transition">Composer le vôtre</a>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="ecrin-scene" id="vitrineScene" aria-label="Écrin Maison Nakûr garni de 12 pâtisseries" role="img">
+            <div class="ecrin" id="vitrineEcrin">
+              <div class="ecrin-couvercle" aria-hidden="true">
+                <svg class="ecrin-embleme" viewBox="0 0 40 40"><path d="M20 2 L25 10 L34 7 L31 16 L39 20 L31 24 L34 33 L25 30 L20 38 L15 30 L6 33 L9 24 L1 20 L9 16 L6 7 L15 10 Z" fill="none" stroke="#C9A464" stroke-width="1.2"/><path d="M20 12 C24.5 16 24.5 24 20 28 C15.5 24 15.5 16 20 12 Z" fill="#C9A464"/></svg>
+                <p class="ecrin-marque">Maison Nakûr</p>
+                <p class="ecrin-lieu">Al Hoceïma</p>
+              </div>
+              <div class="ecrin-face ecrin-face-g" aria-hidden="true"></div>
+              <div class="ecrin-face ecrin-face-d" aria-hidden="true"></div>
+              <div class="ecrin-face ecrin-face-avant" aria-hidden="true"><div class="ecrin-ruban-avant"></div></div>
+              <div class="ecrin-ruban" aria-hidden="true"></div>
+              <svg class="ecrin-noeud" viewBox="0 0 120 70" aria-hidden="true">
+                <path d="M60 30 C40 4 8 6 10 24 C12 40 40 40 60 32Z" fill="var(--rib)"/>
+                <path d="M60 30 C80 4 112 6 110 24 C108 40 80 40 60 32Z" fill="var(--rib)"/>
+                <path d="M60 30 C44 12 20 12 18 22 C30 18 46 22 60 30Z" fill="#fff" opacity=".28"/>
+                <path d="M60 30 C76 12 100 12 102 22 C90 18 74 22 60 30Z" fill="#fff" opacity=".28"/>
+                <path d="M54 34 L40 68 L48 62 L54 69 L60 36Z M66 34 L80 68 L72 62 L66 69 L60 36Z" fill="var(--rib)"/>
+                <path d="M54 34 L40 68 L48 62 L54 69 L60 36Z M66 34 L80 68 L72 62 L66 69 L60 36Z" fill="#000" opacity=".12"/>
+                <rect x="52" y="24" width="16" height="14" rx="4" fill="var(--rib)"/>
+                <rect x="52" y="24" width="16" height="14" rx="4" fill="url(#noeudRefletV)"/>
+                <defs><linearGradient id="noeudRefletV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
+              </svg>
+              <div class="ecrin-plateau"><div class="grid gap-1.5" style="aspect-ratio:4/3;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))"><div class="slot"><img src="images/pieces/hilal.jpg" alt="" width="64" height="64" loading="lazy" style="animation-delay:0.00s"></div><div class="slot"><img src="images/pieces/ghriba.jpg" alt="" width="64" height="64" loading="lazy" style="animation-delay:0.15s"></div><div class="slot"><img src="images/pieces/briouate.jpg" alt="" width="64" height="64" loading="lazy" style="animation-delay:0.30s"></div><div class="slot"><img src="images/pieces/makrout.jpg" alt="" width="64" height="64" loading="lazy" style="animation-delay:0.45s"></div><div class="slot"><img src="images/pieces/fekkas.jpg" alt="" width="64" height="64" loading="lazy" style="animation-delay:0.60s"></div><div class="slot"><img src="images/pieces/hilal.jpg" alt="" width="64" height="64" loading="lazy" style="animation-delay:0.75s"></div><div class="slot"><img src="images/pieces/ghriba.jpg" alt="" width="64" height="64" loading="lazy" style="animation-delay:0.90s"></div><div class="slot"><img src="images/pieces/makrout.jpg" alt="" width="64" height="64" loading="lazy" style="animation-delay:1.05s"></div><div class="slot"><img src="images/pieces/briouate.jpg" alt="" width="64" height="64" loading="lazy" style="animation-delay:1.20s"></div><div class="slot"><img src="images/pieces/fekkas.jpg" alt="" width="64" height="64" loading="lazy" style="animation-delay:1.35s"></div><div class="slot"><img src="images/pieces/ghriba.jpg" alt="" width="64" height="64" loading="lazy" style="animation-delay:1.50s"></div><div class="slot"><img src="images/pieces/hilal.jpg" alt="" width="64" height="64" loading="lazy" style="animation-delay:1.65s"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 6. TRANSPARENCE, TRAÇABILITÉ & CONFORMITÉ -->
     <section id="engagements" class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
       <div class="max-w-3xl" data-reveal>
@@ -535,5 +630,19 @@
     }
   </script>
   <script src="search.js" defer></script>
+
+  <script>
+    // Vitrine : l'écrin suit la souris
+    (() => {
+      const scene = document.getElementById('vitrineScene'), box = document.getElementById('vitrineEcrin');
+      if (!scene || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+      scene.addEventListener('pointermove', e => {
+        const r = scene.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        box.classList.add('suit-souris');
+        box.style.setProperty('--ry', (x * 16).toFixed(1) + 'deg'); box.style.setProperty('--rx', (26 + y * 10).toFixed(1) + 'deg');
+      });
+      scene.addEventListener('pointerleave', () => { box.classList.remove('suit-souris'); box.style.removeProperty('--ry'); box.style.removeProperty('--rx'); });
+    })();
+  </script>
 </body>
 </html>
