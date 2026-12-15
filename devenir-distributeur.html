@@ -132,7 +132,7 @@
           <h2 class="font-serif text-3xl text-oliveDeep">Candidature distributeur</h2>
           <div class="mt-6 grid sm:grid-cols-2 gap-5"><label class="block text-sm">Nom de l'établissement<span class="text-terracotta"> *</span><input name="societe" type="text" required autocomplete="organization" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label><label class="block text-sm">Nom et prénom<span class="text-terracotta"> *</span><input name="nom" type="text" required autocomplete="name" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label><label class="block text-sm">E-mail professionnel<span class="text-terracotta"> *</span><input name="email" type="email" required autocomplete="email" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label><label class="block text-sm">Téléphone<input name="telephone" type="tel" autocomplete="tel" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label><label class="block text-sm">Type d'établissement<span class="text-terracotta"> *</span><select name="type" required class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"><option value="">Choisir…</option><option>Épicerie fine</option><option>Concept-store</option><option>Hôtel / Riad</option><option>Restaurant</option><option>Grossiste / Centrale d'achat</option><option>Importateur</option><option>Autre</option></select></label><label class="block text-sm">Ville et pays<span class="text-terracotta"> *</span><input name="ville" type="text" required  class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label><label class="block text-sm">Nombre de points de vente<select name="points_de_vente" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"><option value="">Choisir…</option><option>1</option><option>2 à 5</option><option>6 à 20</option><option>Plus de 20</option></select></label><label class="block text-sm">Volume estimé par mois<select name="volume" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"><option value="">Choisir…</option><option>Moins de 20 coffrets</option><option>20 à 100 coffrets</option><option>100 à 500 coffrets</option><option>Plus de 500 coffrets</option><option>Je ne sais pas encore</option></select></label></div>
           <label class="block text-sm mt-5">Votre message<textarea name="message" rows="4" class="mt-1 w-full bg-transparent border border-charbon/20 focus:border-olive outline-none p-3 resize-none"></textarea></label>
-          <label class="flex items-start gap-3 mt-5 text-xs text-charbon/70"><input type="checkbox" name="consentement" required class="accent-olive mt-0.5"><span>J'accepte que mes données soient utilisées pour traiter ma candidature (loi n°09-08).<span class="text-terracotta"> *</span></span></label>
+          <label class="flex items-start gap-3 mt-5 text-xs text-charbon/70"><input type="checkbox" name="consentement" required class="accent-olive mt-0.5"><span>J'accepte que mes données soient utilisées pour traiter ma candidature (RGPD et loi marocaine n°09-08).<span class="text-terracotta"> *</span></span></label>
           <button type="submit" class="mt-6 w-full bg-oliveDeep text-creme px-6 py-4 text-xs uppercase tracking-luxe hover:bg-olive transition">Envoyer ma candidature</button>
           <p class="mt-3 text-center text-sm text-charbon/70">Plus rapide : <a href="https://wa.me/31687267720?text=Bonjour%20Maison%20Nak%C3%BBr%2C%20je%20souhaite%20devenir%20distributeur." target="_blank" rel="noopener" class="text-olive underline underline-offset-4 hover:text-oliveDeep">écrivez-nous sur WhatsApp</a></p>
           <p class="mt-3 text-xs text-charbon/55 text-center">Candidature sans engagement de part et d'autre.</p>
@@ -160,8 +160,7 @@
       if (!window.CONTACT_EMAIL) return err('Les candidatures ouvrent très prochainement. Merci de votre intérêt.');
       const d = new FormData(form), lines = [];
       for (const [k, v] of d.entries()) if (k !== 'consentement' && v) lines.push(k.charAt(0).toUpperCase() + k.slice(1).replace(/_/g, ' ') + ' : ' + v);
-      location.href = 'mailto:' + window.CONTACT_EMAIL + '?subject=' + encodeURIComponent('Candidature distributeur – ' + (d.get('societe') || d.get('nom'))) + '&body=' + encodeURIComponent(lines.join('\n'));
-      msg.className = 'mt-3 text-sm text-olive'; msg.textContent = 'Votre messagerie s\'ouvre pour envoyer la candidature.';
+      envoyer('Candidature distributeur – ' + (d.get('societe') || d.get('nom')), lines.join('\n'), msg, 'Merci ! Votre candidature est bien envoyée : nous revenons vers vous très vite.', d.get('email'));
     });
     import('https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm').then(({ animate, inView, stagger }) => {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -171,6 +170,7 @@
       });
     }).catch(() => {});
   </script>
+  <script src="envoi.js"></script>
   <script src="search.js" defer></script>
 </body>
 </html>

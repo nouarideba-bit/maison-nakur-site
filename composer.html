@@ -221,7 +221,7 @@
             <label class="block text-sm">Date souhaitée<input name="date" type="date" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
             <label class="block text-sm">Nombre de coffrets<input name="quantite" type="number" min="1" max="500" value="1" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2"></label>
           </div>
-          <label class="flex items-start gap-3 mt-5 text-xs text-charbon/70"><input type="checkbox" name="consentement" required class="accent-olive mt-0.5"><span>J'accepte que mes données soient utilisées pour traiter ma demande (loi n°09-08).<span class="text-terracotta"> *</span></span></label>
+          <label class="flex items-start gap-3 mt-5 text-xs text-charbon/70"><input type="checkbox" name="consentement" required class="accent-olive mt-0.5"><span>J'accepte que mes données soient utilisées pour traiter ma demande (RGPD et loi marocaine n°09-08).<span class="text-terracotta"> *</span></span></label>
           <button type="submit" class="mt-6 w-full border border-oliveDeep text-oliveDeep px-6 py-4 text-xs uppercase tracking-luxe hover:bg-oliveDeep hover:text-creme transition">Envoyer par e-mail</button>
           <p id="orderMsg" class="mt-3 text-sm" role="status" aria-live="polite"></p>
         </form>
@@ -450,8 +450,7 @@
         '', `Nom : ${d.get('nom')}`, `E-mail : ${d.get('email')}`, `Téléphone : ${d.get('telephone') || ''}`,
         `Ville : ${d.get('ville')}`, `Date souhaitée : ${d.get('date') || 'non précisée'}`
       ].filter(Boolean).join('\n');
-      location.href = 'mailto:' + window.CONTACT_EMAIL + '?subject=' + encodeURIComponent('Précommande coffret – ' + d.get('nom')) + '&body=' + encodeURIComponent(corps);
-      msg.className = 'mt-3 text-sm text-olive'; msg.textContent = 'Votre messagerie s\'ouvre pour envoyer la demande.';
+      envoyer('Précommande coffret – ' + d.get('nom'), corps, msg, 'Merci ! Votre demande est bien envoyée : nous revenons vers vous très vite.', d.get('email'));
     });
 
     // ===== Envoi par WhatsApp =====
@@ -495,6 +494,7 @@
     import { animate } from 'https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm';
     window.motionAnimate = animate;
   </script>
+  <script src="envoi.js"></script>
   <script src="search.js" defer></script>
 </body>
 </html>

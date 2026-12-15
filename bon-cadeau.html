@@ -164,7 +164,7 @@
       <label class="block text-sm mt-5">Votre message (150 caractères)
         <textarea name="message" id="msgInput" maxlength="150" rows="2" class="mt-1 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2 resize-none" placeholder="Joyeux anniversaire !"></textarea>
       </label>
-      <label class="flex items-start gap-3 mt-5 text-xs text-charbon/70"><input type="checkbox" name="consentement" required class="accent-olive mt-0.5"><span>J'accepte que mes données soient utilisées pour me prévenir de l'ouverture des bons cadeaux (loi n°09-08).<span class="text-terracotta"> *</span></span></label>
+      <label class="flex items-start gap-3 mt-5 text-xs text-charbon/70"><input type="checkbox" name="consentement" required class="accent-olive mt-0.5"><span>J'accepte que mes données soient utilisées pour me prévenir de l'ouverture des bons cadeaux (RGPD et loi marocaine n°09-08).<span class="text-terracotta"> *</span></span></label>
       <button type="submit" class="mt-6 w-full bg-oliveDeep text-creme px-6 py-4 text-xs uppercase tracking-luxe hover:bg-olive transition">M'inscrire sur la liste d'attente</button>
           <p class="mt-3 text-center text-sm text-charbon/70">Plus rapide : <a href="https://wa.me/31687267720?text=Bonjour%20Maison%20Nak%C3%BBr%2C%20je%20souhaite%20offrir%20un%20bon%20cadeau." target="_blank" rel="noopener" class="text-olive underline underline-offset-4 hover:text-oliveDeep">écrivez-nous sur WhatsApp</a></p>
       <p class="mt-3 text-xs text-charbon/55 text-center">Aucun paiement aujourd'hui.</p>
@@ -219,8 +219,7 @@
       const d = new FormData(f), v = amount === 'libre' ? $('freeAmount').value : amount;
       const body = [`Bon cadeau souhaité : ${v} €`, `Bénéficiaire : ${d.get('beneficiaire')}`, `Message : ${d.get('message') || ''}`,
         `Date d'envoi souhaitée : ${d.get('date') || 'non précisée'}`, '', `Offert par : ${d.get('offrant')}`, `E-mail : ${d.get('email')}`].join('\n');
-      location.href = 'mailto:' + window.CONTACT_EMAIL + '?subject=' + encodeURIComponent('Liste d\'attente bon cadeau – ' + d.get('offrant')) + '&body=' + encodeURIComponent(body);
-      msg.className = 'mt-3 text-sm text-olive'; msg.textContent = 'Votre messagerie s\'ouvre pour confirmer l\'inscription.';
+      envoyer('Liste d\'attente bon cadeau – ' + d.get('offrant'), body, msg, 'Merci ! Votre inscription est bien enregistrée : nous vous préviendrons dès l\'ouverture des bons cadeaux.', d.get('email'));
     });
     $('year').textContent = new Date().getFullYear();
     update();
@@ -229,6 +228,7 @@
     import { animate } from 'https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm';
     window.motionAnimate = animate;
   </script>
+  <script src="envoi.js"></script>
   <script src="search.js" defer></script>
 </body>
 </html>
