@@ -6,9 +6,7 @@
   const INDEX = [
     // Produits
     { t: 'Hilal — gazellenhoorntje', d: 'Amandel, oranjebloesem en geroosterde hennep. Allergenen: gluten, amandel, melk.', k: 'gazellenhoorn gazellenhoorntje kaab ghzal amandel halve maan gebak corne gazelle', u: 'index.html#creations', c: 'Creatie' },
-    { t: 'Ghriba van de Toppen', d: 'Smeltende ghriba met barstjes en berghoning. Allergenen: gluten, melk, ei.', k: 'ghriba koekje honing berg smeltend toppen', u: 'index.html#creations', c: 'Creatie' },
-    { t: 'Sellou van de Baai', d: 'Geroosterd meel, amandelen, sesam en hennepzaad, in een pot van 250 g. Allergenen: gluten, amandel, sesam, melk.', k: 'sellou sfouf slilou pot ramadan sesam baai', u: 'index.html#creations', c: 'Creatie' },
-    { t: 'Briouate Badis', d: 'Krokant deeg, amandel en honing. Om in uw cassette samen te stellen.', k: 'briouate briwat amandel honing deeg', u: 'composer.html', c: 'Creatie' },
+    { t: 'Baklawa Nakûr', d: 'Noten, pistache en honing, in dunne laagjes. Om in uw cassette samen te stellen.', k: 'baklawa baklava pistache honing bladerdeeg', u: 'composer.html', c: 'Creatie' },
     { t: 'Makrout uit de Rif', d: 'Griesmeel, dadelpasta en honing. Om in uw cassette samen te stellen.', k: 'makrout maqrout griesmeel dadel', u: 'composer.html', c: 'Creatie' },
     { t: 'Fekkas Nakûr', d: 'Krokant met amandelen en zaden. Om in uw cassette samen te stellen.', k: 'fekkas fakkas krokant biscotti amandel', u: 'composer.html', c: 'Creatie' },
     { t: 'Etui Mediterraan — 6 stuks', d: 'Een attentie, een welkomstgebaar op de hotelkamer.', k: 'etui kleine cassette doos 6 stuks welkom kamer mediterraan', u: 'composer.html', c: 'Cassette' },
@@ -33,7 +31,7 @@
     { t: 'Wettelijk kader — wet nr. 13-21', d: 'Activiteit pas na het verkrijgen van de vergunningen van het ANRAC.', k: 'loi 13-21 anrac legal autorisation reglementation', u: 'index.html#engagements', c: 'Beloften' },
     { t: 'Traceerbaarheid van de partijen', d: 'Elke cassette gekoppeld aan haar partij: coöperatie, datum, controles, bestemming.', k: 'traceerbaarheid partij herkomst cooperatie terugroepen', u: 'index.html#engagements', c: 'Beloften' },
     { t: 'HACCP-hygiëne en ONSSA', d: 'Atelier ontworpen volgens de HACCP-methode, onderworpen aan de sanitaire erkenning van het ONSSA.', k: 'haccp onssa hygiene sanitair voedselveiligheid', u: 'index.html#engagements', c: 'Beloften' },
-    { t: 'Allergenen', d: 'Gluten, melk, noten (amandel), sesam, ei, afhankelijk van de creatie; details bij elk product.', k: 'allergeen allergie gluten melk amandel noten sesam ei', u: 'composer.html', c: 'Beloften' },
+    { t: 'Allergenen', d: 'Gluten, melk, noten (amandel, pistache), ei, afhankelijk van de creatie; details bij elk product.', k: 'allergeen allergie gluten melk amandel noten sesam ei', u: 'composer.html', c: 'Beloften' },
 
     // Professionnels
     { t: 'Zakelijk — hotels, riads, delicatessenzaken', d: 'Welkomstcassettes, wederverkoopassortiment en relatiegeschenken.', k: 'zakelijk professioneel hotel riad restaurant delicatessen b2b relatiegeschenken bedrijf', u: 'index.html#pro', c: 'Zakelijk' },

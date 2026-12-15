@@ -6,9 +6,7 @@
   const INDEX = [
     // Produits
     { t: 'Hilal — cuerno de gacela', d: 'Almendra, azahar y cáñamo tostado. Alérgenos: gluten, almendra, leche.', k: 'cuerno gacela kaab ghzal almendra media luna pasteleria corne gazelle', u: 'index.html#creations', c: 'Creación' },
-    { t: 'Ghriba de las Cumbres', d: 'Ghriba tierna y craquelada con miel de montaña. Alérgenos: gluten, leche, huevo.', k: 'ghriba galleta miel montaña tierna cumbres', u: 'index.html#creations', c: 'Creación' },
-    { t: 'Sellou de la Bahía', d: 'Harina tostada, almendras, sésamo y semillas de cáñamo, en tarro de 250 g. Alérgenos: gluten, almendra, sésamo, leche.', k: 'sellou sfouf slilou tarro ramadan sesamo bahia', u: 'index.html#creations', c: 'Creación' },
-    { t: 'Briouate Badis', d: 'Hoja crujiente, almendra y miel. Para componer en su caja.', k: 'briouate briwat almendra miel hoja', u: 'composer.html', c: 'Creación' },
+    { t: 'Baklawa Nakûr', d: 'Frutos secos, pistachos y miel, en finas capas. Para componer en su caja.', k: 'baklawa baklava pistacho miel hojaldre', u: 'composer.html', c: 'Creación' },
     { t: 'Makrout del Rif', d: 'Sémola, pasta de dátiles y miel. Para componer en su caja.', k: 'makrout maqrout semola datil', u: 'composer.html', c: 'Creación' },
     { t: 'Fekkas Nakûr', d: 'Crujiente de almendras y semillas. Para componer en su caja.', k: 'fekkas fakkas crujiente biscotti almendra', u: 'composer.html', c: 'Creación' },
     { t: 'Estuche Mediterráneo — 6 piezas', d: 'Un detalle, una bienvenida en la habitación de hotel.', k: 'estuche caja pequeña 6 piezas bienvenida habitacion mediterraneo', u: 'composer.html', c: 'Caja' },
@@ -33,7 +31,7 @@
     { t: 'Marco legal — ley n.º 13-21', d: 'Actividad ejercida tras la obtención de las autorizaciones de la ANRAC.', k: 'loi 13-21 anrac legal autorisation reglementation', u: 'index.html#engagements', c: 'Compromisos' },
     { t: 'Trazabilidad de los lotes', d: 'Cada caja vinculada a su lote: cooperativa, fecha, controles, destino.', k: 'trazabilidad lote origen cooperativa retirada', u: 'index.html#engagements', c: 'Compromisos' },
     { t: 'Higiene HACCP y ONSSA', d: 'Taller diseñado según el método HACCP, sometido a la autorización sanitaria de la ONSSA.', k: 'haccp onssa higiene sanitaria seguridad alimentaria', u: 'index.html#engagements', c: 'Compromisos' },
-    { t: 'Alérgenos', d: 'Gluten, leche, frutos de cáscara (almendra), sésamo, huevo según las creaciones; detalle en cada producto.', k: 'alergeno alergia gluten leche almendra frutos de cascara sesamo huevo', u: 'composer.html', c: 'Compromisos' },
+    { t: 'Alérgenos', d: 'Gluten, leche, frutos de cáscara (almendra, pistacho), huevo según las creaciones; detalle en cada producto.', k: 'alergeno alergia gluten leche almendra frutos de cascara sesamo huevo', u: 'composer.html', c: 'Compromisos' },
 
     // Professionnels
     { t: 'Espacio pro — hoteles, riads, tiendas gourmet', d: 'Cajas de bienvenida, gama para revendedores y regalos de empresa.', k: 'pro profesional hotel riad restaurante tienda gourmet b2b regalos empresa', u: 'index.html#pro', c: 'Profesionales' },

@@ -6,9 +6,7 @@
   const INDEX = [
     // Produits
     { t: 'Hilal — corne de gazelle', d: 'Amande, fleur d’oranger et chanvre torréfié. Allergènes : gluten, amande, lait.', k: 'corne gazelle kaab ghzal amande croissant patisserie', u: 'index.html#creations', c: 'Création' },
-    { t: 'Ghriba des Cimes', d: 'Ghriba fondante et craquelée au miel de montagne. Allergènes : gluten, lait, œuf.', k: 'ghriba biscuit miel montagne fondant', u: 'index.html#creations', c: 'Création' },
-    { t: 'Sellou de la Baie', d: 'Farine grillée, amandes, sésame et graines de chanvre, en pot de 250 g. Allergènes : gluten, amande, sésame, lait.', k: 'sellou sfouf slilou pot ramadan sesame', u: 'index.html#creations', c: 'Création' },
-    { t: 'Briouate Badis', d: 'Feuille croustillante, amande et miel. À composer dans votre coffret.', k: 'briouate briwat amande miel feuille', u: 'composer.html', c: 'Création' },
+    { t: 'Baklawa Nakûr', d: 'Fruits secs, pistaches et miel, en fines couches. À composer dans votre coffret.', k: 'baklawa baklava pistache miel feuillete', u: 'composer.html', c: 'Création' },
     { t: 'Makrout du Rif', d: 'Semoule, pâte de dattes et miel. À composer dans votre coffret.', k: 'makrout maqrout semoule datte', u: 'composer.html', c: 'Création' },
     { t: 'Fekkas Nakûr', d: 'Croquant aux amandes et aux graines. À composer dans votre coffret.', k: 'fekkas fakkas croquant biscotti amande', u: 'composer.html', c: 'Création' },
     { t: 'Écrin Méditerranée — 6 pièces', d: 'Une attention, un accueil en chambre d’hôtel.', k: 'ecrin petit coffret 6 pieces accueil chambre', u: 'composer.html', c: 'Coffret' },
@@ -33,7 +31,7 @@
     { t: 'Cadre légal — loi n°13-21', d: 'Activité exercée après obtention des autorisations de l’ANRAC.', k: 'loi 13-21 anrac legal autorisation reglementation', u: 'index.html#engagements', c: 'Engagements' },
     { t: 'Traçabilité des lots', d: 'Chaque coffret relié à son lot : coopérative, date, contrôles, destination.', k: 'tracabilite lot origine cooperative rappel', u: 'index.html#engagements', c: 'Engagements' },
     { t: 'Hygiène HACCP et ONSSA', d: 'Atelier conçu selon la méthode HACCP, soumis à l’agrément sanitaire de l’ONSSA.', k: 'haccp onssa hygiene sanitaire securite alimentaire', u: 'index.html#engagements', c: 'Engagements' },
-    { t: 'Allergènes', d: 'Gluten, lait, fruits à coque (amande), sésame, œuf selon les créations ; détail sur chaque produit.', k: 'allergene allergie gluten lait amande fruits a coque sesame oeuf', u: 'composer.html', c: 'Engagements' },
+    { t: 'Allergènes', d: 'Gluten, lait, fruits à coque (amande, pistache), œuf selon les créations ; détail sur chaque produit.', k: 'allergene allergie gluten lait amande fruits a coque sesame oeuf', u: 'composer.html', c: 'Engagements' },
 
     // Professionnels
     { t: 'Espace pro — hôtels, riads, épiceries fines', d: 'Coffrets de bienvenue, gamme revendeur et cadeaux d’affaires.', k: 'pro professionnel hotel riad restaurant epicerie fine b2b cadeaux affaires entreprise', u: 'index.html#pro', c: 'Professionnels' },
