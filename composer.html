@@ -51,13 +51,13 @@
     .ecrin-plateau { position:relative; z-index:2; padding:9px; border-radius:3px; transform: translateZ(1px);
       background: linear-gradient(160deg, #f7efdd 0%, #eadcbf 55%, #f3e8d2 100%);
       box-shadow: inset 0 3px 8px rgba(70,48,15,.35), inset 0 0 0 1px rgba(184,148,90,.7); }
-    .slot { aspect-ratio:1; position:relative; border-radius:3px; padding:0; overflow:hidden;
+    .slot { position:relative; min-height:0; border-radius:3px; padding:0; overflow:hidden;
       background: linear-gradient(150deg,#f5ecd9,#e3d3b2);
       box-shadow: inset 0 2px 4px rgba(70,48,15,.28), inset 0 -1px 0 rgba(255,255,255,.7); }
-    .slot::before { content:''; position:absolute; inset:8%; border-radius:50%;
+    .slot::before { content:''; position:absolute; top:8%; bottom:8%; left:50%; transform:translateX(-50%); aspect-ratio:1; max-width:84%; border-radius:50%;
       background: radial-gradient(circle, #f9f2e4 0 56%, rgba(0,0,0,0) 58%), repeating-conic-gradient(#dcc69c 0 5deg, #f3e7cd 5deg 10deg);
       box-shadow: inset 0 2px 5px rgba(80,55,20,.35), 0 0 0 1px rgba(184,148,90,.65); }
-    .slot img { position:absolute; z-index:1; inset:15%; width:70% !important; height:70% !important; border-radius:50%; object-fit:cover; mix-blend-mode:multiply; }
+    .slot img { position:absolute; z-index:1; top:15%; left:50%; transform:translateX(-50%); height:70% !important; width:auto !important; aspect-ratio:1; max-width:76%; border-radius:50%; object-fit:cover; mix-blend-mode:multiply; }
     .slot-plein { cursor:pointer; transition: transform .15s; }
     .slot-plein:hover { transform: scale(.96); }
     .opt[aria-pressed="true"] { border-color: #4A5A3A; background: rgba(74,90,58,.06); box-shadow: inset 0 0 0 1px #4A5A3A; }
@@ -174,7 +174,7 @@
                 <rect x="52" y="24" width="16" height="14" rx="4" fill="url(#noeudReflet)"/>
                 <defs><linearGradient id="noeudReflet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
               </svg>
-              <div class="ecrin-plateau"><div id="slots" class="grid gap-1.5"></div></div>
+              <div class="ecrin-plateau"><div id="slots" class="grid gap-1.5" style="aspect-ratio:4/3"></div></div>
             </div>
           </div>
           <div class="mt-4 h-1.5 bg-charbon/10"><div id="bar" class="h-full bg-olive transition-all duration-300" style="width:0%"></div></div>
@@ -233,7 +233,7 @@
       `<img src="images/pieces/${p.id}.jpg" alt="" width="${size}" height="${size}" loading="lazy" class="w-full h-full object-cover">`;
 
     // ===== État, gardé dans le navigateur =====
-    const KEY = 'nakur-coffret';
+    const KEY = 'nakur-coffret-v2';
     let state = { taille: 'baie', ordre: [], usage: 'cadeau', ruban: 'Or brossé', sellou: false, message: '' };
     try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.taille) state = { ...state, ...saved }; } catch (e) {}
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
@@ -302,6 +302,7 @@
       document.getElementById('bar').style.width = (n / t.pieces * 100) + '%';
 
       slotsEl.style.gridTemplateColumns = `repeat(${t.cols}, minmax(0,1fr))`;
+      slotsEl.style.gridTemplateRows = `repeat(${t.pieces / t.cols}, minmax(0,1fr))`;
       slotsEl.innerHTML = Array.from({ length: t.pieces }, (_, i) => {
         const p = PIECES.find(x => x.id === state.ordre[i]);
         return p
