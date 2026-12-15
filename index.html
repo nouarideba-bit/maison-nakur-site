@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Nakûr — Haute pâtisserie du Rif à la farine de graines de chanvre</title>
+  <meta name="description" content="Maison Nakûr, haute pâtisserie marocaine artisanale d'Al Hoceïma : cornes de gazelle, ghriba et sellou à la farine de graines de chanvre du Rif. Ouverture prochaine.">
+  <!-- À retirer à l'ouverture officielle, une fois les autorisations obtenues -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creme: '#FAF6EE', sable: '#F1EADB', sauge: '#A7B59A', olive: '#4A5A3A',
+            oliveDeep: '#344128', or: '#B8945A', terracotta: '#C98B6B', charbon: '#2B2A27'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          letterSpacing: { luxe: '0.22em' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { -webkit-font-smoothing: antialiased; }
+    .zellige {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23B8945A' stroke-opacity='0.18' stroke-width='1'%3E%3Cpath d='M40 4 L52 28 L76 40 L52 52 L40 76 L28 52 L4 40 L28 28 Z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="bg-creme text-charbon font-sans">
+
+  <!-- Bandeau de pré-lancement : à retirer une fois les autorisations ANRAC et ONSSA obtenues -->
+  <div class="bg-oliveDeep text-creme text-center text-xs sm:text-sm py-2 px-4 tracking-wide">
+    Ouverture prochaine — la Maison finalise ses autorisations réglementaires. Les créations présentées ne sont pas encore commercialisées.
+  </div>
+
+  <!-- 1. EN-TÊTE -->
+  <header id="top" class="sticky top-0 z-40 bg-creme/90 backdrop-blur border-b border-or/20">
+    <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between" aria-label="Navigation principale">
+      <a href="#top" class="flex items-center gap-3" aria-label="Maison Nakûr, retour en haut de page">
+        <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" class="text-olive">
+          <path d="M20 2 L25 10 L34 7 L31 16 L39 20 L31 24 L34 33 L25 30 L20 38 L15 30 L6 33 L9 24 L1 20 L9 16 L6 7 L15 10 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M20 12 C24.5 16 24.5 24 20 28 C15.5 24 15.5 16 20 12 Z" fill="#B8945A"/>
+        </svg>
+        <span class="leading-none">
+          <span class="block font-serif text-2xl tracking-wide text-oliveDeep">Maison Nakûr</span>
+          <span class="block text-[10px] uppercase tracking-luxe text-or mt-1">Haute pâtisserie du Rif</span>
+        </span>
+      </a>
+      <ul class="hidden lg:flex items-center gap-8 text-sm">
+        <li><a href="#maison" class="hover:text-olive transition">La Maison</a></li>
+        <li><a href="#creations" class="hover:text-olive transition">Nos Créations</a></li>
+        <li><a href="#chanvre" class="hover:text-olive transition">Le Chanvre du Rif</a></li>
+        <li><a href="#engagements" class="hover:text-olive transition">Engagements &amp; Qualité</a></li>
+        <li><a href="#pro" class="hover:text-olive transition">Espace Pro / Hôtellerie</a></li>
+      </ul>
+      <a href="#creations" class="hidden sm:inline-flex items-center border border-olive text-olive px-5 py-2.5 text-xs uppercase tracking-luxe hover:bg-olive hover:text-creme transition">Découvrir la collection</a>
+      <button id="menuBtn" class="lg:hidden p-2 -mr-2" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-or/20 bg-creme">
+      <ul class="px-5 py-4 space-y-3 text-base">
+        <li><a href="#maison" class="block py-1">La Maison</a></li>
+        <li><a href="#creations" class="block py-1">Nos Créations</a></li>
+        <li><a href="#chanvre" class="block py-1">Le Chanvre du Rif</a></li>
+        <li><a href="#engagements" class="block py-1">Engagements &amp; Qualité</a></li>
+        <li><a href="#pro" class="block py-1">Espace Pro / Hôtellerie</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HÉROS -->
+    <section class="relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center py-16 lg:py-28">
+        <div class="lg:col-span-6">
+          <p class="text-xs uppercase tracking-luxe text-or mb-6" data-hero>Haute pâtisserie marocaine · Al Hoceïma</p>
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-oliveDeep" data-hero>
+            La tradition pâtissière marocaine rencontre <em class="text-terracotta not-italic font-medium">la graine du Rif</em>.
+          </h1>
+          <p class="mt-8 text-lg text-charbon/80 max-w-xl leading-relaxed" data-hero>
+            Cornes de gazelle, ghriba et sellou façonnés à la main à Al Hoceïma, enrichis d'une farine de graines de chanvre au goût subtil de noisette. Une gourmandise d'exception, tracée de la coopérative jusqu'au coffret.
+          </p>
+          <div class="mt-10 flex flex-wrap gap-4" data-hero>
+            <a href="#creations" class="bg-oliveDeep text-creme px-7 py-4 text-xs uppercase tracking-luxe hover:bg-olive transition">Découvrir la collection</a>
+            <a href="#pro" class="border border-charbon/30 px-7 py-4 text-xs uppercase tracking-luxe hover:border-olive hover:text-olive transition">Espace professionnels</a>
+          </div>
+        </div>
+        <!-- Visuel provisoire : à remplacer par la photo éditoriale (cornes de gazelle dorées, graines de chanvre, plateau en céramique) -->
+        <div class="lg:col-span-6">
+          <figure id="heroArt" class="relative aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] bg-sable zellige overflow-hidden">
+            <svg viewBox="0 0 400 500" class="absolute inset-0 w-full h-full" role="img" aria-label="Illustration : cornes de gazelle saupoudrées de graines sur un plateau en céramique">
+              <defs>
+                <radialGradient id="plate" cx="50%" cy="45%" r="60%">
+                  <stop offset="0" stop-color="#FFFDF8"/><stop offset=".7" stop-color="#EFE6D4"/><stop offset="1" stop-color="#D9CBB0"/>
+                </radialGradient>
+                <linearGradient id="gold" x1="0" x2="1">
+                  <stop offset="0" stop-color="#E9C990"/><stop offset=".5" stop-color="#D7AE6E"/><stop offset="1" stop-color="#C08E4E"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="200" cy="270" rx="165" ry="150" fill="url(#plate)"/>
+              <ellipse cx="200" cy="270" rx="138" ry="124" fill="none" stroke="#4A5A3A" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 7"/>
+              <g id="crescents" fill="url(#gold)" stroke="#A9783F" stroke-opacity=".35">
+                <path d="M120 230 C150 170 230 170 262 222 C238 204 150 206 120 230Z"/>
+                <path d="M140 300 C175 245 255 250 285 300 C258 282 170 280 140 300Z"/>
+                <path d="M110 340 C140 300 200 300 228 336 C205 324 135 324 110 340Z" transform="rotate(-8 170 330)"/>
+              </g>
+              <g id="seeds" fill="#7C8A5E">
+                <circle cx="150" cy="208" r="2.4"/><circle cx="190" cy="196" r="2"/><circle cx="228" cy="204" r="2.6"/><circle cx="175" cy="272" r="2.2"/><circle cx="215" cy="268" r="2.5"/><circle cx="252" cy="282" r="2"/><circle cx="150" cy="320" r="2.3"/><circle cx="195" cy="318" r="2"/><circle cx="300" cy="230" r="2.4"/><circle cx="96" cy="270" r="2"/><circle cx="310" cy="330" r="2.6"/>
+              </g>
+            </svg>
+            <figcaption class="absolute bottom-4 left-4 right-4 text-[11px] uppercase tracking-luxe text-olive/80 text-center">Hilal — corne de gazelle aux amandes &amp; chanvre torréfié</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SAVOIR-FAIRE & TERROIR -->
+    <section id="maison" class="bg-sable/60 border-y border-or/15">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+        <div class="max-w-3xl" data-reveal>
+          <p class="text-xs uppercase tracking-luxe text-or mb-4">La Maison · Notre savoir-faire &amp; terroir</p>
+          <h2 class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Un nom venu de l'histoire du Rif.</h2>
+          <p class="mt-6 text-lg text-charbon/80 leading-relaxed">Nakûr — Nekor en berbère — fut au VIIIe siècle la capitale d'un émirat établi près de l'actuelle Al Hoceïma, foyer de culture et d'échanges entre montagnes du Rif et Méditerranée. Maison Nakûr en reprend le nom pour dire ce qu'elle est : une maison de pâtisserie enracinée dans ce territoire, qui transmet les gestes de la pâtisserie marocaine familiale et les marie à une graine de son terroir.</p>
+        </div>
+        <div class="mt-14 grid md:grid-cols-3 gap-px bg-or/20" data-stagger>
+          <article class="bg-creme p-8 lg:p-10">
+            <span class="font-serif text-5xl text-or">01</span>
+            <h3 class="font-serif text-2xl text-oliveDeep mt-4">Les artisanes d'Al Hoceïma</h3>
+            <p class="mt-4 text-charbon/75 leading-relaxed">Chaque pièce est façonnée à la main par des femmes de la région, recrutées et formées dans notre propre atelier. Un savoir-faire transmis, un emploi local, une fierté partagée.</p>
+          </article>
+          <article class="bg-creme p-8 lg:p-10">
+            <span class="font-serif text-5xl text-or">02</span>
+            <h3 class="font-serif text-2xl text-oliveDeep mt-4">Les coopératives du Rif</h3>
+            <p class="mt-4 text-charbon/75 leading-relaxed">Nos graines proviendront exclusivement de coopératives et d'opérateurs autorisés du Rif. Chaque lot sera identifié, documenté et contrôlé avant d'entrer à l'atelier.</p>
+          </article>
+          <article class="bg-creme p-8 lg:p-10">
+            <span class="font-serif text-5xl text-or">03</span>
+            <h3 class="font-serif text-2xl text-oliveDeep mt-4">Une fabrication intégrée</h3>
+            <p class="mt-4 text-charbon/75 leading-relaxed">Toutes nos créations sont fabriquées dans notre atelier, sans sous-traitance. Pétrissage, façonnage, cuisson et mise en coffret : nous maîtrisons chaque étape.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LA GRAINE DE CHANVRE -->
+    <section id="chanvre" class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-5 lg:sticky lg:top-32" data-reveal>
+          <p class="text-xs uppercase tracking-luxe text-or mb-4">Le chanvre du Rif</p>
+          <h2 class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Une graine nourricière, au goût de noisette.</h2>
+          <p class="mt-6 text-lg text-charbon/80 leading-relaxed">Notre farine est issue de graines de chanvre décortiquées. Ni la fleur ni la feuille de la plante : sa graine, consommée depuis des siècles et appréciée pour son goût comme pour sa richesse. Elle représente une part mesurée de la recette, aux côtés de la semoule et de la farine traditionnelles.</p>
+          <p class="mt-4 text-sm text-charbon/60 leading-relaxed">Les informations ci-contre décrivent l'ingrédient. Elles ne constituent pas des allégations de santé sur nos pâtisseries, qui restent avant tout des gourmandises.</p>
+        </div>
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6" data-stagger>
+          <div class="border border-or/30 p-8">
+            <h3 class="font-serif text-2xl text-oliveDeep">Un goût subtil</h3>
+            <p class="mt-3 text-charbon/75 leading-relaxed">Une note douce de noisette et de céréale grillée, qui s'accorde naturellement avec l'amande, le miel et la fleur d'oranger.</p>
+          </div>
+          <div class="border border-or/30 p-8">
+            <h3 class="font-serif text-2xl text-oliveDeep">Des protéines végétales</h3>
+            <p class="mt-3 text-charbon/75 leading-relaxed">La graine de chanvre décortiquée est naturellement riche en protéines végétales.</p>
+          </div>
+          <div class="border border-or/30 p-8">
+            <h3 class="font-serif text-2xl text-oliveDeep">Des oméga-3 et des fibres</h3>
+            <p class="mt-3 text-charbon/75 leading-relaxed">Elle apporte des acides gras de la famille des oméga-3 (acide alpha-linolénique) ainsi que des fibres.</p>
+          </div>
+          <div class="border border-olive/40 bg-olive/5 p-8">
+            <h3 class="font-serif text-2xl text-oliveDeep">Sans effet psychotrope</h3>
+            <p class="mt-3 text-charbon/75 leading-relaxed">La graine de chanvre ne procure aucun effet psychotrope. Pour le garantir, la teneur en THC de chaque lot sera contrôlée en laboratoire, dans le respect des seuils réglementaires.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COLLECTION SIGNATURE -->
+    <section id="creations" class="bg-oliveDeep text-creme">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6" data-reveal>
+          <div class="max-w-2xl">
+            <p class="text-xs uppercase tracking-luxe text-or mb-4">Nos créations · Collection Signature</p>
+            <h2 class="font-serif text-4xl lg:text-5xl leading-tight">Quatre créations, un même terroir.</h2>
+          </div>
+          <p class="text-creme/70 max-w-md">Recettes en cours de finalisation. Compositions et allergènes indicatifs, confirmés sur chaque étiquette à la mise en vente.</p>
+        </div>
+
+        <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6" data-stagger>
+          <article class="bg-creme text-charbon flex flex-col group">
+            <div class="aspect-square bg-sable zellige flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 120 80" class="w-2/3 transition duration-700 group-hover:scale-105" aria-hidden="true"><path d="M15 55 C35 10 85 10 105 50 C85 35 40 35 15 55Z" fill="#D7AE6E" stroke="#A9783F" stroke-opacity=".4"/><circle cx="45" cy="36" r="2" fill="#7C8A5E"/><circle cx="62" cy="30" r="2" fill="#7C8A5E"/><circle cx="80" cy="35" r="2" fill="#7C8A5E"/></svg>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-[10px] uppercase tracking-luxe text-or">Corne de gazelle</p>
+              <h3 class="font-serif text-3xl text-oliveDeep mt-1">Hilal</h3>
+              <p class="mt-3 text-sm text-charbon/75 leading-relaxed flex-1">Un croissant de pâte fine et croustillante, un cœur d'amandes à la fleur d'oranger relevé d'une touche de chanvre torréfié.</p>
+              <p class="mt-5 text-xs text-charbon/60 border-t border-or/30 pt-4"><span class="font-semibold text-charbon/80">Allergènes :</span> gluten, fruits à coque (amande), lait.</p>
+            </div>
+          </article>
+          <article class="bg-creme text-charbon flex flex-col group">
+            <div class="aspect-square bg-sable zellige flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 120 80" class="w-1/2 transition duration-700 group-hover:scale-105" aria-hidden="true"><ellipse cx="60" cy="44" rx="36" ry="26" fill="#EAD2A4" stroke="#A9783F" stroke-opacity=".4"/><path d="M38 40 L50 30 M58 52 L72 36 M44 56 L52 48" stroke="#C49A5E" stroke-width="2"/></svg>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-[10px] uppercase tracking-luxe text-or">Ghriba fondante</p>
+              <h3 class="font-serif text-3xl text-oliveDeep mt-1">Ghriba des Cimes</h3>
+              <p class="mt-3 text-sm text-charbon/75 leading-relaxed flex-1">Le craquelé doré de la ghriba traditionnelle, une texture qui fond en bouche et la douceur d'un miel de montagne du Rif.</p>
+              <p class="mt-5 text-xs text-charbon/60 border-t border-or/30 pt-4"><span class="font-semibold text-charbon/80">Allergènes :</span> gluten, lait, œuf.</p>
+            </div>
+          </article>
+          <article class="bg-creme text-charbon flex flex-col group">
+            <div class="aspect-square bg-sable zellige flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 120 80" class="w-2/3 transition duration-700 group-hover:scale-105" aria-hidden="true"><path d="M20 60 Q60 10 100 60 Z" fill="#8B6A44" stroke="#5E4529" stroke-opacity=".4"/><g fill="#F3E7CF"><circle cx="50" cy="44" r="2"/><circle cx="62" cy="36" r="2"/><circle cx="72" cy="48" r="2"/><circle cx="58" cy="52" r="1.8"/></g></svg>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-[10px] uppercase tracking-luxe text-or">Sellou</p>
+              <h3 class="font-serif text-3xl text-oliveDeep mt-1">Sellou de la Baie</h3>
+              <p class="mt-3 text-sm text-charbon/75 leading-relaxed flex-1">Farine grillée, amandes, sésame et graines de chanvre : la recette de partage par excellence, intense et parfumée, en hommage à la baie d'Al Hoceïma.</p>
+              <p class="mt-5 text-xs text-charbon/60 border-t border-or/30 pt-4"><span class="font-semibold text-charbon/80">Allergènes :</span> gluten, fruits à coque (amande), sésame, lait.</p>
+            </div>
+          </article>
+          <article class="bg-creme text-charbon flex flex-col group">
+            <div class="aspect-square bg-sable zellige flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 120 80" class="w-2/3 transition duration-700 group-hover:scale-105" aria-hidden="true"><rect x="18" y="22" width="84" height="44" fill="#A7B59A"/><rect x="18" y="22" width="84" height="8" fill="#4A5A3A"/><rect x="56" y="22" width="8" height="44" fill="#B8945A"/><path d="M60 38 L62 42 L66 41 L64 45 L67 48 L63 48 L62 52 L60 49 L58 52 L57 48 L53 48 L56 45 L54 41 L58 42 Z" fill="#B8945A"/></svg>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-[10px] uppercase tracking-luxe text-or">Coffret dégustation prestige</p>
+              <h3 class="font-serif text-3xl text-oliveDeep mt-1">Coffret Émir</h3>
+              <p class="mt-3 text-sm text-charbon/75 leading-relaxed flex-1">L'ensemble de la collection réuni dans notre écrin vert sauge à l'étoile dorée : le présent idéal pour les fêtes, les invités d'exception et les cadeaux d'affaires.</p>
+              <p class="mt-5 text-xs text-charbon/60 border-t border-or/30 pt-4"><span class="font-semibold text-charbon/80">Allergènes :</span> gluten, fruits à coque (amande), sésame, lait, œuf.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-16 grid md:grid-cols-3 gap-8 border-t border-creme/15 pt-12" data-stagger>
+          <div>
+            <p class="font-serif text-2xl text-creme">Écrin Méditerranée</p>
+            <p class="mt-2 text-sm text-creme/70">Six pièces, pour une attention ou un accueil en chambre.</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl text-creme">Coffret Émir</p>
+            <p class="mt-2 text-sm text-creme/70">Vingt-quatre pièces, la collection complète, pour recevoir et offrir.</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl text-creme">Un lot, une histoire</p>
+            <p class="mt-2 text-sm text-creme/70">Chaque coffret portera un numéro de lot et un QR code menant à sa fiche de traçabilité.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TRANSPARENCE, TRAÇABILITÉ & CONFORMITÉ -->
+    <section id="engagements" class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+      <div class="max-w-3xl" data-reveal>
+        <p class="text-xs uppercase tracking-luxe text-or mb-4">Engagements &amp; Qualité</p>
+        <h2 class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Transparence, traçabilité, conformité.</h2>
+        <p class="mt-6 text-lg text-charbon/80 leading-relaxed">Le chanvre est un ingrédient encadré. Nous en faisons une exigence : chaque étape sera documentée, contrôlée et conforme à la réglementation marocaine.</p>
+      </div>
+      <div class="mt-14 grid md:grid-cols-2 lg:grid-cols-4 gap-6" data-stagger>
+        <div class="p-8 bg-sable/60">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4A5A3A" stroke-width="1.3" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3 class="font-serif text-2xl text-oliveDeep mt-5">Cadre légal</h3>
+          <p class="mt-3 text-sm text-charbon/75 leading-relaxed">Notre activité s'inscrit dans la loi n°13-21 relative aux usages licites du cannabis. Elle ne débutera qu'après obtention des autorisations de l'ANRAC.</p>
+        </div>
+        <div class="p-8 bg-sable/60">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4A5A3A" stroke-width="1.3" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7.5 14h9"/></svg>
+          <h3 class="font-serif text-2xl text-oliveDeep mt-5">Contrôle du THC</h3>
+          <p class="mt-3 text-sm text-charbon/75 leading-relaxed">Chaque lot de matière première et de produit fini fera l'objet d'une analyse en laboratoire indépendant, avec blocage de tout lot non conforme.</p>
+        </div>
+        <div class="p-8 bg-sable/60">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4A5A3A" stroke-width="1.3" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+          <h3 class="font-serif text-2xl text-oliveDeep mt-5">Traçabilité totale</h3>
+          <p class="mt-3 text-sm text-charbon/75 leading-relaxed">Chaque coffret sera relié à son lot : coopérative d'origine, date de fabrication, contrôles réalisés et destination. Une procédure de rappel est prévue.</p>
+        </div>
+        <div class="p-8 bg-sable/60">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4A5A3A" stroke-width="1.3" aria-hidden="true"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+          <h3 class="font-serif text-2xl text-oliveDeep mt-5">Hygiène HACCP</h3>
+          <p class="mt-3 text-sm text-charbon/75 leading-relaxed">Un atelier conçu selon la méthode HACCP et soumis à l'agrément sanitaire de l'ONSSA avant toute mise sur le marché.</p>
+        </div>
+      </div>
+      <p class="mt-8 text-xs text-charbon/55">Les numéros d'autorisation ANRAC et d'agrément ONSSA seront publiés sur cette page dès leur délivrance.</p>
+    </section>
+
+    <!-- 7. ESPACE PRO -->
+    <section id="pro" class="bg-sable/60 border-y border-or/15">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 lg:gap-16">
+        <div class="lg:col-span-5" data-reveal>
+          <p class="text-xs uppercase tracking-luxe text-or mb-4">Espace Pro · Hôtellerie &amp; épiceries fines</p>
+          <h2 class="font-serif text-4xl lg:text-5xl text-oliveDeep leading-tight">Accueillez le Rif à votre table.</h2>
+          <p class="mt-6 text-lg text-charbon/80 leading-relaxed">Hôtels de luxe, riads, restaurants gastronomiques et épiceries fines : rejoignez la liste de nos premiers partenaires et recevez en priorité notre coffret de dégustation professionnel dès l'ouverture.</p>
+          <ul class="mt-8 space-y-4 text-charbon/80">
+            <li class="flex gap-3"><span class="text-or" aria-hidden="true">—</span>Écrins de bienvenue et mignardises pour l'hôtellerie</li>
+            <li class="flex gap-3"><span class="text-or" aria-hidden="true">—</span>Gamme revendeur pour les épiceries fines</li>
+            <li class="flex gap-3"><span class="text-or" aria-hidden="true">—</span>Coffrets personnalisés pour les cadeaux d'affaires</li>
+            <li class="flex gap-3"><span class="text-or" aria-hidden="true">—</span>Fiches techniques, allergènes et documents de traçabilité fournis</li>
+          </ul>
+        </div>
+        <form id="proForm" class="lg:col-span-7 bg-creme p-8 lg:p-10" data-reveal novalidate>
+          <h3 class="font-serif text-2xl text-oliveDeep">Demande partenaire</h3>
+          <div class="mt-6 grid sm:grid-cols-2 gap-5">
+            <label class="block text-sm">Nom et prénom<span class="text-terracotta"> *</span>
+              <input name="nom" required autocomplete="name" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+            </label>
+            <label class="block text-sm">Établissement<span class="text-terracotta"> *</span>
+              <input name="etablissement" required autocomplete="organization" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+            </label>
+            <label class="block text-sm">E-mail professionnel<span class="text-terracotta"> *</span>
+              <input type="email" name="email" required autocomplete="email" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+            </label>
+            <label class="block text-sm">Téléphone
+              <input type="tel" name="telephone" autocomplete="tel" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+            </label>
+            <label class="block text-sm">Type d'établissement
+              <select name="type" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+                <option>Hôtel / Riad</option><option>Restaurant gastronomique</option><option>Épicerie fine</option><option>Cadeaux d'affaires</option><option>Autre</option>
+              </select>
+            </label>
+            <label class="block text-sm">Ville
+              <input name="ville" autocomplete="address-level2" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2">
+            </label>
+          </div>
+          <fieldset class="mt-6 text-sm">
+            <legend class="mb-3">Votre demande</legend>
+            <label class="flex items-center gap-3 mb-2"><input type="checkbox" name="demande" value="Coffret de dégustation professionnel" class="accent-olive"> Recevoir un coffret de dégustation à l'ouverture</label>
+            <label class="flex items-center gap-3 mb-2"><input type="checkbox" name="demande" value="Devenir revendeur" class="accent-olive"> Devenir revendeur</label>
+            <label class="flex items-center gap-3"><input type="checkbox" name="demande" value="Plaquette professionnelle" class="accent-olive"> Recevoir la plaquette professionnelle</label>
+          </fieldset>
+          <label class="block text-sm mt-6">Message
+            <textarea name="message" rows="3" class="mt-2 w-full bg-transparent border-b border-charbon/25 focus:border-olive outline-none py-2 resize-none"></textarea>
+          </label>
+          <label class="flex items-start gap-3 mt-6 text-xs text-charbon/70"><input type="checkbox" name="consentement" required class="accent-olive mt-0.5"> <span>J'accepte que mes données soient utilisées pour répondre à ma demande, conformément à la loi n°09-08 relative à la protection des données personnelles.<span class="text-terracotta"> *</span></span></label>
+          <button type="submit" class="mt-8 bg-oliveDeep text-creme px-8 py-4 text-xs uppercase tracking-luxe hover:bg-olive transition">Envoyer ma demande</button>
+          <p id="formMsg" class="mt-4 text-sm" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. PIED DE PAGE -->
+  <footer class="bg-charbon text-creme/80">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-4">
+        <p class="font-serif text-3xl text-creme">Maison Nakûr</p>
+        <p class="mt-3 text-sm leading-relaxed">Haute pâtisserie marocaine artisanale à la farine de graines de chanvre du Rif.</p>
+        <p class="mt-5 text-sm">Province d'Al Hoceïma, Maroc</p>
+      </div>
+      <div class="md:col-span-3">
+        <p class="text-xs uppercase tracking-luxe text-or mb-4">La Maison</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#maison" class="hover:text-creme">Notre savoir-faire</a></li>
+          <li><a href="#creations" class="hover:text-creme">Nos créations</a></li>
+          <li><a href="#engagements" class="hover:text-creme">Engagements &amp; qualité</a></li>
+          <li><a href="mentions-legales.html" class="hover:text-creme">Mentions légales</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-5">
+        <p class="text-xs uppercase tracking-luxe text-or mb-4">La Lettre de la Maison</p>
+        <p class="text-sm mb-4">Soyez informé de l'ouverture et des collections de saison.</p>
+        <form id="newsForm" class="flex border-b border-creme/30" novalidate>
+          <label for="newsEmail" class="sr-only">Adresse e-mail</label>
+          <input id="newsEmail" type="email" required placeholder="Votre adresse e-mail" class="flex-1 bg-transparent py-3 outline-none placeholder:text-creme/40 text-sm">
+          <button class="text-xs uppercase tracking-luxe text-or px-2">S'inscrire</button>
+        </form>
+        <p id="newsMsg" class="mt-3 text-xs" role="status" aria-live="polite"></p>
+        <!-- Liens des réseaux sociaux à renseigner après création des comptes -->
+        <div class="mt-6 flex gap-5 text-sm">
+          <a href="#" aria-label="Instagram (lien à venir)" class="hover:text-creme">Instagram</a>
+          <a href="#" aria-label="LinkedIn (lien à venir)" class="hover:text-creme">LinkedIn</a>
+          <a href="#" aria-label="Facebook (lien à venir)" class="hover:text-creme">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-creme/10">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 py-6 text-xs text-creme/50 flex flex-col sm:flex-row gap-2 justify-between">
+        <p>© <span id="year"></span> Maison Nakûr. Tous droits réservés.</p>
+        <p>Autorisation ANRAC et agrément ONSSA : en cours d'obtention.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Comportements de base (sans dépendance) -->
+  <script>
+    // Adresse de réception des demandes : à renseigner avant la mise en ligne.
+    window.CONTACT_EMAIL = '';
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const open = !mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    const notReady = (el, text) => { el.className = 'mt-4 text-sm text-terracotta'; el.textContent = text; };
+
+    document.getElementById('proForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, msg = document.getElementById('formMsg');
+      if (!f.checkValidity()) { notReady(msg, 'Merci de compléter les champs obligatoires (*).'); f.reportValidity(); return; }
+      if (!window.CONTACT_EMAIL) { notReady(msg, 'Le formulaire sera actif à l\'ouverture. Merci de votre intérêt.'); return; }
+      const d = new FormData(f);
+      const body = [
+        'Nom : ' + d.get('nom'), 'Établissement : ' + d.get('etablissement'), 'Type : ' + d.get('type'),
+        'Ville : ' + (d.get('ville') || ''), 'E-mail : ' + d.get('email'), 'Téléphone : ' + (d.get('telephone') || ''),
+        'Demande : ' + (d.getAll('demande').join(', ') || 'Non précisé'), '', d.get('message') || ''
+      ].join('\n');
+      window.location.href = 'mailto:' + window.CONTACT_EMAIL + '?subject=' + encodeURIComponent('Demande partenaire – ' + d.get('etablissement')) + '&body=' + encodeURIComponent(body);
+      msg.className = 'mt-4 text-sm text-olive'; msg.textContent = 'Votre messagerie s\'ouvre pour envoyer la demande.';
+    });
+
+    document.getElementById('newsForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('newsEmail'), msg = document.getElementById('newsMsg');
+      if (!input.checkValidity()) { msg.textContent = 'Adresse e-mail invalide.'; return; }
+      if (!window.CONTACT_EMAIL) { msg.textContent = 'L\'inscription sera ouverte prochainement.'; return; }
+      window.location.href = 'mailto:' + window.CONTACT_EMAIL + '?subject=' + encodeURIComponent('Inscription à la Lettre de la Maison') + '&body=' + encodeURIComponent(input.value);
+    });
+  </script>
+
+  <!-- Animations Motion (bibliothèque vanilla de Framer Motion). Si elle ne charge pas, le contenu reste visible. -->
+  <script type="module">
+    import { animate, inView, scroll, stagger } from 'https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm';
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const ease = [0.22, 1, 0.36, 1];
+
+      const heroItems = document.querySelectorAll('[data-hero]');
+      heroItems.forEach(el => { el.style.opacity = 0; });
+      animate(heroItems, { opacity: [0, 1], y: [24, 0] }, { duration: 1, delay: stagger(0.12), ease });
+
+      animate('#heroArt', { opacity: [0, 1], scale: [0.97, 1] }, { duration: 1.2, ease });
+      animate('#crescents path', { opacity: [0, 1] }, { duration: 0.9, delay: stagger(0.18, { startDelay: 0.4 }), ease });
+      animate('#seeds circle', { opacity: [0, 1] }, { duration: 0.6, delay: stagger(0.05, { startDelay: 1 }) });
+
+      scroll(animate('#heroArt svg', { y: [0, 40] }, { ease: 'linear' }), { target: document.getElementById('heroArt'), offset: ['start start', 'end start'] });
+
+      document.querySelectorAll('[data-reveal]').forEach(el => {
+        el.style.opacity = 0;
+        inView(el, () => { animate(el, { opacity: [0, 1], y: [28, 0] }, { duration: 0.9, ease }); }, { amount: 0.2 });
+      });
+
+      document.querySelectorAll('[data-stagger]').forEach(group => {
+        const items = Array.from(group.children);
+        items.forEach(c => { c.style.opacity = 0; });
+        inView(group, () => { animate(items, { opacity: [0, 1], y: [30, 0] }, { duration: 0.8, delay: stagger(0.1), ease }); }, { amount: 0.15 });
+      });
+    }
+  </script>
+</body>
+</html>
